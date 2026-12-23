@@ -241,11 +241,12 @@ const cancel = job => laters.delete(job)
 
 let data = null, current = localStorage.critter || '', picked = JSON.parse(localStorage.picked || '{}')
 const ORDER = ['claude', 'cat', 'robot', 'pigeon', 'snail', 'frog', 'ghost']
-const critters = () => [...data.designs].sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99)
-const base = id => data.designs.find(d => d.id === id)
+/* A critter that isn't in the app yet has only drafts, each with its name. */
+const base = id => data.designs.find(d => d.id === id) || (data.drafts[id] && { id, ...data.drafts[id][0] })
+const critters = () => [...new Set([...ORDER, ...data.designs.map(d => d.id), ...Object.keys(data.drafts)])].map(base).filter(Boolean)
 const versions = id => {
   const drafts = (data.drafts[id] || []).map(v => ({ ...base(id), ...v }))
-  return drafts.some(v => v.replacesA) ? drafts : [{ ...base(id), label: 'A', note: 'In the app now' }, ...drafts]
+  return !data.designs.some(d => d.id === id) || drafts.some(v => v.replacesA) ? drafts : [{ ...base(id), label: 'A', note: 'In the app now' }, ...drafts]
 }
 const shown = () => { const all = versions(current); return all.find(v => v.label === picked[current]) || all.find(v => v.label === data.done[current]) || all[0] }
 const isBaseline = () => current === 'claude'
