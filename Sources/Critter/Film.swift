@@ -9,7 +9,7 @@ import UniformTypeIdentifiers
 /// Each frame is drawn from the time alone, with the app's own views and invented chats.
 @MainActor enum Film {
     static let size = CGSize(width: 760, height: 440)
-    static let length = 32.6
+    static let length = 33.8
     private static let rate = 20.0
     private static let scale: CGFloat = 1.5
 
@@ -63,39 +63,39 @@ private struct FilmFrame: View {
     private static let spacing: CGFloat = 54
     private static let ink = Color(hex: 0x3A2F55)
 
-    private static let wide = shot(380, 220, 1), close = shot(515, 163, 1.55)
+    private static let wide = shot(380, 220, 1), close = shot(515, 163, 1.55), list = shot(285, 260, 1.55)
     private static let camera = Track(start: wide, moves: [
-        (3.2, 4, close), (6.3, 7.3, wide),
-        (10.5, 11.3, close), (13.1, 14.1, wide),
-        (15.7, 16.5, close), (17.3, 18.9, shot(380, 680, 1)),
-        (28.5, 29.9, shot(380, floor - 90, 1)),
+        (2.5, 3.3, list), (5, 5.9, close), (8.4, 9.4, wide),
+        (14, 14.8, close), (16.6, 17.6, wide),
+        (20.5, 21.3, close), (22.4, 24, shot(380, 680, 1)),
+        (29.4, 30.8, shot(380, floor - 90, 1)),
     ])
     private static let pointer = Track(start: Place(430, 290), moves: [
-        (3.5, 4.2, Place(664, 124)), (5.3, 5.9, Place(530, 128)), (6.7, 7.4, Place(420, 334)),
-        (10.9, 11.5, Place(664, 124)), (12.2, 12.8, Place(530, 128)), (13.4, 14.2, Place(215, 300)),
+        (5.7, 6.4, Place(664, 124)), (7.4, 8, Place(530, 128)), (8.8, 9.5, Place(420, 334)),
+        (14.4, 15, Place(664, 124)), (15.7, 16.3, Place(530, 128)), (16.9, 17.7, Place(215, 300)),
     ])
 
-    /// Each time another chat wants you.
-    private static let calls: [(chat: FilmChats.Name, from: Double, noteAt: Double, opened: Double)] = [
-        (.timer, 2.1, 4.3, 6.2), (.photos, 9.4, 11.5, 13), (.backup, 14.7, 16.4, 99),
+    private typealias Call = (chat: FilmChats.Name, from: Double, out: Double, noteAt: Double, opened: Double)
+    /// Each time another chat wants you. The critter waits until you've had time to see that it's out of sight.
+    private static let calls: [Call] = [
+        (.timer, 2.4, 5, 6.5, 8.3), (.photos, 11.5, 12.9, 15, 16.5), (.backup, 18.3, 19.3, 21.2, 99),
     ]
     /// Who you'd have to ask for to get each critter, and for how long it stays.
     private static let wishes: [(design: Design, words: String, from: Double)] = {
-        var start = 18.8
-        return [(Design.frog, "a frog that catches flies"), (.robot, "a robot with a flashing lamp"), (.penguin, "a penguin in a bobble hat"),
-                (.dragon, "a tiny dragon that breathes fire"), (.ghost, "a ghost with a lantern"), (.duck, "a duck in a bow tie"),
-                (.axolotl, "an axolotl blowing bubbles"), (.bee, "a queen bee"), (.cat, "a grumpy cat"), (.snail, "a very slow snail"),
-                (.hedgehog, "a hedgehog in autumn")].enumerated().map { index, wish in
-            defer { start += index < 3 ? 1.1 : 0.8 }
+        var start = 23.9
+        return [(Design.frog, "a frog that catches flies"), (.robot, "a robot with a flashing lamp"), (.dragon, "a tiny dragon that breathes fire"),
+                (.ghost, "a ghost with a lantern"), (.hedgehog, "a hedgehog in autumn")].map { wish in
+            defer { start += 1.1 }
             return (wish.0, wish.1, start)
         }
     }()
     private static let captions: [(text: String, from: Double, to: Double)] = [
-        ("You've got a lot of Claude chats going.", 0, 2.1),
-        ("Critter spots the one that needs you.", 2.3, 6.2),
-        ("One click takes you straight there.", 6.4, 9.3),
-        ("It tells you when a chat finishes…", 9.5, 14.1),
-        ("…or when one gets stuck.", 14.8, 17.4),
+        ("You've got a lot of Claude chats going.", 0, 2.3),
+        ("One needs you, but it's out of sight.", 2.6, 5),
+        ("Critter steps out to tell you.", 5.2, 8.3),
+        ("One click takes you straight there.", 8.5, 11.4),
+        ("It tells you when a chat finishes…", 11.6, 17.6),
+        ("…or when one gets stuck.", 18.4, 22.5),
     ]
 
     var body: some View {
@@ -105,16 +105,16 @@ private struct FilmFrame: View {
             Rectangle().fill(Color(hex: 0xC3B6DB)).frame(width: 3000, height: 1000).offset(x: -1000, y: Self.floor - 6)
             parade
             title
-            if time > 17 { workshop }
+            if time > 22.4 { workshop }
             chatWindow.offset(x: Self.window.minX, y: Self.window.minY)
-            if time < 18 { cursor }
+            if time < 23.4 { cursor }
         }
         .frame(width: Film.size.width, height: Film.size.height, alignment: .topLeading)
         .scaleEffect(zoom, anchor: .topLeading)
         .offset(x: Film.size.width / 2 - shot.first.first * zoom, y: Film.size.height / 2 - shot.first.second * zoom)
         .frame(width: Film.size.width, height: Film.size.height, alignment: .topLeading)
         .overlay(alignment: .bottom) { caption }
-        .opacity(Track(start: 1.0, moves: [(32.2, 32.6, 0)]).at(time))
+        .opacity(Track(start: 1.0, moves: [(33.4, 33.8, 0)]).at(time))
         .background(Color(hex: 0xDAD0EA))
         .clipped()
         .environment(\.colorScheme, .light)
@@ -138,7 +138,7 @@ private struct FilmFrame: View {
 
     private var opened: FilmChats.Name { Self.calls.last { time >= $0.opened }?.chat ?? .search }
     private var openedAt: Double { Self.calls.last { time >= $0.opened }?.opened ?? -9 }
-    private var call: (chat: FilmChats.Name, from: Double, noteAt: Double, opened: Double)? { Self.calls.last { time >= $0.from && time < $0.opened } }
+    private var call: Call? { Self.calls.last { time >= $0.from && time < $0.opened } }
 
     private var chatWindow: some View {
         let shape = RoundedRectangle(cornerRadius: 12)
@@ -168,7 +168,7 @@ private struct FilmFrame: View {
     }
 
     /// Far more chats than fit, so the ones that call are always out of sight.
-    private static let list: [(title: String, chat: FilmChats.Name?)] = [
+    private static let titles: [(title: String, chat: FilmChats.Name?)] = [
         ("Speed up recipe search", .search), ("Plan the garden beds", nil), ("Budget for March", nil), ("Write the club newsletter", nil),
         ("Fix the login page", nil), ("Compare standing desks", nil), ("Translate the menu", nil), ("Tidy up old notes", nil),
         ("Name the podcast", nil), ("Book club questions", nil), ("Fix the oven timer", .timer), ("Learn some Italian", nil),
@@ -180,7 +180,7 @@ private struct FilmFrame: View {
 
     private var sidebar: some View {
         let row: CGFloat = 29
-        func place(_ name: FilmChats.Name) -> CGFloat { CGFloat(Self.list.firstIndex { $0.chat == name }!) * row }
+        func place(_ name: FilmChats.Name) -> CGFloat { CGFloat(Self.titles.firstIndex { $0.chat == name }!) * row }
         // Clicking scrolls the list to the chat, the way you'd have had to.
         let glide = Track(start: CGFloat(0), moves: Self.calls.map { ($0.opened, $0.opened + 0.7, place($0.chat)) }).at(time)
         return VStack(alignment: .leading, spacing: 0) {
@@ -192,7 +192,7 @@ private struct FilmFrame: View {
                 ZStack(alignment: .topLeading) {
                     RoundedRectangle(cornerRadius: 7).fill(.black.opacity(0.07)).frame(height: row).padding(.horizontal, 8).offset(y: glide)
                     VStack(spacing: 0) {
-                        ForEach(Self.list, id: \.title) { item in
+                        ForEach(Self.titles, id: \.title) { item in
                             HStack(spacing: 8) {
                                 light(item.chat)
                                 Text(item.title).font(.system(size: 12)).lineLimit(1)
@@ -215,7 +215,7 @@ private struct FilmFrame: View {
     @ViewBuilder private var arrow: some View {
         if let call {
             let shown = Track(start: CGFloat(0), moves: [(call.from, call.from + 0.3, 1)]).at(time)
-            let bob = time < call.from + 1.6 ? 2.5 * abs(sin((time - call.from) * 5)) : 0
+            let bob = time < call.out + 0.6 ? 2.5 * abs(sin((time - call.from) * 5)) : 0
             HStack(spacing: 5) {
                 Image(systemName: "arrow.down").font(.system(size: 11, weight: .bold)).offset(y: bob)
                 Text(call.chat.state == .needsYou ? "1 needs you" : call.chat.state == .finished ? "1 finished" : "1 stopped").font(.system(size: 12, weight: .semibold))
@@ -238,11 +238,11 @@ private struct FilmFrame: View {
         return Circle().fill(wants ? Palette.color(name!.state) : .gray.opacity(name == .photos || name == nil ? 0.3 : breath)).frame(width: 8, height: 8)
     }
 
-    private static let answer = (text: "Yes please, that's safer", from: 7.3, sent: 8.5)
+    private static let answer = (text: "Yes please, that's safer", from: 9.4, sent: 10.6)
 
     private var lines: [SampleChatView.Line] {
         guard opened == .timer, time >= Self.answer.sent else { return opened.lines }
-        return opened.lines + [.you(Self.answer.text)] + (time > 9 ? [.claude("On it.")] : [])
+        return opened.lines + [.you(Self.answer.text)] + (time > 11.1 ? [.claude("On it.")] : [])
     }
 
     private var reply: some View {
@@ -270,20 +270,20 @@ private struct FilmFrame: View {
     private static let steps: [(from: Double, to: Double, value: CGFloat)] = calls.flatMap { call -> [(from: Double, to: Double, value: CGFloat)] in
         // One that leans straightens up out of sight before it steps out.
         let hidden: CGFloat = call.chat == .timer ? 60 : 40
-        return [(call.from + 0.2, call.from + 0.35, hidden), (call.from + 0.35, call.from + 0.95, 0), (call.opened + 0.4, call.opened + 0.9, 60), (call.opened + 1.5, call.opened + 1.9, 40)]
+        return [(call.out + 0.2, call.out + 0.35, hidden), (call.out + 0.35, call.out + 0.95, 0), (call.opened + 0.4, call.opened + 0.9, 60), (call.opened + 1.5, call.opened + 1.9, 40)]
     }
 
     private var critter: some View {
         let design = time < Self.calls[0].opened + 1.2 ? Design.claude : time < Self.calls[1].opened + 1.2 ? .pigeon : .cactus
         let isWalking = Self.steps.contains { $0.to - $0.from > 0.45 && time >= $0.from && time <= $0.to }
-        let out = call.map { time - $0.from - 0.95 } ?? -1
-        let isTipped = design.leans && time < Self.calls[0].from + 0.35
+        let out = call.map { time - $0.out - 0.95 } ?? -1
+        let isTipped = design.leans && time < Self.calls[0].out + 0.35
         return CritterView(design: design, pose: isWalking ? .stepping(Int(time / 0.1)) : out > 0 ? .acting(out) : .standing)
             .rotationEffect(isTipped ? -Caller.lean.tilt : .zero, anchor: Caller.middle)
             .offset(y: isTipped ? Caller.lean.lift : 0)
             .frame(width: LookoutView.perch.width, height: LookoutView.perch.height, alignment: .bottom)
             .overlay(alignment: .topTrailing) {
-                if let call, time > call.from + 0.35 { CountBadge(count: 1, colour: Palette.color(call.chat.state)) }
+                if let call, time > call.out + 0.35 { CountBadge(count: 1, colour: Palette.color(call.chat.state)) }
             }
             .padding(.trailing, LookoutView.border)
             .offset(x: Track(start: CGFloat(40), moves: Self.steps).at(time))
@@ -359,7 +359,7 @@ private struct FilmFrame: View {
     private var parade: some View {
         ForEach(Array(Design.all.enumerated()), id: \.element.id) { index, design in
             VStack(spacing: 5) {
-                CritterView(design: design, pose: .acting(max(0, time - 28) + Double(index) * 0.7))
+                CritterView(design: design, pose: .acting(max(0, time - 28.9) + Double(index) * 0.7))
                 Text(design.name == "Claude Critter" ? "Claude" : design.name).font(.system(size: 9, weight: .medium)).foregroundStyle(Color(hex: 0x4B3F66)).fixedSize()
             }
             .frame(width: Self.spacing)
@@ -368,7 +368,7 @@ private struct FilmFrame: View {
     }
 
     private var title: some View {
-        let shown = Track(start: CGFloat(0), moves: [(29.4, 30.2, 1)]).at(time)
+        let shown = Track(start: CGFloat(0), moves: [(30.3, 31.1, 1)]).at(time)
         return VStack(spacing: 8) {
             Text("Critter").font(.system(size: 46, weight: .bold, design: .rounded))
             Text("Know which Claude chat needs you.").font(.system(size: 21, weight: .semibold, design: .rounded))
