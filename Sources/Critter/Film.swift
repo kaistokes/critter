@@ -65,9 +65,9 @@ private struct FilmFrame: View {
 
     private static let wide = shot(380, 220, 1), close = shot(515, 163, 1.55)
     private static let camera = Track(start: wide, moves: [
-        (2.7, 3.7, close), (6.3, 7.3, wide),
-        (10.1, 11.1, close), (13.1, 14.1, wide),
-        (15.1, 16, close), (17.3, 18.9, shot(380, 680, 1)),
+        (3.2, 4, close), (6.3, 7.3, wide),
+        (10.5, 11.3, close), (13.1, 14.1, wide),
+        (15.7, 16.5, close), (17.3, 18.9, shot(380, 680, 1)),
         (28.5, 29.9, shot(380, floor - 90, 1)),
     ])
     private static let pointer = Track(start: Place(430, 290), moves: [
@@ -77,7 +77,7 @@ private struct FilmFrame: View {
 
     /// Each time another chat wants you.
     private static let calls: [(chat: FilmChats.Name, from: Double, noteAt: Double, opened: Double)] = [
-        (.timer, 2.1, 4.3, 6.2), (.photos, 9.4, 11.5, 13), (.backup, 14.8, 16.2, 99),
+        (.timer, 2.1, 4.3, 6.2), (.photos, 9.4, 11.5, 13), (.backup, 14.7, 16.4, 99),
     ]
     /// Who you'd have to ask for to get each critter, and for how long it stays.
     private static let wishes: [(design: Design, words: String, from: Double)] = {
@@ -91,11 +91,11 @@ private struct FilmFrame: View {
         }
     }()
     private static let captions: [(text: String, from: Double, to: Double)] = [
-        ("You're busy in one Claude chat.", 0, 2.2),
-        ("Critter steps out when another one needs you.", 2.4, 6.2),
+        ("You've got a lot of Claude chats going.", 0, 2.1),
+        ("Critter spots the one that needs you.", 2.3, 6.2),
         ("One click takes you straight there.", 6.4, 9.3),
         ("It tells you when a chat finishes…", 9.5, 14.1),
-        ("…or when one gets stuck.", 14.9, 17.4),
+        ("…or when one gets stuck.", 14.8, 17.4),
     ]
 
     var body: some View {
@@ -167,47 +167,75 @@ private struct FilmFrame: View {
         .overlay(alignment: .topTrailing) { note }
     }
 
+    /// Far more chats than fit, so the ones that call are always out of sight.
+    private static let list: [(title: String, chat: FilmChats.Name?)] = [
+        ("Speed up recipe search", .search), ("Plan the garden beds", nil), ("Budget for March", nil), ("Write the club newsletter", nil),
+        ("Fix the login page", nil), ("Compare standing desks", nil), ("Translate the menu", nil), ("Tidy up old notes", nil),
+        ("Name the podcast", nil), ("Book club questions", nil), ("Fix the oven timer", .timer), ("Learn some Italian", nil),
+        ("Resize the banner", nil), ("Pack for the coast", nil), ("Clean up the spreadsheet", nil), ("Draft a thank you note", nil),
+        ("Update the price list", nil), ("Quiz for Friday", nil), ("Sort holiday photos", .photos), ("Birthday invitation", nil),
+        ("Weather widget", nil), ("Shorten my CV", nil), ("Check the train times", nil), ("Rename the files", nil),
+        ("Explain this contract", nil), ("Weekly backup", .backup), ("Meal plan", nil),
+    ]
+
     private var sidebar: some View {
-        let row: CGFloat = 32, names = FilmChats.Name.allCases
-        let glide = Track(start: CGFloat(0), moves: Self.calls.map { ($0.opened, $0.opened + 0.35, CGFloat(names.firstIndex(of: $0.chat)!)) }).at(time)
+        let row: CGFloat = 29
+        func place(_ name: FilmChats.Name) -> CGFloat { CGFloat(Self.list.firstIndex { $0.chat == name }!) * row }
+        // Clicking scrolls the list to the chat, the way you'd have had to.
+        let glide = Track(start: CGFloat(0), moves: Self.calls.map { ($0.opened, $0.opened + 0.7, place($0.chat)) }).at(time)
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 7) {
                 ForEach([0xFF5F57, 0xFEBC2E, 0x28C840], id: \.self) { Circle().fill(Color(hex: $0)).frame(width: 11, height: 11) }
             }
             .padding(.horizontal, 14).frame(height: 40)
-            Text("Your chats").font(.system(size: 11)).foregroundStyle(.secondary).padding(.horizontal, 16).padding(.vertical, 6)
-            ZStack(alignment: .topLeading) {
-                RoundedRectangle(cornerRadius: 7).fill(.black.opacity(0.07)).frame(height: row).padding(.horizontal, 8).offset(y: glide * row)
-                VStack(spacing: 0) {
-                    ForEach(names, id: \.self) { name in
-                        HStack(spacing: 8) {
-                            light(name)
-                            Text(name.title).font(.system(size: 12, weight: call?.chat == name ? .semibold : .regular)).lineLimit(1)
-                            Spacer(minLength: 0)
+            Color.clear.overlay(alignment: .topLeading) {
+                ZStack(alignment: .topLeading) {
+                    RoundedRectangle(cornerRadius: 7).fill(.black.opacity(0.07)).frame(height: row).padding(.horizontal, 8).offset(y: glide)
+                    VStack(spacing: 0) {
+                        ForEach(Self.list, id: \.title) { item in
+                            HStack(spacing: 8) {
+                                light(item.chat)
+                                Text(item.title).font(.system(size: 12)).lineLimit(1)
+                                Spacer(minLength: 0)
+                            }
+                            .padding(.leading, 16).frame(height: row)
                         }
-                        .padding(.leading, 16).frame(height: row)
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
+                .offset(y: -max(0, glide - 3 * row))
             }
-            Spacer()
+            .clipped()
         }
+        .overlay(alignment: .bottom) { arrow }
         .background(Color(hex: 0xF3F0EA))
     }
 
+    /// Points at the chat that wants you, somewhere further down.
+    @ViewBuilder private var arrow: some View {
+        if let call {
+            let shown = Track(start: CGFloat(0), moves: [(call.from, call.from + 0.3, 1)]).at(time)
+            let bob = time < call.from + 1.6 ? 2.5 * abs(sin((time - call.from) * 5)) : 0
+            HStack(spacing: 5) {
+                Image(systemName: "arrow.down").font(.system(size: 11, weight: .bold)).offset(y: bob)
+                Text(call.chat.state == .needsYou ? "1 needs you" : call.chat.state == .finished ? "1 finished" : "1 stopped").font(.system(size: 12, weight: .semibold))
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12).frame(height: 26)
+            .background(Capsule().fill(Palette.color(call.chat.state)))
+            .offset(y: 14 * (1 - shown) - 12)
+            .frame(maxWidth: .infinity).frame(height: 64, alignment: .bottom)
+            .background(LinearGradient(colors: [Color(hex: 0xF3F0EA).opacity(0), Color(hex: 0xF3F0EA), Color(hex: 0xF3F0EA)], startPoint: .top, endPoint: .bottom))
+            .opacity(shown)
+        }
+    }
+
     /// A chat's light: grey and breathing while it works, then the colour of what it wants.
-    private func light(_ name: FilmChats.Name) -> some View {
-        let started = Self.calls.first { $0.chat == name }
-        let wants = started.map { time >= $0.from && time < $0.opened } ?? false
-        let ring = started.map { (time - $0.from) / 0.7 } ?? -1
+    private func light(_ name: FilmChats.Name?) -> some View {
+        let wants = name.flatMap { name in Self.calls.first { $0.chat == name } }.map { time >= $0.from && time < $0.opened + 0.6 } ?? false
         // Whole steps, so the picture only changes a few times a second.
         let breath = 0.35 + 0.3 * abs(sin(Double(Int(time * 5)) / 5 * 2.4))
-        let isDone = name == .photos && time > 13
-        return Circle().fill(wants ? Palette.color(name.state) : .gray.opacity(isDone ? 0.3 : breath)).frame(width: 8, height: 8)
-            .overlay {
-                if (0...1).contains(ring) {
-                    Circle().stroke(Palette.color(name.state).opacity(1 - ring), lineWidth: 2).scaleEffect(1 + 2.4 * ring)
-                }
-            }
+        return Circle().fill(wants ? Palette.color(name!.state) : .gray.opacity(name == .photos || name == nil ? 0.3 : breath)).frame(width: 8, height: 8)
     }
 
     private static let answer = (text: "Yes please, that's safer", from: 7.3, sent: 8.5)
