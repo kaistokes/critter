@@ -48,6 +48,8 @@ struct DozingCritter: View {
     let design: Design
     /// Seconds since it had nothing to do.
     let age: TimeInterval
+    /// Whether it will be mirrored, so its snores can be drawn to read the right way round.
+    var isMirrored = false
 
     var body: some View {
         CritterView(design: design, pose: age < Self.asleep ? .standing : .asleep, sink: isBreathingOut ? 1 : 0)
@@ -71,7 +73,7 @@ struct DozingCritter: View {
                 var letter = Path()
                 for (y, row) in Self.z.enumerated() {
                     for (x, mark) in row.enumerated() where mark == "X" {
-                        letter.addRect(CGRect(x: left + CGFloat(x) * cell, y: top + CGFloat(y) * cell, width: cell, height: cell))
+                        letter.addRect(CGRect(x: left + CGFloat(isMirrored ? row.count - 1 - x : x) * cell, y: top + CGFloat(y) * cell, width: cell, height: cell))
                     }
                 }
                 context.fill(letter, with: .color(design.colour.opacity(rise > 0.75 ? (1 - rise) * 4 : 1)))

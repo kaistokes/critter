@@ -7,6 +7,8 @@ enum Mode: Equatable {
     case demo
     /// The scripted scene in the README.
     case showcase
+    /// Every critter in a window, in any pose.
+    case gallery
     /// Prints your chats and their states.
     case dump
     /// Writes the app icon's iconset to a folder.
@@ -19,6 +21,8 @@ enum Mode: Equatable {
             self = .icon(URL(fileURLWithPath: arguments[flag + 1]))
         } else if let flag = arguments.firstIndex(of: "--lineup"), arguments.indices.contains(flag + 1) {
             self = .lineup(URL(fileURLWithPath: arguments[flag + 1]))
+        } else if arguments.contains("--gallery") {
+            self = .gallery
         } else if arguments.contains("--dump") {
             self = .dump
         } else if arguments.contains("--showcase") {

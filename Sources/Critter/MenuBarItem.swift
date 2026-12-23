@@ -107,7 +107,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     }
 
     /// Half its usual size, so each of its cells still lands on whole pixels of a Retina screen.
-    @MainActor private static func picture(_ design: Design, _ pose: CritterView.Pose) -> NSImage? {
+    @MainActor static func picture(_ design: Design, _ pose: CritterView.Pose) -> NSImage? {
         let renderer = ImageRenderer(content: CritterView(design: design, pose: pose))
         renderer.scale = 1
         guard let drawn = renderer.cgImage else { return nil }

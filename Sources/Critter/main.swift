@@ -21,6 +21,7 @@ case .lineup(let file):
     try MainActor.assumeIsolated { try AppIcon.writeLineup(to: file) }
     exit(0)
 case .showcase: delegate = Showcase()
+case .gallery: delegate = Gallery()
 case .live, .demo: delegate = AppDelegate(isDemo: mode == .demo)
 }
 

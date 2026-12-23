@@ -89,8 +89,8 @@ struct LookoutView: View {
 }
 
 /// Walks in from past the edge, peeks round it, and steps right out. Out with nothing to show, it dozes off.
-private struct Caller: View {
-    private static let step: TimeInterval = 0.1
+struct Caller: View {
+    static let step: TimeInterval = 0.1
     /// Moves the critter out past the edge, except for the part that peeks.
     private static let hidden = LookoutView.border + (LookoutView.perch.width + CritterView.size.width) / 2 - LookoutView.peek
     /// Leaning, only the corner of its head shows. This is how far that is from its middle.
@@ -116,9 +116,9 @@ private struct Caller: View {
         TimelineView(.animation(minimumInterval: Self.step, paused: !isWalking && (!isDozing || still))) { tick in
             if isDozing, !isWalking {
                 // Without motion, a still picture of it asleep.
-                DozingCritter(design: design, age: still ? 2.4 : tick.date.timeIntervalSince(idleSince))
+                DozingCritter(design: design, age: still ? 2.4 : tick.date.timeIntervalSince(idleSince), isMirrored: side == .left)
             } else {
-                CritterView(design: design, pose: isWalking ? .stepping(Int(tick.date.timeIntervalSinceReferenceDate / Self.step) % 2) : count > 0 ? .waiting : .standing)
+                CritterView(design: design, pose: isWalking ? .stepping(Self.half(at: tick.date)) : count > 0 ? .waiting : .standing)
             }
         }
         // It always looks away from the edge it hides behind.
@@ -145,6 +145,9 @@ private struct Caller: View {
         .onChange(of: spot, walk)
         .onChange(of: isDozing && !isWalking, initial: true) { _, idle in idleSince = idle ? .now : .distantFuture }
     }
+
+    /// Which half of a step it's on.
+    static func half(at time: Date) -> Int { Int(time.timeIntervalSinceReferenceDate / step) % 2 }
 
     private var isLeaning: Bool { design.leans && here != .out }
     private var hidden: CGFloat { design.leans ? Self.leaning : Self.hidden }
