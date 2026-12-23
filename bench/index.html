@@ -266,20 +266,21 @@ const post = async (path, body) => { await fetch(path, { method: 'POST', headers
 const POSES = ['Standing', 'Waiting', 'Walking', 'Asleep', 'Peeking', 'Menu bar']
 let stills = []
 
-let onStage = ''
+let onStage = '', showsDone = localStorage.showsDone === 'true'
 function show() {
   if (onStage !== current + shown().label) { onStage = current + shown().label; vanish() }
   localStorage.critter = current
   const judged = critters().filter(d => d.id !== 'claude'), done = judged.filter(d => data.done[d.id]).length
   $('progress').textContent = `Critters · ${done} of ${judged.length} done`
-  $('critters').replaceChildren(...critters().map(d => {
+  const listed = critters().filter(d => showsDone || !data.done[d.id] || d.id === current)
+  $('critters').replaceChildren(...listed.map(d => {
     const chosen = versions(d.id).find(v => v.label === data.done[d.id]) || base(d.id)
     const face = make('canvas'), state = d.id === 'claude' ? make('small', { textContent: 'baseline' }) : data.done[d.id] ? make('small', { className: 'yes', textContent: '✓', title: 'Done' }) : ''
     draw(begin(face, SIZE.w, SIZE.h, 0.5), chosen, { pose: 'standing', x: 0, y: 0 })
     const row = make('button', { className: 'row', onclick() { current = d.id; show(); $('thread').scrollTop = 1e9 } }, face, make('span', { textContent: d.name }), state)
     row.setAttribute('aria-current', d.id === current)
     return row
-  }))
+  }), ...(done ? [make('button', { className: 'row', onclick() { showsDone = !showsDone; localStorage.showsDone = showsDone; show() } }, make('small', { textContent: showsDone ? 'Hide the done ones' : `Show ${done} done` }))] : []))
 
   const ticked = data.done[current] === shown().label
   $('title').textContent = base(current).name
