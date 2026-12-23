@@ -63,6 +63,7 @@ Choose one from **Critter** in the menu bar. Each has its own way of telling you
 | Bee | drifts up and down like a cloud |
 | Duck | quacks and flaps |
 | Cactus | bursts into flower and shakes its maracas |
+| Hedgehog | shakes the autumn leaves off its spines |
 
 The number beside it is how many chats are waiting. Red means a question, blue means a chat stopped with an error, and green means one finished. When nothing is waiting, working or recent, it falls asleep if you point at it.
 
