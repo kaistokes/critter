@@ -1833,7 +1833,7 @@ extension Design {
         body: [
             ".........BBB..BBB",
             "...c.c.cBLLLBBLLLB",
-            ".K.ccrccBLLLLBLLLLB",
+            "...ccrccBLLLLBLLLLB",
             "...cccccBLLLLBLLLLB",
             "...YYYYYYBLLLBLLLB",
             "..YYYYYYYYKKYYKKYY",
@@ -1848,7 +1848,7 @@ extension Design {
         waiting: [
             ".........BBB..BBB",
             "...c.c.cBLLLBBLLLB",
-            ".K.ccrccBLLLLBLLLLB",
+            "...ccrccBLLLLBLLLLB",
             "...cccccBLLLLBLLLLB",
             "...YYYYYYBLLLBLLLB",
             "..YYYYYYYYKKYYKKYY",
@@ -1866,7 +1866,7 @@ extension Design {
             Beat(hold: 0.4, body: [
                 ".........BBB..BBB",
                 "...c.c.cBLLLBBLLLB",
-                ".K.ccrccBLLLLBLLLLB",
+                "...ccrccBLLLLBLLLLB",
                 "...cccccBLLLLBLLLLB",
                 "...YYYYYYBLLLBLLLB",
                 "..YYYYYYYYKKYYKKYY",
@@ -1881,7 +1881,7 @@ extension Design {
             Beat(hold: 0.4, body: [
                 "",
                 "...c.c.c",
-                ".K.ccrcc",
+                "...ccrcc",
                 "...cccccBBB...BBB",
                 "...YYYYYBLLBB.BLLBB",
                 "..YYYYYYYBLLLBBLLLB",
@@ -1896,7 +1896,7 @@ extension Design {
             Beat(hold: 0.3, body: [
                 ".........BBB..BBB",
                 "...c.c.cBLLLBBLLLB",
-                ".K.ccrccBLLLLBLLLLB",
+                "...ccrccBLLLLBLLLLB",
                 "...cccccBLLLLBLLLLB",
                 "...YYYYYYBLLLBLLLB",
                 "..YYYYYYYYKKYYKKYY",
@@ -1912,7 +1912,7 @@ extension Design {
             Beat(hold: 0.3, body: [
                 "",
                 "...c.c.c",
-                ".K.ccrcc",
+                "...ccrcc",
                 "...cccccBBB...BBB",
                 "...YYYYYBLLBB.BLLBB",
                 "..YYYYYYYBLLLBBLLLB",
@@ -1929,7 +1929,7 @@ extension Design {
             Beat(hold: 0.4, body: [
                 ".........BBB..BBB",
                 "...c.c.cBLLLBBLLLB",
-                ".K.ccrccBLLLLBLLLLB",
+                "...ccrccBLLLLBLLLLB",
                 "...cccccBLLLLBLLLLB",
                 "...YYYYYYBLLLBLLLB",
                 "..YYYYYYYYKKYYKKYY",
@@ -1947,7 +1947,7 @@ extension Design {
             Beat(hold: 0.4, body: [
                 "",
                 "...c.c.c",
-                ".K.ccrcc",
+                "...ccrcc",
                 "...cccccBBB...BBB",
                 "...YYYYYBLLBB.BLLBB",
                 "..YYYYYYYBLLLBBLLLB",
@@ -1965,7 +1965,7 @@ extension Design {
             Beat(hold: 0.3, body: [
                 ".........BBB..BBB",
                 "...c.c.cBLLLBBLLLB",
-                ".K.ccrccBLLLLBLLLLB",
+                "...ccrccBLLLLBLLLLB",
                 "...cccccBLLLLBLLLLB",
                 "...YYYYYYBLLLBLLLB",
                 "..YYYYYYYYKKYYKKYY",
@@ -1982,7 +1982,7 @@ extension Design {
             Beat(hold: 0.3, body: [
                 "",
                 "...c.c.c",
-                ".K.ccrcc",
+                "...ccrcc",
                 "...cccccBBB...BBB",
                 "...YYYYYBLLBB.BLLBB",
                 "..YYYYYYYBLLLBBLLLB",
@@ -1998,7 +1998,7 @@ extension Design {
         ],
         asleep: [
             "...c.c.c",
-            ".K.ccrcc",
+            "...ccrcc",
             "...cccccBBB...BBB",
             "...YYYYYBLLBB.BLLBB",
             "..YYYYYYYBLLLBBLLLB",
