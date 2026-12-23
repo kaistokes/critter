@@ -15,12 +15,14 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     private let openNext: () -> Void
     private let animate: (Bool) -> Void
     private let dawdle: (Bool) -> Void
+    private let openStudio: () -> Void
     /// Which picture is up, so it's only drawn again when it changes.
     private var shown = ""
 
     init(store: ChatStore, shortcut: Shortcut, next: @escaping () -> Chat?, openNext: @escaping () -> Void,
          choose: @escaping (Design) -> Void,
-         animate: @escaping (Bool) -> Void = { _ in }, dawdle: @escaping (Bool) -> Void = { _ in }) {
+         animate: @escaping (Bool) -> Void = { _ in }, dawdle: @escaping (Bool) -> Void = { _ in },
+         openStudio: @escaping () -> Void = {}) {
         self.store = store
         self.choose = choose
         self.shortcut = shortcut
@@ -28,6 +30,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
         self.openNext = openNext
         self.animate = animate
         self.dawdle = dawdle
+        self.openStudio = openStudio
         super.init()
         item.autosaveName = "critter"
         item.button?.imagePosition = .imageLeading
@@ -35,6 +38,12 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
         menu.delegate = self
         item.menu = menu
         show(waiting: 0)
+    }
+
+    /// For when somebody else is picked, or the same one was redrawn.
+    func critterChanged(waiting: Int) {
+        shown = ""
+        show(waiting: waiting)
     }
 
     func show(waiting: Int) {
@@ -60,12 +69,10 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
 
         let critters = menu.addItem(withTitle: "Critter", action: nil, keyEquivalent: "")
         critters.submenu = NSMenu()
-        for design in Design.all {
-            let entry = add(design.name, #selector(chooseCritter(_:)), to: critters.submenu!)
-            entry.representedObject = design.id
-            entry.image = MainActor.assumeIsolated { Self.picture(design, .standing) }
-            entry.state = design.id == store.critter.id ? .on : .off
-        }
+        add(Design.all, to: critters.submenu!)
+        critters.submenu!.addItem(.separator())
+        add(Design.own, to: critters.submenu!)
+        add("Create Your Own…", #selector(showStudio), to: critters.submenu!)
         add("Animate While Waiting", #selector(toggleActing), to: menu).state = store.actsWhileWaiting ? .on : .off
         if store.critter.pace < 1 { add("Crawl Slowly", #selector(toggleDawdling), to: menu).state = store.letsThemDawdle ? .on : .off }
         let keys = menu.addItem(withTitle: "Shortcut", action: nil, keyEquivalent: "")
@@ -84,6 +91,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     }
 
     @objc private func open() { openNext() }
+    @objc private func showStudio() { openStudio() }
     @objc private func toggleActing() { animate(!store.actsWhileWaiting) }
     @objc private func toggleDawdling() { dawdle(!store.letsThemDawdle) }
     @objc private func toggleLogin() { LoginItem.toggle() }
@@ -104,6 +112,15 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     @objc private func showAbout() {
         NSApp.activate()
         NSApp.orderFrontStandardAboutPanel(nil)
+    }
+
+    private func add(_ designs: [Design], to menu: NSMenu) {
+        for design in designs {
+            let entry = add(design.name, #selector(chooseCritter(_:)), to: menu)
+            entry.representedObject = design.id
+            entry.image = MainActor.assumeIsolated { Self.picture(design, .standing) }
+            entry.state = design.id == store.critter.id ? .on : .off
+        }
     }
 
     private func note(_ text: String) -> NSMenuItem { NSMenuItem(title: text, action: nil, keyEquivalent: "") }

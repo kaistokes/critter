@@ -69,7 +69,16 @@ The number beside it is how many chats are waiting. Red means a question, blue m
 
 The snail takes its time. If that's too slow, turn off **Crawl Slowly** in the menu, which appears when you pick the snail. **Animate While Waiting** turns off everyone's movements while a chat waits.
 
-You can [draw your own](CONTRIBUTING.md#draw-a-critter). A critter is a few rows of letters.
+### Make your own
+
+Choose **Critter > Create Your Own…** in the menu bar to open the studio.
+
+1. Say what you'd like, such as "a sleepy otter that cracks open a shell", and press **Send**. Claude opens with the prompt filled in. Press Return there to start.
+2. Claude draws a few versions, and they appear in the studio. See each one hide, sleep and react to a chat, on light and dark.
+3. Say what you'd change. Claude keeps listening to the studio's chat box while its chat stays open.
+4. Press **Use This Critter** when you're happy. It joins the others in the menu.
+
+You need Claude Code, and it uses your Claude plan like any other chat. If you use Claude in a terminal, choose **More > Copy Prompt** and paste it there. Your critters are files in `~/Library/Application Support/Critter/Studio/mine`, so you can send one to a friend, who puts it in the same folder and opens Critter again.
 
 ## Use it
 
@@ -91,12 +100,13 @@ Critter makes no network requests and doesn't change Claude's files. It reads th
 | `~/.claude/projects` | What a working chat is doing, from its transcript |
 | `~/Library/Logs/Claude/main.log` | Which chat is on screen |
 
-It saves its own settings, plus when you last saw or hid each chat. It needs no Accessibility or Screen Recording permission.
+It saves its own settings, when you last saw or hid each chat, and what you make and say in the studio. Claude only sees the studio when you start a chat from it. It needs no Accessibility or Screen Recording permission.
 
 ## Limits
 
 - Claude doesn't document those files, so a Claude update can break Critter. I last tested it with Claude 19.39161.7. If it stops noticing chats, please [open an issue](https://github.com/kaistokes/critter/issues).
 - It's built for Claude Code in the Claude desktop app. For chats in a terminal it shows questions and running work, but not finished chats, and clicking one brings the terminal forward without choosing its tab.
+- The link that opens a new Claude chat from the studio isn't documented either. If it stops working, use **Copy Prompt**.
 - Critter doesn't update itself.
 
 ## Uninstall
@@ -110,6 +120,8 @@ Or, if you didn't use Homebrew:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kaistokes/critter/main/install.sh | bash -s -- --uninstall
 ```
+
+Critters you made stay in `~/Library/Application Support/Critter`. Delete that folder if you don't want them.
 
 ## Contributing
 

@@ -89,13 +89,13 @@ struct LookoutView: View {
 }
 
 /// Walks in from past the edge, peeks round it, and steps right out. Out with nothing to show, it dozes off.
-private struct Caller: View {
+struct Caller: View {
     private static let step: TimeInterval = 0.1
     /// Moves the critter out past the edge, except for the part that peeks.
     private static let hidden = LookoutView.border + (LookoutView.perch.width + CritterView.size.width) / 2 - LookoutView.peek
-    private static let lean = (tilt: Angle.degrees(40), lift: CGFloat(-6))
+    static let lean = (tilt: Angle.degrees(40), lift: CGFloat(-6))
     /// Every design stands on the bottom row, so it turns about a point below its middle.
-    private static let middle = UnitPoint(x: 0.5, y: 0.59)
+    static let middle = UnitPoint(x: 0.5, y: 0.59)
     private static let badge: CGFloat = 16
 
     let design: Design

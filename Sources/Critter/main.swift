@@ -23,6 +23,7 @@ case .lineup(let file):
 case .designs:
     print(String(decoding: try Design.exportAll(), as: UTF8.self))
     exit(0)
+case .studio(let arguments): exit(StudioTool.run(arguments))
 case .showcase: delegate = Showcase()
 case .live, .demo: delegate = AppDelegate(isDemo: mode == .demo)
 }

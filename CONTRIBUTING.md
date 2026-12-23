@@ -4,7 +4,7 @@ You need Xcode 16 or later.
 
 ```bash
 swift test
-swift run Critter --demo   # invented chats, saves nothing, never opens Claude
+swift run Critter --demo   # invented chats; only the studio saves anything or opens Claude
 swift build && python3 bench/server.py   # every critter in a browser page, with pretend chats to set it off
 swift run Critter --dump   # prints your real chats and their states
 ```
@@ -20,7 +20,11 @@ swift run Critter --dump   # prints your real chats and their states
 
 A `Snapshot` is every chat worth showing at one moment. `Poller` takes one each second while Claude is in front, and every three seconds otherwise. `WaitingQueue` puts the chats in order, `NewsDesk` decides what counts as news, and `Lookout` moves the critter.
 
+The studio is a folder that the app and Claude share. `StudioGuide` is what Claude reads, `StudioTool` is the `critter` script it runs, `DesignFile` checks what it drew, and `Studio` shows it. Set `CRITTER_STUDIO` to another folder to try it without touching your own critters.
+
 ## Draw a critter
+
+This is for critters that come with the app. To make one for yourself, use the studio.
 
 Every critter is a `Design` in `Sources/Critter/Design.swift`. It's made of rows of letters, one per cell, up to 20 wide and 17 tall:
 

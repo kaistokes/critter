@@ -37,19 +37,15 @@ struct Design: Identifiable {
     static let all = [claude, pigeon, frog, cat, ghost, snail, robot, penguin, axolotl, dragon, bee, duck, cactus, hedgehog]
     static let standard = claude
 
-    static func named(_ id: String?) -> Design { all.first { $0.id == id } ?? standard }
+    /// The ones you made in the studio. Main thread only.
+    nonisolated(unsafe) static var own: [Design] = []
+
+    static func named(_ id: String?) -> Design { (all + own).first { $0.id == id } ?? standard }
 }
 
 extension Design {
     static func exportAll() throws -> Data {
-        try JSONSerialization.data(withJSONObject: all.map { design in
-            [
-                "id": design.id, "name": design.name, "accent": String(design.accent), "leans": design.leans, "pace": design.pace,
-                "paints": Dictionary(uniqueKeysWithValues: design.paints.map { (String($0), String(format: "#%06X", $1)) }),
-                "act": design.act.map { ["hold": $0.hold, "rows": $0.body] },
-                "body": design.body, "waiting": design.waiting, "asleep": design.asleep, "legs": design.legs,
-            ]
-        })
+        try JSONSerialization.data(withJSONObject: all.map(\.fields))
     }
 }
 

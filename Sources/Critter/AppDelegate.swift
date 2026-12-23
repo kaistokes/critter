@@ -14,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var lookout: Lookout!
     private var shortcut: Shortcut!
     private var notifier: Notifier?
+    private var studio: StudioWindow!
     private var stayAwake: NSObjectProtocol?
     private var quitSignal: DispatchSourceSignal?
 
@@ -29,6 +30,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         poller = Poller(source: isDemo ? Demo() : Reader(), ledger: Ledger(defaults: defaults),
                         onReport: { [weak self] in self?.show($0) },
                         onNews: { [weak self] in self?.publish($0) })
+        Design.own = StudioFolder.standard.ownDesigns()
         store.critter = Design.named(defaults?.string(forKey: Self.critterKey))
         store.actsWhileWaiting = defaults?.object(forKey: Self.actKey) as? Bool ?? true
         store.letsThemDawdle = defaults?.object(forKey: Self.dawdleKey) as? Bool ?? true
@@ -36,7 +38,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         shortcut = Shortcut(defaults: defaults) { [weak self] in self?.openNext() }
         menuBar = MenuBarItem(store: store, shortcut: shortcut, next: { [lookout] in lookout?.next },
                               openNext: { [weak self] in self?.openNext() }, choose: { [weak self] in self?.choose($0) },
-                              animate: { [weak self] in self?.animate($0) }, dawdle: { [weak self] in self?.dawdle($0) })
+                              animate: { [weak self] in self?.animate($0) }, dawdle: { [weak self] in self?.dawdle($0) },
+                              openStudio: { [weak self] in MainActor.assumeIsolated { self?.studio.show() } })
+        studio = MainActor.assumeIsolated {
+            StudioWindow(studio: Studio(use: { [weak self] in self?.choose($0) }, ownChanged: { [weak self] in self?.reloadOwn() }))
+        }
         store.open = { [weak self] in self?.open($0) }
         store.dismiss = { [poller] in poller?.dismiss($0.threadID) }
         store.markRead = { [lookout] in lookout?.markRead($0) }
@@ -70,8 +76,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func choose(_ design: Design) {
         store.critter = design
         defaults?.set(design.id, forKey: Self.critterKey)
-        menuBar.show(waiting: lookout.waiting)
+        menuBar.critterChanged(waiting: lookout.waiting)
         lookout.sayHello()
+    }
+
+    private func reloadOwn() {
+        Design.own = StudioFolder.standard.ownDesigns()
+        // Its critter may have gone in the Trash.
+        if Design.named(store.critter.id).id != store.critter.id { choose(.standard) }
     }
 
     private func animate(_ acts: Bool) {

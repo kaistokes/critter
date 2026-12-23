@@ -14,19 +14,30 @@ struct CritterView: View {
     var pose = Pose.standing
     /// Cells it settles as it breathes out.
     var sink = 0
+    var scale: CGFloat = 1
+
+    var body: some View { RowsView(rows: design.rows(pose), paints: design.paints, cell: Self.cell * scale, sink: sink) }
+}
+
+/// Rows of letters as coloured cells, standing on the bottom.
+struct RowsView: View {
+    let rows: [String]
+    let paints: [Character: Int]
+    let cell: CGFloat
+    var sink = 0
 
     var body: some View {
         Canvas { context, _ in
-            let rows = design.rows(pose), top = Design.height - rows.count + sink
+            let top = Design.height - rows.count + sink
             for (y, row) in rows.enumerated() {
                 for (x, mark) in row.enumerated() {
-                    guard let paint = design.paints[mark] else { continue }
-                    let square = CGRect(x: CGFloat(x) * Self.cell, y: CGFloat(y + top) * Self.cell, width: Self.cell, height: Self.cell)
+                    guard let paint = paints[mark] else { continue }
+                    let square = CGRect(x: CGFloat(x) * cell, y: CGFloat(y + top) * cell, width: cell, height: cell)
                     context.fill(Path(square), with: .color(Color(hex: paint)), style: FillStyle(antialiased: false))
                 }
             }
         }
-        .frame(width: Self.size.width, height: Self.size.height)
+        .frame(width: CGFloat(Design.width) * cell, height: CGFloat(Design.height) * cell)
     }
 }
 

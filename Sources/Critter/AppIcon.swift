@@ -7,12 +7,8 @@ import SwiftUI
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for points in [16, 32, 128, 256, 512] {
             for factor in [1, 2] {
-                let renderer = ImageRenderer(content: Picture())
-                renderer.scale = CGFloat(points * factor) / Picture.side
-                guard let image = renderer.cgImage,
-                      let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
-                else { throw CocoaError(.fileWriteUnknown) }
-                try png.write(to: folder.appendingPathComponent("icon_\(points)x\(points)\(factor == 2 ? "@2x" : "").png"))
+                try writePNG(Picture(), scale: CGFloat(points * factor) / Picture.side,
+                             to: folder.appendingPathComponent("icon_\(points)x\(points)\(factor == 2 ? "@2x" : "").png"))
             }
         }
     }
@@ -25,8 +21,12 @@ import SwiftUI
                 HStack(spacing: 14) { ForEach(row) { CritterView(design: $0, pose: .waiting) } }
             }
         }
-        let renderer = ImageRenderer(content: everyone)
-        renderer.scale = 4
+        try writePNG(everyone, scale: 4, to: file)
+    }
+
+    static func writePNG(_ view: some View, scale: CGFloat, to file: URL) throws {
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = scale
         guard let image = renderer.cgImage,
               let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
         else { throw CocoaError(.fileWriteUnknown) }

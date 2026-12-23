@@ -14,8 +14,8 @@ import Testing
             return try #require(menu.item(withTitle: "Critter")?.submenu)
         }
 
-        #expect(try critters().items.count == Design.all.count)
-        #expect(try critters().items.allSatisfy { $0.image != nil })
+        #expect(try critters().items.filter { $0.image != nil }.map(\.title) == Design.all.map(\.name))
+        #expect(try critters().items.last?.title == "Create Your Own…")
         #expect(try critters().items.filter { $0.state == .on }.map(\.title) == ["Claude Critter"])
         try critters().performActionForItem(at: Design.all.firstIndex { $0.id == "frog" }!)
         #expect(try critters().items.filter { $0.state == .on }.map(\.title) == ["Frog"])
