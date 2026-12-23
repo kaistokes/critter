@@ -1,0 +1,41 @@
+# Contributing
+
+You need Xcode 16 or later.
+
+```bash
+swift test
+swift run Critter --demo   # invented chats, saves nothing, never opens Claude
+swift run Critter --dump   # prints your real chats and their states
+```
+
+`--dump` shows your chat titles, so remove them before you paste its output into an issue.
+
+## How it fits together
+
+| Folder | Does |
+|---|---|
+| `Sources/CritterCore` | Reads Claude's files and decides each chat's state and who is next. Foundation only. |
+| `Sources/Critter` | The critter, its notes, the menu bar, notifications and the shortcut. |
+
+A `Snapshot` is every chat worth showing at one moment. `Poller` takes one each second while Claude is in front, and every three seconds otherwise. `WaitingQueue` puts the chats in order, `NewsDesk` decides what counts as news, and `Lookout` moves the critter.
+
+## Draw a critter
+
+Every critter is a `Design` in `Sources/Critter/Design.swift`. It's made of rows of letters, one per cell, up to 20 wide and 17 tall:
+
+```swift
+body: [
+    "...GGGG......GGGG",
+    "..GWWWWG....GWWWWG",
+    "..GEEWWGGGGGGEEWWG",
+```
+
+`paints` gives each letter a colour, and a dot is empty. A design needs a body, a body for when a chat is waiting, a sleeping pose and three sets of legs. Face it left, or straight ahead. Add it to `Design.all`, and the menu and tests pick it up. `swift run Critter --lineup docs/critters.png` redraws the picture in the README.
+
+## Releasing
+
+1. Change `VERSION`.
+2. Run `scripts/package.sh`. It builds for Apple silicon and Intel, then writes `dist/` and `Formula/critter.rb`.
+3. Record the scene again if the scene changed: `swift scripts/record-showcase.swift build/Critter.app/Contents/MacOS/Critter docs/showcase.gif`
+4. Commit, then publish the files: `gh release create "v$(cat VERSION)" dist/Critter.zip dist/Critter.zip.sha256`
+5. Copy `Formula/critter.rb` to `Formula/` in `kaistokes/homebrew-tap`.

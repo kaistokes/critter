@@ -1,0 +1,82 @@
+import SwiftUI
+
+/// Whoever you picked, in one pose.
+struct CritterView: View {
+    enum Pose: Equatable { case standing, waiting, stepping(Int), asleep }
+
+    static let cell: CGFloat = 2
+    static let size = CGSize(width: CGFloat(Design.width) * cell, height: CGFloat(Design.height) * cell)
+
+    let design: Design
+    var pose = Pose.standing
+    /// Cells it settles as it breathes out.
+    var sink = 0
+
+    var body: some View {
+        Canvas { context, _ in
+            let rows = design.rows(pose), top = Design.height - rows.count + sink
+            for (y, row) in rows.enumerated() {
+                for (x, mark) in row.enumerated() {
+                    guard let paint = design.paints[mark] else { continue }
+                    let square = CGRect(x: CGFloat(x) * Self.cell, y: CGFloat(y + top) * Self.cell, width: Self.cell, height: Self.cell)
+                    context.fill(Path(square), with: .color(Color(hex: paint)), style: FillStyle(antialiased: false))
+                }
+            }
+        }
+        .frame(width: Self.size.width, height: Self.size.height)
+    }
+}
+
+extension Design {
+    func rows(_ pose: CritterView.Pose) -> [String] {
+        switch pose {
+        case .standing: body + legs[0]
+        case .waiting: waiting + legs[0]
+        case .stepping(let half): body + legs[1 + half % 2]
+        case .asleep: asleep
+        }
+    }
+}
+
+/// The critter with nothing to do: it settles down, shuts its eyes and snores.
+struct DozingCritter: View {
+    private static let asleep: TimeInterval = 0.6
+    private static let breath: TimeInterval = 2.4
+    private static let z = ["XXXX", "..X.", ".X..", "XXXX"]
+    private static let snore = CGSize(width: 24, height: 38)
+
+    let design: Design
+    /// Seconds since it had nothing to do.
+    let age: TimeInterval
+
+    var body: some View {
+        CritterView(design: design, pose: age < Self.asleep ? .standing : .asleep, sink: isBreathingOut ? 1 : 0)
+            .overlay(alignment: .topLeading) { snores.offset(x: -14, y: -22) }
+    }
+
+    private var isBreathingOut: Bool {
+        age >= Self.asleep && (age - Self.asleep).truncatingRemainder(dividingBy: Self.breath) < Self.breath / 2
+    }
+
+    /// Two at a time, each growing as it drifts up and away from the edge.
+    private var snores: some View {
+        Canvas { context, size in
+            for start in [0, Self.breath / 2] {
+                let time = age - Self.asleep - start
+                guard time >= 0 else { continue }
+                let rise = time.truncatingRemainder(dividingBy: Self.breath) / Self.breath
+                let cell: CGFloat = rise < 0.3 ? 1.5 : rise < 0.65 ? 2 : 2.5
+                let left = size.width - 10 - (rise * 12).rounded()
+                let top = ((1 - rise) * (size.height - 10)).rounded()
+                var letter = Path()
+                for (y, row) in Self.z.enumerated() {
+                    for (x, mark) in row.enumerated() where mark == "X" {
+                        letter.addRect(CGRect(x: left + CGFloat(x) * cell, y: top + CGFloat(y) * cell, width: cell, height: cell))
+                    }
+                }
+                context.fill(letter, with: .color(design.colour.opacity(rise > 0.75 ? (1 - rise) * 4 : 1)))
+            }
+        }
+        .frame(width: Self.snore.width, height: Self.snore.height)
+    }
+}
