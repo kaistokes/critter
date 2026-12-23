@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critter bench</title>
+<style>
+:root {
+  --page: #FAF9F5; --side: #F3F1E9; --card: #FFFFFF; --bubble: #EFEBE0; --line: #1F1E1D1F; --text: #1F1E1D; --soft: #6B6963;
+  --accent: #C6613F; --picked: #E6E2D5; --good: #4A6D2B; --desk: #CFC9BA;
+  --shadow: 0 2px 10px #00000022;
+  color-scheme: light;
+}
+[data-theme=dark] {
+  --page: #262624; --side: #1F1E1D; --card: #30302E; --bubble: #141413; --line: #FFFFFF22; --text: #F5F4EE; --soft: #A8A69D;
+  --accent: #D97757; --picked: #383733; --good: #9CC56F; --desk: #121211;
+  --shadow: 0 2px 10px #00000066;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; scrollbar-width: thin; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: var(--desk); color: var(--text); font: 14px/1.45 -apple-system, system-ui, sans-serif; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+canvas { display: block; }
+
+#menubar { display: flex; align-items: center; justify-content: flex-end; gap: 14px; height: 26px; padding: 0 14px; font-size: 13px; }
+#menubar span { display: flex; align-items: center; gap: 4px; }
+
+#window { position: relative; flex: 1; min-height: 0; margin: 0 10px; display: flex; overflow: hidden; border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+aside { width: 212px; flex: none; display: flex; flex-direction: column; padding: 12px 8px; background: var(--side); border-right: 1px solid var(--line); overflow-y: auto; }
+.lights { display: flex; gap: 8px; padding: 2px 8px 14px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+aside h2 { margin: 12px 8px 4px; font-size: 12px; font-weight: 500; color: var(--soft); }
+.row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: 0; border-radius: 8px; background: none; text-align: left; }
+.row:hover, .row[aria-current=true] { background: var(--picked); }
+.row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row small { color: var(--soft); }
+.row .yes { color: var(--good); font-weight: 700; }
+.fake { cursor: default; font-size: 13px; }
+.fake:hover { background: none; }
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--soft)); }
+
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+#work { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#talk { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+@container (min-width: 940px) {
+  #work { flex-direction: row; }
+  #sheet { max-height: none !important; padding-right: 14px !important; border-bottom: 0 !important; border-right: 1px solid var(--line); }
+}
+header { display: flex; align-items: center; gap: 12px; height: 52px; flex: none; padding: 0 16px; border-bottom: 1px solid var(--line); }
+header h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 600; }
+.done { padding: 6px 14px; border: 1px solid var(--good); border-radius: 8px; background: none; color: var(--good); font-weight: 600; }
+.done[aria-pressed=true] { background: var(--good); color: var(--page); }
+
+#sheet { flex: none; max-height: 55%; overflow: auto; padding: 6px 84px 8px 16px; border-bottom: 1px solid var(--line); }
+#sheet table { border-collapse: collapse; }
+#sheet th { padding: 4px 6px; font-size: 12px; font-weight: 500; color: var(--soft); text-align: center; }
+#sheet th:first-child { text-align: left; }
+#sheet td { padding: 2px 3px; }
+#sheet th { position: sticky; top: -6px; background: var(--page); z-index: 1; }
+.version { width: 116px; padding: 8px; border: 1px solid transparent; border-radius: 8px; background: none; text-align: left; }
+.version b { display: block; font-weight: 600; }
+.version small { display: block; line-height: 1.3; color: var(--soft); }
+.version[aria-pressed=true] { border-color: var(--accent); background: var(--card); }
+.version:disabled { cursor: default; }
+.still { background: color-mix(in srgb, var(--text) 4%, transparent); border-radius: 4px; }
+
+#thread { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 84px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.you { align-self: flex-end; max-width: 78%; padding: 9px 14px; border-radius: 14px; background: var(--bubble); white-space: pre-wrap; overflow-wrap: anywhere; }
+.claude { max-width: 640px; font: 16px/1.55 ui-serif, Georgia, serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tick, .wait { font-size: 13px; color: var(--soft); }
+.tick { align-self: center; }
+.you small { display: block; margin-top: 2px; font-size: 11px; color: var(--soft); }
+
+#composer { flex: none; margin: 0 16px 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+#composer textarea { display: block; width: 100%; height: 46px; border: 0; outline: 0; resize: none; background: none; }
+#composer div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 99px; background: none; font-size: 12px; color: var(--soft); }
+.chip:hover { color: var(--text); }
+.send { margin-left: auto; width: 32px; height: 32px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font-size: 17px; line-height: 1; }
+.send:disabled { opacity: .4; cursor: default; }
+
+#elsewhere { position: absolute; inset: 0; display: none; place-content: center; text-align: center; background: var(--side); color: var(--soft); }
+.away #elsewhere { display: grid; }
+
+#lookout { position: absolute; display: flex; gap: 8px; pointer-events: none; }
+#lookout.open { pointer-events: auto; }
+#lookout.up { align-items: flex-end; }
+#lookout.left { flex-direction: row-reverse; }
+#perch { width: 76px; height: 78px; margin: 0 0 -14px -14px; touch-action: none; }
+#lookout.left #perch { margin: 0 -14px -14px 0; }
+#lookout.up #perch { margin-bottom: 0; }
+#notes { width: 280px; padding: 14px 0; display: flex; flex-direction: column; gap: 6px; animation: slide .22s ease-out; }
+#lookout.left #notes { --from: -12px; }
+@keyframes slide { from { opacity: 0; transform: translateX(var(--from, 12px)); } }
+.note { position: relative; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.note > button:first-child { display: block; width: 100%; padding: 10px 28px 10px 12px; border: 0; border-radius: 10px; background: none; text-align: left; }
+.note > button:first-child:hover { background: var(--line); }
+.note b { display: block; font-size: 13px; font-weight: 600; }
+.note small { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--soft); }
+.note p { margin: 3px 0 0; font-size: 12px; }
+.note .x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border: 0; background: none; color: var(--soft); }
+#notes hr { width: 100%; margin: 5px 0; border: 0; border-top: 2px solid var(--line); }
+
+#bar { flex: none; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; padding: 9px 12px; font-size: 13px; }
+#bar button { padding: 5px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+#bar button:hover { background: var(--picked); }
+#bar button[aria-pressed=true] { background: var(--text); color: var(--page); }
+#bar .gap { flex: 1; }
+#hint { flex-basis: 100%; min-height: 19px; color: var(--soft); }
+</style>
+</head>
+<body>
+<div id="menubar"><span title="How it looks in the menu bar"><canvas id="tiny"></canvas><b id="tinyCount"></b></span><span id="clock"></span></div>
+
+<div id="window">
+  <aside>
+    <div class="lights"><i></i><i></i><i></i></div>
+    <h2 id="progress">Critters</h2>
+    <div id="critters"></div>
+    <h2>Pretend chats</h2>
+    <div id="fakes"></div>
+  </aside>
+  <main>
+    <header><h1 id="title"></h1><button class="done" id="done"></button></header>
+    <div id="work">
+    <div id="sheet"></div>
+    <div id="talk">
+    <div id="thread" aria-live="polite"></div>
+    <form id="composer">
+      <textarea id="text" aria-label="Your thoughts"></textarea>
+      <div>
+        <button type="button" class="chip" data-say="Show me some new versions of this one.">New versions</button>
+        <button type="button" class="chip" data-say="I like the look, but give it a different reaction.">Different reaction</button>
+        <button type="button" class="chip" data-say="Drop this critter from the set.">Drop it</button>
+        <button class="send" id="send" aria-label="Send" disabled>↑</button>
+      </div>
+    </form>
+    </div>
+    </div>
+  </main>
+  <div id="elsewhere"><p>You're in another app now.<br>The critter only comes back for messages you haven't seen.</p></div>
+  <div id="lookout"><canvas id="perch" role="button" aria-label="The critter"></canvas></div>
+</div>
+
+<div id="bar">
+  <span>From another chat:</span>
+  <button data-event="needsYou">Question</button>
+  <button data-event="finished">Finished</button>
+  <button data-event="failed">Error</button>
+  <button data-event="working">Working</button>
+  <button id="clear">Clear</button>
+  <span class="gap"></span>
+  <button id="other" aria-pressed="false">In another app</button>
+  <button id="flip" aria-pressed="false">Left edge</button>
+  <button id="slow" aria-pressed="false">Slow motion</button>
+  <button id="dark" aria-pressed="false">Dark</button>
+  <div id="hint">Press a button to set the critter off, then point at it, click it or drag it.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id)
+const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e }
+
+/* Sizes and timings from LookoutView.swift and CritterView.swift, in points. */
+const BORDER = 14, PERCH = { w: 48, h: 50 }, SIZE = { w: 40, h: 34 }, ROWS = 17, CELL = 2, PEEK = 18, WALK = 0.6
+const HIDDEN = BORDER + (PERCH.w + SIZE.w) / 2 - PEEK
+const LEAN = { tilt: -40, reach: 20, lift: -6 }, LEANING = BORDER + PERCH.w / 2 + LEAN.reach - PEEK
+const DOZE = 0.6, BREATH = 2.4, Z = ['XXXX', '..X.', '.X..', 'XXXX']
+const STAY = 6, GRACE = 0.25, USUAL_DROP = 60, MARGIN = 8
+const COLOURS = { needsYou: '#C23B21', failed: '#406182', finished: '#4A6E2B', working: '#6B6B75', resting: '#8a8a8a' }
+const HEADINGS = { needsYou: 'Needs you', failed: 'Stopped', finished: 'Finished', working: 'Writing' }
+
+/* ---------- Drawing ---------- */
+
+const rowsFor = (d, pose, half) => pose === 'asleep' ? d.asleep
+  : (pose === 'waiting' ? d.waiting : d.body).concat(d.legs[pose === 'stepping' ? 1 + half : 0])
+
+function paint(c, d, pose, half, sink = 0) {
+  const rows = rowsFor(d, pose, half), top = ROWS - rows.length + sink
+  rows.forEach((row, y) => [...row].forEach((mark, x) => {
+    if (d.paints[mark]) { c.fillStyle = d.paints[mark]; c.fillRect(x * CELL, (y + top) * CELL, CELL, CELL) }
+  }))
+}
+
+/* One critter with its top left corner at x, y. `age` is how long it has had nothing to do. */
+function draw(c, d, { pose, x, y, half = 0, lean = 0, age, mirrored = false }) {
+  c.save()
+  c.translate(x, y + lean * LEAN.lift)
+  if (lean) {
+    c.translate(SIZE.w / 2, SIZE.h * 0.59)
+    c.rotate(lean * LEAN.tilt * Math.PI / 180)
+    c.translate(-SIZE.w / 2, -SIZE.h * 0.59)
+  }
+  if (age === undefined) paint(c, d, pose, half)
+  else {
+    const asleep = age - DOZE
+    paint(c, d, asleep < 0 ? 'standing' : 'asleep', 0, asleep >= 0 && asleep % BREATH < BREATH / 2 ? 1 : 0)
+    for (const start of [0, BREATH / 2]) {
+      const time = asleep - start
+      if (time < 0) continue
+      const rise = (time % BREATH) / BREATH, cell = rise < 0.3 ? 1.5 : rise < 0.65 ? 2 : 2.5
+      const left = 14 - Math.round(rise * 12) - 14, top = Math.round((1 - rise) * 28) - 22
+      c.globalAlpha = rise > 0.75 ? (1 - rise) * 4 : 1
+      c.fillStyle = d.paints[d.accent]
+      Z.forEach((row, j) => [...row].forEach((m, i) => { if (m === 'X') c.fillRect(left + (mirrored ? 3 - i : i) * cell, top + j * cell, cell, cell) }))
+    }
+  }
+  c.restore()
+}
+
+/* Clears a canvas of w by h points, each `scale` pixels wide, and mirrors it for the left edge. */
+function begin(canvas, w, h, scale, mirrored) {
+  const dense = devicePixelRatio * scale, wide = Math.round(w * dense), high = Math.round(h * dense)
+  if (canvas.width !== wide || canvas.height !== high) {
+    canvas.width = wide; canvas.height = high
+    canvas.style.width = w * scale + 'px'; canvas.style.height = h * scale + 'px'
+  }
+  const c = canvas.getContext('2d')
+  c.setTransform(dense, 0, 0, dense, 0, 0)
+  c.clearRect(0, 0, w, h)
+  if (mirrored) { c.translate(w, 0); c.scale(-1, 1) }
+  return c
+}
+
+/* Time that slow motion can stretch. */
+let clock = 0, last = performance.now(), speed = 1
+const laters = new Set()
+const after = (delay, act) => { const job = { at: clock + delay, act }; laters.add(job); return job }
+const cancel = job => laters.delete(job)
+
+/* ---------- What is being judged ---------- */
+
+let data = null, current = localStorage.critter || '', picked = JSON.parse(localStorage.picked || '{}')
+const ORDER = ['claude', 'cat', 'robot', 'pigeon', 'snail', 'frog', 'ghost']
+const critters = () => [...data.designs].sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99)
+const base = id => data.designs.find(d => d.id === id)
+const versions = id => [{ ...base(id), label: 'A', note: 'In the app now' }, ...(data.drafts[id] || []).map(v => ({ ...base(id), ...v }))]
+const shown = () => { const all = versions(current); return all.find(v => v.label === picked[current]) || all.find(v => v.label === data.done[current]) || all[0] }
+const isBaseline = () => current === 'claude'
+
+async function load() {
+  let fresh
+  try { fresh = await (await fetch('/data')).json() } catch { return $('hint').textContent = 'The page lost its server. Ask Claude to start it again.' }
+  if (JSON.stringify(fresh) === JSON.stringify(data)) return
+  data = fresh
+  if (!base(current)) current = critters().find(d => d.id !== 'claude' && !data.done[d.id])?.id || 'claude'
+  show()
+}
+const post = async (path, body) => { await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); await load() }
+
+const POSES = ['Standing', 'Waiting', 'Walking', 'Asleep', 'Peeking', 'Menu bar']
+let stills = []
+
+function show() {
+  localStorage.critter = current
+  const judged = critters().filter(d => d.id !== 'claude'), done = judged.filter(d => data.done[d.id]).length
+  $('progress').textContent = `Critters · ${done} of ${judged.length} done`
+  $('critters').replaceChildren(...critters().map(d => {
+    const chosen = versions(d.id).find(v => v.label === data.done[d.id]) || base(d.id)
+    const face = make('canvas'), state = d.id === 'claude' ? make('small', { textContent: 'baseline' }) : data.done[d.id] ? make('small', { className: 'yes', textContent: '✓', title: 'Done' }) : ''
+    draw(begin(face, SIZE.w, SIZE.h, 0.5), chosen, { pose: 'standing', x: 0, y: 0 })
+    const row = make('button', { className: 'row', onclick() { current = d.id; show(); $('thread').scrollTop = 1e9 } }, face, make('span', { textContent: d.name }), state)
+    row.setAttribute('aria-current', d.id === current)
+    return row
+  }))
+
+  const ticked = data.done[current] === shown().label
+  $('title').textContent = base(current).name
+  $('done').hidden = isBaseline()
+  for (const chip of document.querySelectorAll('.chip')) chip.hidden = isBaseline()
+  $('done').setAttribute('aria-pressed', ticked)
+  $('done').textContent = ticked ? '✓ Done' : `✓ Happy with ${shown().label}`
+  $('text').placeholder = isBaseline() ? 'Anything about the app as a whole?' : `What do you think of the ${base(current).name.toLowerCase()}?`
+
+  stills = []
+  const line = (d, judging) => {
+    const pick = make('button', { className: 'version', disabled: !judging, onclick() { picked[current] = d.label; localStorage.picked = JSON.stringify(picked); show() } },
+      make('b', { textContent: judging ? `Version ${d.label}` : 'Claude Critter' }), make('small', { textContent: judging ? d.note : 'For comparison' }))
+    if (judging) pick.setAttribute('aria-pressed', d.label === shown().label)
+    return make('tr', {}, make('td', {}, pick), ...POSES.map(pose => {
+      const canvas = make('canvas', { className: 'still' })
+      stills.push({ canvas, d, pose })
+      return make('td', {}, canvas)
+    }))
+  }
+  $('sheet').replaceChildren(make('table', {}, make('tr', {}, make('th'), ...POSES.map(p => make('th', { textContent: p }))),
+    ...versions(current).map(v => line(v, true)), ...(isBaseline() ? [] : [line(base('claude'), false)])))
+
+  const words = data.messages.filter(m => m.critter === current), latest = words.at(-1)
+  const lines = words.map(m => m.from === 'you' ? make('div', { className: 'you', textContent: m.text }, ...(m.version && !isBaseline() ? [make('small', { textContent: `about version ${m.version}` })] : []))
+    : make('div', { className: m.from, textContent: m.from === 'tick' ? (m.version ? `You're happy with version ${m.version}.` : 'You took the tick off.') : m.text }))
+  if (latest?.from === 'you') lines.push(make('div', { className: 'wait', textContent: latest.seen ? 'Claude is on it. New versions show up above.' : 'Sent' }))
+  const thread = $('thread'), atEnd = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 60
+  thread.replaceChildren(...lines)
+  if (atEnd || latest?.from === 'you') thread.scrollTop = thread.scrollHeight
+  render()
+}
+
+const say = text => { $('thread').scrollTop = 1e9; return post('/say', { from: 'you', critter: current, version: shown().label, text }) }
+$('composer').onsubmit = async e => {
+  e.preventDefault()
+  const text = $('text').value.trim()
+  if (!text) return
+  $('text').value = ''; $('send').disabled = true
+  try { await say(text) } catch { $('text').value = text; $('send').disabled = false; $('hint').textContent = "That didn't send. Ask Claude to start the page's server again." }
+}
+$('text').oninput = () => $('send').disabled = !$('text').value.trim()
+$('text').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('composer').requestSubmit() } }
+for (const chip of document.querySelectorAll('[data-say]')) chip.onclick = () => say(chip.dataset.say)
+$('done').onclick = async () => {
+  const isDone = data.done[current] === shown().label
+  await post('/tick', { critter: current, version: isDone ? null : shown().label })
+  if (isDone) return
+  const next = critters().find(d => d.id !== 'claude' && !data.done[d.id])
+  if (next) { current = next.id; show(); $('hint').textContent = `Next up: the ${next.name.toLowerCase()}.` } else $('hint').textContent = "That's every critter done."
+}
+
+/* ---------- Pretend chats ---------- */
+
+const chats = [
+  ['Rewrite the lantern checkout page', 'lantern', { needsYou: 'Which of the two layouts should I keep?', finished: 'New layout is in, with tests', failed: 'The tests could not start' }],
+  ['Pick a name for the orchard newsletter', 'orchard', { needsYou: 'Choose one of three names so I can finish the header', finished: 'Header is done and the proof is ready', failed: 'The image would not upload' }],
+  ['Import last year’s harvest spreadsheet', 'orchard', { needsYou: 'Two rows share an ID. Which one is right?', finished: 'All 412 rows are in', failed: 'The connection dropped while the file was uploading' }],
+  ['Tide tables show the wrong day near midnight', 'tidepool', { needsYou: 'Should old entries be corrected too?', finished: 'Fixed the time zone and added a test', failed: 'Ran out of disk space during the build' }],
+].map(([title, folder, details], id) => ({ id, title, folder, details, state: null, since: 0, read: false, left: null }))
+const RANK = { needsYou: 0, failed: 1, finished: 2 }
+const wants = c => c.state in RANK
+const waiting = () => chats.filter(wants).sort((a, b) => RANK[a.state] - RANK[b.state] || a.since - b.since)
+const unread = () => waiting().filter(c => !c.read)
+let turn = 0
+
+function happen(state) {
+  const order = [...chats].sort((a, b) => a.since - b.since)
+  const chat = (state !== 'working' && order.find(c => c.state === 'working')) || order.find(c => !c.state || c.state === 'resting') || order[0]
+  Object.assign(chat, { state, since: ++turn, read: false, left: null })
+  if (state === 'working') $('hint').textContent = 'A working chat doesn’t make the critter step out. Point at it to see who is working, then press Finished.'
+  else {
+    $('hint').textContent = `${HEADINGS[state]}: it steps out for ${STAY} seconds, then goes back to peeking with the number still up.`
+    newcomer = chat
+    cancel(newsEnds)
+    newsEnds = after(STAY, () => { newcomer = null; render() })
+  }
+  render()
+}
+
+function visit(chat) {
+  Object.assign(chat, { state: 'resting', read: true, left: ++turn })
+  $('hint').textContent = `Opened “${chat.title}”. In the app, Claude would switch to that chat.`
+  hovered = false; justRead.clear(); newcomer = null
+  render()
+}
+
+/* ---------- The lookout, following Lookout.swift ---------- */
+
+let side = 'right', drop = USUAL_DROP, inFront = true, hovered = false, newcomer = null, stance = 'tucked', drag = null, caller = null
+let newsEnds, hoverEnds, tuckEnds, listed = '', count = 0, colour = '', dozing = false, idleSince = 0
+const justRead = new Set()
+/* 0 is right out, 1 peeking, 2 past the edge. */
+const walk = { from: 2, to: 2, at: -9 }
+const PLACE = { out: 0, leaving: 1, tucked: 1, gone: 2 }
+
+function goTo(place) {
+  if (walk.to === place) return
+  Object.assign(walk, { from: where(), to: place, at: clock })
+}
+function where() {
+  const t = (clock - walk.at) / WALK
+  if (t >= 1.25 || t >= 1 && walk.to) return walk.to
+  /* A spring with a bounce of 0.2 on the way out, ease in and out on the way back. */
+  const w = 2 * Math.PI, damp = 0.8 * w, ring = w * 0.6
+  const eased = walk.to ? (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2) : 1 - Math.exp(-damp * t) * (Math.cos(ring * t) + damp / ring * Math.sin(ring * t))
+  return walk.from + (walk.to - walk.from) * eased
+}
+const isWalking = () => clock - walk.at < WALK * (walk.to ? 1 : 1.25)
+
+function settle(out) {
+  if (out) { cancel(tuckEnds); stance = 'out' }
+  else if (stance === 'out' || stance === 'gone') { cancel(tuckEnds); stance = 'leaving'; tuckEnds = after(WALK, () => { stance = 'tucked'; render() }) }
+}
+
+function render() {
+  if (!data) return
+  const all = waiting(), fresh = unread()
+  const list = inFront ? (all.length ? all : chats.filter(c => c.state === 'working')) : all.filter(c => justRead.has(c) || !c.read)
+  const recent = inFront ? chats.filter(c => c.state === 'resting').sort((a, b) => b.left - a.left) : []
+  const needed = inFront || list.length > 0
+  if (hovered && list.length === 1 && fresh.length === 1) return markRead(fresh[0])
+
+  const news = fresh.includes(newcomer) ? newcomer : null
+  if (needed) settle(Boolean(drag || hovered || news))
+  else if (stance !== 'gone') { cancel(tuckEnds); stance = 'gone' }
+  goTo(PLACE[stance])
+  caller = news || fresh[0] || list[0] || recent[0]
+  count = inFront ? all.length : fresh.length
+  if (caller) colour = COLOURS[caller.state]
+  const open = needed && hovered && !drag, idle = open && !list.length && !recent.length
+  if (idle && !dozing) idleSince = null
+  dozing = idle
+
+  $('tinyCount').textContent = all.length || ''
+  $('fakes').replaceChildren(...chats.map(c => {
+    const dot = make('i', { className: 'dot' }); dot.style.setProperty('--dot', COLOURS[c.state] || 'transparent')
+    return make('div', { className: 'row fake', title: HEADINGS[c.state] || '' }, dot, make('span', { textContent: c.title }))
+  }))
+  drawNotes(open && !idle ? list : null, recent)
+}
+
+function markRead(chat) {
+  if (chat.read || !wants(chat)) return
+  chat.read = true; justRead.add(chat)
+  render()
+}
+
+function drawNotes(list, recent) {
+  const box = $('lookout'), key = list ? JSON.stringify([list.map(c => [c.id, c.state]), recent.map(c => c.id), side]) : ''
+  if (key === listed) return
+  const wasOpen = $('notes'); listed = key
+  wasOpen?.remove()
+  box.classList.toggle('open', Boolean(list))
+  if (!list) return
+  const note = (c, old) => {
+    const dot = make('i', { className: 'dot' }); dot.style.setProperty('--dot', c.state === 'working' ? shown().paints[shown().accent] : COLOURS[c.state])
+    const card = make('div', { className: 'note', onpointerenter: () => markRead(c) },
+      make('button', { onclick: () => visit(c) }, make('b', { textContent: c.title }), make('small', {}, dot, old ? `${c.folder} · left just now` : `${HEADINGS[c.state]} · ${c.folder} · now`),
+        ...(!old && c.details[c.state] ? [make('p', { textContent: c.details[c.state] })] : [])))
+    if (c.state !== 'working') card.append(make('button', { className: 'x', textContent: '×', ariaLabel: `Hide ${c.title}`, onclick() { c.state = null; render() } }))
+    return card
+  }
+  const notes = make('div', { id: 'notes' }, ...list.map(c => note(c)), ...(list.length && recent.length ? [make('hr')] : []), ...recent.map(c => note(c, true)))
+  if (wasOpen) notes.style.animation = 'none'
+  box.prepend(notes)
+}
+
+function position() {
+  const ground = $('window').getBoundingClientRect(), box = $('lookout')
+  const y = Math.min(drag ? drag.y : drop, ground.height - PERCH.h - MARGIN), up = y > ground.height / 2
+  box.classList.toggle('up', up); box.classList.toggle('left', side === 'left')
+  box.style.top = up ? '' : y - BORDER + 'px'
+  box.style.bottom = up ? ground.height - y - PERCH.h - BORDER + 'px' : ''
+  const x = drag ? drag.x - BORDER : 0
+  box.style.right = side === 'right' ? (drag ? ground.width - x - PERCH.w - 2 * BORDER : 0) + 'px' : ''
+  box.style.left = side === 'left' ? x + 'px' : ''
+}
+
+function hover(inside) {
+  if (inside) { cancel(hoverEnds); hoverEnds = null; if (!hovered && !drag) { hovered = true; render() } }
+  else if (hovered && !hoverEnds) hoverEnds = after(GRACE, () => { hoverEnds = null; hovered = false; justRead.clear(); newcomer = null; render() })
+}
+
+const within = (e, r) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom
+/* The critter's perch while it is out, or just the strip along the edge while it hides. */
+function reach() {
+  const r = $('perch').getBoundingClientRect(), strip = PEEK + 3
+  if (stance === 'gone') return null
+  if (stance !== 'tucked') return r
+  return side === 'right' ? new DOMRect(r.right - strip, r.top + BORDER, strip, PERCH.h) : new DOMRect(r.left, r.top + BORDER, strip, PERCH.h)
+}
+const onCritter = e => { const r = reach(); return r && within(e, r) }
+let press = null
+addEventListener('pointermove', e => {
+  if (press) {
+    const ground = $('window').getBoundingClientRect()
+    if (!drag && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 4) return
+    if (!drag) { drag = { x: 0, y: 0 }; hovered = false; render() }
+    drag.x = Math.min(Math.max(e.clientX - ground.left - press.dx, MARGIN), ground.width - PERCH.w - MARGIN)
+    drag.y = Math.min(Math.max(e.clientY - ground.top - press.dy, MARGIN), ground.height - PERCH.h - MARGIN)
+    return
+  }
+  if (e.buttons) return
+  const notes = $('notes')?.getBoundingClientRect()
+  hover(Boolean(onCritter(e) || notes && within(e, new DOMRect(notes.x - 8, notes.y, notes.width + 16, notes.height))))
+})
+document.documentElement.addEventListener('pointerleave', () => hover(false))
+addEventListener('pointerdown', e => {
+  if (!onCritter(e) || e.target.closest('.note')) return
+  e.preventDefault()
+  const r = $('perch').getBoundingClientRect()
+  press = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left - BORDER, dy: e.clientY - r.top - BORDER }
+}, true)
+addEventListener('pointerup', () => {
+  if (!press) return
+  press = null
+  if (drag) {
+    side = drag.x + PERCH.w / 2 < $('window').clientWidth / 2 ? 'left' : 'right'; drop = drag.y; drag = null; newcomer = null
+    $('flip').setAttribute('aria-pressed', side === 'left')
+    render()
+  } else if (caller) visit(caller)
+})
+
+/* ---------- Every frame ---------- */
+
+function drawPerch() {
+  const d = shown(), c = begin($('perch'), PERCH.w + 2 * BORDER, PERCH.h + 2 * BORDER, 1, side === 'left'), p = where(), half = Math.floor(clock * 10) % 2
+  /* Both kinds of peek sit as far past the edge as each other or not, so mix from out to peeking to away. */
+  const mix = (peeking, away) => p <= 1 ? p * peeking : peeking + (p - 1) * (away - peeking)
+  const hidden = d.leans ? LEANING : HIDDEN, walking = isWalking()
+  if (dozing && !walking && idleSince === null) idleSince = clock
+  draw(c, d, {
+    pose: walking ? 'stepping' : count ? 'waiting' : 'standing', half, x: BORDER + (PERCH.w - SIZE.w) / 2 + mix(hidden, hidden + PEEK + 2), y: BORDER + PERCH.h - SIZE.h,
+    lean: d.leans ? Math.min(Math.max(p, 0), 1) : 0, age: dozing && !walking ? clock - idleSince : undefined, mirrored: side === 'left',
+  })
+  if (count) {
+    const x = BORDER + PERCH.w - 8 + mix(BORDER - 1, BORDER + 32), y = BORDER + 8
+    c.fillStyle = colour; c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill()
+    c.save(); c.translate(x, y); if (side === 'left') c.scale(-1, 1)
+    c.fillStyle = '#fff'; c.font = 'bold 10px -apple-system, system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(count, 0, 0.5); c.restore()
+  }
+}
+
+function drawStills() {
+  const half = Math.floor(clock * 10) % 2
+  for (const { canvas, d, pose } of stills) {
+    const mirrored = side === 'left' && pose !== 'Menu bar'
+    const c = begin(canvas, 60, 54, pose === 'Menu bar' ? 1 : 1.5, mirrored)
+    if (pose === 'Menu bar') { canvas.style.margin = '0 auto'; c.save(); c.translate(20, 18); c.scale(0.5, 0.5); draw(c, d, { pose: count ? 'waiting' : 'standing', x: 0, y: 0 }); c.restore(); continue }
+    draw(c, d, {
+      pose: { Standing: 'standing', Waiting: 'waiting', Walking: 'stepping', Peeking: 'standing' }[pose], half, mirrored,
+      x: pose === 'Peeking' ? 60 - PEEK : pose === 'Asleep' ? 17 : 10, y: 18, lean: pose === 'Peeking' && d.leans ? 1 : 0, age: pose === 'Asleep' ? DOZE + 2.4 + clock % 240 : undefined,
+    })
+  }
+}
+
+function frame(now) {
+  clock += Math.min(now - last, 100) / 1000 * speed; last = now
+  for (const job of [...laters]) if (job.at <= clock) { laters.delete(job); job.act() }
+  if (data) {
+    position(); drawPerch(); drawStills()
+    draw(begin($('tiny'), SIZE.w, SIZE.h, 0.5), shown(), { pose: waiting().length ? 'waiting' : 'standing', x: 0, y: 0 })
+  }
+  requestAnimationFrame(frame)
+}
+
+/* ---------- The bar ---------- */
+
+const toggle = (id, act, start = false) => {
+  const set = on => { $(id).setAttribute('aria-pressed', on); act(on) }
+  $(id).onclick = () => set($(id).getAttribute('aria-pressed') !== 'true')
+  set(start)
+}
+for (const b of document.querySelectorAll('[data-event]')) b.onclick = () => happen(b.dataset.event)
+$('clear').onclick = () => { chats.forEach(c => Object.assign(c, { state: null, read: false, left: null })); newcomer = null; $('hint').textContent = 'Nothing is going on. Point at the critter and it falls asleep.'; render() }
+toggle('dark', on => { document.documentElement.dataset.theme = on ? 'dark' : 'light'; localStorage.dark = on }, localStorage.dark ? localStorage.dark === 'true' : matchMedia('(prefers-color-scheme: dark)').matches)
+toggle('slow', on => speed = on ? 0.2 : 1)
+toggle('flip', on => { side = on ? 'left' : 'right'; listed = '-'; Object.assign(walk, { from: 2, to: PLACE[stance], at: clock }); render() })
+toggle('other', on => {
+  inFront = !on; $('window').classList.toggle('away', on); hovered = false; justRead.clear(); stance = 'tucked'
+  Object.assign(walk, { from: 2, to: 2, at: clock - 9 }); render()
+})
+const tell = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+tell(); setInterval(tell, 5000)
+load(); setInterval(load, 1500)
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>

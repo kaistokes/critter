@@ -30,6 +30,18 @@ struct Design: Identifiable {
     static func named(_ id: String?) -> Design { all.first { $0.id == id } ?? standard }
 }
 
+extension Design {
+    static func exportAll() throws -> Data {
+        try JSONSerialization.data(withJSONObject: all.map { design in
+            [
+                "id": design.id, "name": design.name, "accent": String(design.accent), "leans": design.leans,
+                "paints": Dictionary(uniqueKeysWithValues: design.paints.map { (String($0), String(format: "#%06X", $1)) }),
+                "body": design.body, "waiting": design.waiting, "asleep": design.asleep, "legs": design.legs,
+            ]
+        })
+    }
+}
+
 extension Color {
     init(hex: Int) {
         self.init(.sRGB, red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)

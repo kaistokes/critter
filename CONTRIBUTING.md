@@ -5,7 +5,7 @@ You need Xcode 16 or later.
 ```bash
 swift test
 swift run Critter --demo   # invented chats, saves nothing, never opens Claude
-swift run Critter --gallery # every critter in a window, in any pose
+swift build && python3 bench/server.py   # every critter in a browser page, with pretend chats to set it off
 swift run Critter --dump   # prints your real chats and their states
 ```
 

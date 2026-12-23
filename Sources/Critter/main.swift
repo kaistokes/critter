@@ -20,8 +20,10 @@ case .icon(let folder):
 case .lineup(let file):
     try MainActor.assumeIsolated { try AppIcon.writeLineup(to: file) }
     exit(0)
+case .designs:
+    print(String(decoding: try Design.exportAll(), as: UTF8.self))
+    exit(0)
 case .showcase: delegate = Showcase()
-case .gallery: delegate = Gallery()
 case .live, .demo: delegate = AppDelegate(isDemo: mode == .demo)
 }
 
