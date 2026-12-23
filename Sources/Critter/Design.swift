@@ -34,7 +34,7 @@ struct Design: Identifiable {
 
     var colour: Color { Color(hex: paints[accent] ?? 0) }
 
-    static let all = [claude, pigeon, frog, cat, ghost, snail, robot, .penguin, .axolotl]
+    static let all = [claude, pigeon, frog, cat, ghost, snail, robot, penguin, axolotl]
     static let standard = claude
 
     static func named(_ id: String?) -> Design { all.first { $0.id == id } ?? standard }

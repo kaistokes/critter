@@ -33,7 +33,7 @@ if old:
 else:
     # A new critter goes after the last one, and at the end of the menu.
     source = source.replace("\n\n    /// Each cell drawn", f"\n\n{new}\n\n    /// Each cell drawn")
-    source = re.sub(r"(static let all\b[^\n]*)\]", rf"\1, .{critter}]", source, count=1)
+    source = re.sub(r"(static let all\b[^\n]*)\]", rf"\1, {critter}]", source, count=1)
 SWIFT.write_text(source)
 DRAFTS.write_text(json.dumps(drafts, indent=1))
 state = json.loads(STATE.read_text())
