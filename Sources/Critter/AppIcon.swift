@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The cactus, shaking its maracas. The build script turns this into the app's icon.
+/// The pigeon, bringing you a letter. The build script turns this into the app's icon.
 @MainActor enum AppIcon {
     static func write(to folder: URL) throws {
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -39,8 +39,8 @@ import SwiftUI
         private static let plate: CGFloat = 824
 
         var body: some View {
-            Color(hex: 0xBFE3EA)
-                .overlay { CritterView(design: .cactus, pose: .acting(0), scale: 17.5) }
+            Color(hex: 0xFFD88A)
+                .overlay { CritterView(design: .pigeon, pose: .waiting, scale: 17.5) }
                 .frame(width: Self.plate, height: Self.plate)
                 .clipShape(RoundedRectangle(cornerRadius: 185, style: .continuous))
                 .frame(width: Self.side, height: Self.side)

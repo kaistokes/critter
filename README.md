@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Critter's icon, a cactus in a sombrero shaking two maracas"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Critter's icon, a pigeon in a red cap holding up a letter"></p>
 
 <h1 align="center">Critter</h1>
 
