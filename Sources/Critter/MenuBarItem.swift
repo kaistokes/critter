@@ -13,16 +13,18 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     private let next: () -> Chat?
     private let choose: (Design) -> Void
     private let openNext: () -> Void
+    private let dawdle: (Bool) -> Void
     /// Which picture is up, so it's only drawn again when it changes.
     private var shown = ""
 
     init(store: ChatStore, shortcut: Shortcut, next: @escaping () -> Chat?, openNext: @escaping () -> Void,
-         choose: @escaping (Design) -> Void) {
+         choose: @escaping (Design) -> Void, dawdle: @escaping (Bool) -> Void = { _ in }) {
         self.store = store
         self.choose = choose
         self.shortcut = shortcut
         self.next = next
         self.openNext = openNext
+        self.dawdle = dawdle
         super.init()
         item.autosaveName = "critter"
         item.button?.imagePosition = .imageLeading
@@ -61,6 +63,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
             entry.image = MainActor.assumeIsolated { Self.picture(design, .standing) }
             entry.state = design.id == store.critter.id ? .on : .off
         }
+        if store.critter.pace < 1 { add("Crawl Slowly", #selector(toggleDawdling), to: menu).state = store.letsThemDawdle ? .on : .off }
         let keys = menu.addItem(withTitle: "Shortcut", action: nil, keyEquivalent: "")
         keys.submenu = NSMenu()
         for choice in Shortcut.Choice.allCases {
@@ -77,6 +80,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     }
 
     @objc private func open() { openNext() }
+    @objc private func toggleDawdling() { dawdle(!store.letsThemDawdle) }
     @objc private func toggleLogin() { LoginItem.toggle() }
 
     @objc private func chooseShortcut(_ sender: NSMenuItem) {

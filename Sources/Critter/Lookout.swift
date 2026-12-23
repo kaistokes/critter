@@ -80,7 +80,7 @@ final class Lookout {
         guard let chat = chats.first else { return true }
         newcomer = chat
         newsEnds?.cancel()
-        newsEnds = after(Self.newsStay) { $0.newcomer = nil }
+        newsEnds = after(Self.newsStay + walk - LookoutView.walk) { $0.newcomer = nil }
         render()
         return true
     }
@@ -159,6 +159,8 @@ final class Lookout {
         panel.orderFrontRegardless()
     }
 
+    private var walk: TimeInterval { LookoutView.walk / store.pace }
+
     private func settle(out: Bool) {
         if out {
             tuckEnds?.cancel()
@@ -166,7 +168,7 @@ final class Lookout {
         } else if stance == .out || stance == .gone {
             tuckEnds?.cancel()
             stance = .leaving
-            tuckEnds = after(LookoutView.walk) { $0.stance = .tucked }
+            tuckEnds = after(walk) { $0.stance = .tucked }
         }
     }
 
@@ -174,7 +176,7 @@ final class Lookout {
         guard stance != .gone else { return }
         tuckEnds?.cancel()
         stance = .gone
-        tuckEnds = after(LookoutView.walk) { $0.hide() }
+        tuckEnds = after(walk) { $0.hide() }
     }
 
     private func findGround() -> NSRect? {

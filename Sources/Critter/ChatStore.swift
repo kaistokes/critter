@@ -4,6 +4,9 @@ import CritterCore
 /// What the notes show and do. Main thread only.
 final class ChatStore: ObservableObject {
     var critter = Design.standard
+    /// Off, everyone walks at the same speed.
+    var letsThemDawdle = true
+    var pace: Double { letsThemDawdle ? critter.pace : 1 }
     @Published var activities: [String: Activity] = [:]
     /// The note a `Stage` script is pointing at, since its pointer isn't the real one.
     @Published var pointedAt: String?

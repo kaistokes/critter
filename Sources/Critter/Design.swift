@@ -5,6 +5,12 @@ import SwiftUI
 /// A design is up to 20 cells wide and 17 tall, stands on the bottom row, and faces left or straight ahead.
 /// To add one, write it below and list it in `all`.
 struct Design: Identifiable {
+    /// One moment of an act.
+    struct Beat {
+        let hold: TimeInterval
+        let body: [String]
+    }
+
     static let width = 20, height = 17
 
     /// Saved in settings, so it must never change.
@@ -15,9 +21,13 @@ struct Design: Identifiable {
     let accent: Character
     /// Tips its head round the edge to peek, instead of standing half hidden.
     var leans = false
+    /// How fast it walks, next to everyone else.
+    var pace = 1.0
     let body: [String]
     /// Instead of `body` while a chat is waiting.
     let waiting: [String]
+    /// Played over and over while it's out with a chat waiting. It holds `waiting` everywhere else.
+    var act: [Beat] = []
     let asleep: [String]
     /// Standing, then the two halves of a step.
     let legs: [[String]]
@@ -34,8 +44,9 @@ extension Design {
     static func exportAll() throws -> Data {
         try JSONSerialization.data(withJSONObject: all.map { design in
             [
-                "id": design.id, "name": design.name, "accent": String(design.accent), "leans": design.leans,
+                "id": design.id, "name": design.name, "accent": String(design.accent), "leans": design.leans, "pace": design.pace,
                 "paints": Dictionary(uniqueKeysWithValues: design.paints.map { (String($0), String(format: "#%06X", $1)) }),
+                "act": design.act.map { ["hold": $0.hold, "rows": $0.body] },
                 "body": design.body, "waiting": design.waiting, "asleep": design.asleep, "legs": design.legs,
             ]
         })
@@ -57,60 +68,61 @@ extension Design {
         asleep: big([".XXXXXXX.", ".XXXXXXX.", "XXoXXXoXX", "XXXXXXXXX", ".XXXXXXX.", ".X.X.X.X."], shut: "o"),
         legs: [big([".X.X.X.X.", ".X.X.X.X."]), big([".X.X.X.X.", ".X...X..."]), big([".X.X.X.X.", "...X...X."])])
 
-    /// Puffs out its chest.
+    /// A postie. It holds up a letter.
     static let pigeon = Design(
         id: "pigeon", name: "Pigeon",
-        paints: ["H": 0x6F86A8, "E": 0x1B1E2B, "K": 0x38445E, "W": 0x8FA6C6, "B": 0xA9BCD6, "T": 0x55698B,
-                 "G": 0x3FAE8C, "V": 0x8E6CC0, "C": 0xC9A7D8, "L": 0xE6D2EE, "F": 0xE8705F], accent: "H",
+        paints: ["H": 0x6F86A8, "E": 0x1B1E2B, "I": 0xE6EEFA, "K": 0x38445E, "W": 0x8FA6C6, "B": 0xA9BCD6, "T": 0x55698B, "G": 0x3FAE8C, "V": 0x8E6CC0, "C": 0xC9A7D8, "F": 0xE8705F, "P": 0xFFF9EA, "Q": 0xB79A67, "R": 0xE5484D, "M": 0xA8713F, "N": 0x7C4F2A, "D": 0x8E2A30], accent: "H",
         body: [
-            ".....HHHHH",
-            "....HHHHHHH",
-            "...HHHLEHHH",
-            ".WWHHHEEHHH",
-            ".KKHHHHHHHH",
-            "....HHHHHHH",
-            "...GVGVGVG",
-            "...VGVGVGVBB",
-            "...CVCVGVBBBBB",
-            "..CCCCCCBBWWWWBB",
-            "..CCCCCBBWWWWWWWBB",
-            "..CCCCCBBWWKWWKWWWTT",
-            "...CCCCBBBWWKWWKTTTT",
-            "....CCBBBBBBBBBBTT",
-            "......BBBBBBBB",
+            ".......RRRR",
+            ".....RRRRRRR",
+            "...DDDDDRRRR",
+            ".....HIEHHHH",
+            "...KKHEEHHHH",
+            "....KHHHHHHH",
+            "......GGGGGG",
+            ".....VVVVVVNB",
+            "....CCVVVVBBNBBB",
+            "....CCCCBBBPPPPPBB",
+            "....CCCCBBNNNNNNNBB",
+            "....CCCCBBMMMRMMMWTT",
+            ".....CCCBBMMMMMMMTTT",
+            "......CCBBNNNNNNNT",
+            "........BBBBBB",
         ],
         waiting: [
-            "......HHHHH",
-            ".....HHHHHHH",
-            "....HHHLEHHH",
-            "..WWHHHEEHHH",
-            "..KKHHHHHHHH",
-            ".....HHHHHHH",
-            "..CCVGVGVG",
-            ".CCCCVGVGVBB",
-            "CLLCCCGVGBBBBB",
-            "CLCCCCCVBBWWWWBB",
-            "CCCCCCCCBWWWWWWWBB",
-            "CCCCCCCCBWWKWWKWWWTT",
-            "CCCCCCCCBBWWKWWKTTTT",
-            ".CCCCCCBBBBBBBBBTT",
-            "..CCCCBBBBBBBB",
+            ".........RRRR",
+            ".......RRRRRRR",
+            ".....DDDDDRRRR",
+            ".......HIEHHHH",
+            ".....KKHEEHHHH",
+            ".....KKHHHHHHH",
+            "QQQQQQQQGGGGG",
+            "QQPPPPQQVVVVNBB",
+            "QPQPPQPQVVVVBNBBB",
+            "QPPQQPPQCCBBBBBBBB",
+            "QPPPPPPQCCBNNNNNNBB",
+            "QQQQQQQQCCBMMRRMMWTT",
+            "........CCBMMMMMMTTT",
+            "........CCBNNNNNNT",
+            "..........BBBBBB",
         ],
         asleep: [
-            ".....HHHHH",
+            ".....RRRRR",
+            "....RRRRRRR",
+            "..DDDDDRRRR",
             "....HHHHHHH",
-            "...HHHHHHHH",
-            ".WWHHHKKHHH",
-            ".KKHHHHHHHH",
-            "....HHHHHHHBB",
-            "...VGVGVGVBBBB",
-            "..CCCVCVBBWWWWBB",
-            "..CCCCCBBWWWWWWWBB",
-            "..CCCCCBBWWKWWKWWWTT",
-            "..CCCCCBBBWWKWWKTTTT",
-            "...CCCBBBBBBBBBBTT",
+            "..KKHKKKHHH",
+            "...KHHHHHHHBB",
+            "....GGGGGGGNBBB",
+            "...VVVVVVVBBNBBBB",
+            "..CCCVVVVBNNNNNNNBB",
+            "..CCCCCBBBMMMRMMMWTT",
+            "..CCCCCBBBMMMMMMMTTT",
+            "...CCCBBBBNNNNNNNT",
         ],
-        legs: [[".......F....F", "......FF...FF"], ["......F......F", ".....FF......F"], [".........FF", "........FFF"]])
+        legs: [["..........F...F", "........FFF.FFF"],
+               ["..........F...F", ".......FFF....F"],
+               ["..........F...F", "..........FFFF"]])
 
     /// Blows out its throat.
     static let frog = Design(
@@ -158,60 +170,57 @@ extension Design {
         legs: [["..DDGG........GGDD", ".DDDD..........DDDD"], ["..DDGG........GGDD", "DDDD..........DDDD"],
                ["..DDGG........GGDD", "..DDDD..........DDDD"]])
 
-    /// Its tail shoots up.
+    /// Arches its back and its tail shoots up.
     static let cat = Design(
         id: "cat", name: "Cat",
-        paints: ["C": 0xE9D3B0, "S": 0xCFB189, "B": 0x7A5844, "E": 0x3B7FB5, "N": 0xD9807E, "K": 0x2A2230], accent: "B",
+        paints: ["G": 0x939BAE, "D": 0x5E667C, "L": 0xE4E7EE, "E": 0xA6DB5C, "K": 0x20222C, "N": 0xEA8F98], accent: "D",
         body: [
-            "..B....B",
-            "..BB..BB",
-            "..BCCCCB",
-            ".CCCCCCCC",
-            ".CEKCCEKC",
-            ".CEKCCEKC",
-            ".BBNNBBCC",
-            "..BBBBCCCCCCCCCC",
-            "....SCCCCCCCCCCCB",
-            "....CCCCCCCCCCCCBB",
-            "....CCCCCCCCCCCC.BB",
-            "....CCCCCCCCCCCC..BB",
-            "....SCCCCCCCCCCS..BB",
-            "....SSSSSSSSSSSS",
+            "DD......DD",
+            "DGD....DGD.......DD",
+            "DGGDGDGGGD.......GG",
+            "GGGDGDGGGG.......DD",
+            "GEKGGGEKGG.......GG",
+            "GEKGGGEKGG......DD",
+            "GGLNNLGGGG.....GGG",
+            "GLLLLLLGGDGGDGGDG",
+            ".LLLLLLGGDGGDGGDG",
+            "..GLLGGGGDGGDGGDG",
+            "...LLGGGGGGGGGGGG",
+            "...LLGGGGGGGGGGGG",
         ],
         waiting: [
-            ".BB..BB.........BB",
-            ".BBB.BBB........BB",
-            ".BBCCCBB.........BB",
-            ".CCCCCCC.........BB",
-            "CEKKCEKKC.......BB",
-            "CEKKCEKKC.......BB",
-            "CCBNNBCCC......BB",
-            ".CBBBBCCCCCCCCCBB",
-            "....SCCCCCCCCCCC",
-            "....CCCCCCCCCCCC",
-            "....CCCCCCCCCCCC",
-            "....CCCCCCCCCCCC",
-            "....SCCCCCCCCCCS",
-            "....SSSSSSSSSSSS",
+            "DD......DD......DDD",
+            "DGD....DGD.....DGGGD",
+            "DGGDGDGGGD.....GDDDG",
+            "GGGDGDGGGG.....GGGGG",
+            "KKKGGKKKGG.....GDDDG",
+            "KEKGGKEKGG.DGGDGGGGG",
+            "EEENNEEEGGGDGGDGDDDG",
+            "GLLKKLLGGDGDGGDGDGG",
+            "GLLKKLLGGDGDGGDGDG",
+            ".LLLLLGGGDGGDGGDG",
+            "...LLGGGGDGGDGGDG",
+            "...LLGGGGGGGGGGGG",
+            "...LLGGGG....GGGG",
         ],
         asleep: [
-            "..B....B",
-            "..BB..BBCCCCC",
-            "..BCCCCBCCCCCCCC",
-            ".CCCCCCCCCCCCCCCCC",
-            ".CCCCCCCCCCCCCCCCCC",
-            ".CKKCCKKCSCCCCCCCCC",
-            ".BBNNBBCCSCCCCCCCCC",
-            "..BBBBCCSCCCCCCCCBB",
-            "..BBBBBBBBBBBBBBBB",
+            "DD......DD",
+            "DGD....DGDGDGGDG",
+            "DGGDGDGGGDGDGGDGGD",
+            "GGGDGDGGGGGDGGDGGDG",
+            "GKKGGGKKGGGDGGDGGDGG",
+            "GGLNNLGGGGGGGGGGGGGG",
+            "GLLLLLLGGGGGGGGGGGGG",
+            ".LLLLLDDGGDDGGDDGGDD",
         ],
-        legs: [["....SC.SC....SC.SC", "....SC.SC....SC.SC", "....BB.BB....BB.BB"],
-               ["....SC.SC....SC.SC", "...SC...SC..SC...SC", "...BB...BB..BB...BB"],
-               ["....SC.SC....SC.SC", ".....SCSC.....SCSC", ".....BBBB.....BBBB"]])
+        legs: [["...GG.GG....GG.GG", "...GG.GG....GG.GG", "...LL.LL....LL.LL"],
+               ["...GG.GG....GG.GG", "..GG...GG..GG...GG", "..LL...LL..LL...LL"],
+               ["...GG.GG....GG.GG", "....GGGG.....GGGG", "....LLLL.....LLLL"]])
 
-    /// Shouts boo.
+    /// Lifts its lantern.
     static let ghost = Design(
-        id: "ghost", name: "Ghost", paints: ["W": 0xC9C6F2, "L": 0xE9E8FC, "S": 0x8F8AD0, "E": 0x2C2850, "P": 0xE9A3C4], accent: "S",
+        id: "ghost", name: "Ghost",
+        paints: ["W": 0xBDEAD1, "L": 0xE9FBF2, "S": 0x57A985, "E": 0x17402F, "P": 0xF5A7A0, "R": 0xF0637A, "N": 0x6B4F3A, "Y": 0xFFC83D, "Z": 0xB89A5E], accent: "S",
         body: [
             "......SSSSSSSS",
             "....SSWWWWWWWWSS",
@@ -220,29 +229,93 @@ extension Design {
             "..SWWWWWWWWWWWWWWS",
             "..SWEEWWWWEEWWWWWS",
             "..SWEEWWWWEEWWWWWS",
-            "..SWEEWWWWEEWWWWWS",
-            "..SPPWWEEWWPPWWWWS",
-            "..SWWWWWWWWWWWWWWS",
+            ".NNWEEWWWWEEWWWWWS",
+            "NNNNPWWEEWWWPPWWWS",
+            "NZZNWWWWWWWWWWWWWS",
+            "NZZNWWWWWWWWWWWWWS",
+            "NNNNWWWWWWWWWWWWWS",
+        ],
+        waiting: [
+            "......SSSSSSSS",
+            ".YY.SSWWWWWWWWSS",
+            "...SWLLWWWWWWWWWS",
+            ".NNSWLWWWWWWWWWWS",
+            "NNNNWWWWWWWWWWWWWS",
+            "NYYNWEEWWWWEEWWWWS",
+            "NYYNWEEWWWWEEWWWWS",
+            "NNNNWEEWWWWEEWWWWS",
+            "..SWPPWEEEEWWPPWWS",
+            ".YYWWWWWRRWWWWWWWS",
             "..SWWWWWWWWWWWWWWS",
             "..SWWWWWWWWWWWWWWS",
             "..SWWWWWWWWWWWWWWS",
             "..SWWWWWWWWWWWWWWS",
         ],
-        waiting: [
-            "......SSSSSSSS",
-            "....SSWWWWWWWWSS",
-            "SS.SWLLWWWWWWWWWS.SS",
-            "SWSSWLWWWWWWWWWWSSWS",
-            "SWWWEEWWWWEEWWWWWWWS",
-            ".SWWEEWWWWEEWWWWWWS",
-            "..SWWWWWWWWWWWWWWS",
-            "..SPPWEEEEWPPWWWWS",
-            "..SWWWEEEEWWWWWWWS",
-            "..SWWWEEEEWWWWWWWS",
-            "..SWWWWEEWWWWWWWWS",
-            "..SWWWWWWWWWWWWWWS",
-            "..SWWWWWWWWWWWWWWS",
-            "..SWWWWWWWWWWWWWWS",
+        act: [
+            Beat(hold: 0.6, body: [
+                "......SSSSSSSS",
+                ".YY.SSWWWWWWWWSS",
+                "...SWLLWWWWWWWWWS",
+                ".NNSWLWWWWWWWWWWS",
+                "NNNNWWWWWWWWWWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NNNNWEEWWWWEEWWWWS",
+                "..SWPPWEEEEWWPPWWS",
+                ".YYWWWWWRRWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+            ]),
+            Beat(hold: 0.2, body: [
+                "......SSSSSSSS",
+                "....SSWWWWWWWWSS",
+                "...SWLLWWWWWWWWWS",
+                ".NNSWLWWWWWWWWWWS",
+                "NNNNWWWWWWWWWWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NNNNWEEWWWWEEWWWWS",
+                "..SWPPWEEEEWWPPWWS",
+                "..SWWWWWRRWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+            ]),
+            Beat(hold: 0.3, body: [
+                "......SSSSSSSS",
+                ".YY.SSWWWWWWWWSS",
+                "...SWLLWWWWWWWWWS",
+                ".NNSWLWWWWWWWWWWS",
+                "NNNNWWWWWWWWWWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NNNNWEEWWWWEEWWWWS",
+                "..SWPPWEEEEWWPPWWS",
+                ".YYWWWWWRRWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+            ]),
+            Beat(hold: 0.2, body: [
+                "......SSSSSSSS",
+                "....SSWWWWWWWWSS",
+                "...SWLLWWWWWWWWWS",
+                ".NNSWLWWWWWWWWWWS",
+                "NNNNWWWWWWWWWWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NYYNWEEWWWWEEWWWWS",
+                "NNNNWEEWWWWEEWWWWS",
+                "..SWPPWEEEEWWPPWWS",
+                "..SWWWWWRRWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+                "..SWWWWWWWWWWWWWWS",
+            ]),
         ],
         asleep: [
             "......SSSSSSSS",
@@ -316,7 +389,7 @@ extension Design {
     /// Lights its lamp.
     static let robot = Design(
         id: "robot", name: "Robot",
-        paints: ["M": 0xA7B4BF, "D": 0x66757F, "K": 0x1F2D33, "C": 0x5FE0C6, "A": 0x7D5350, "R": 0xFF5A4A, "Y": 0xFFD36B, "O": 0xE0A13C], accent: "D",
+        paints: ["M": 0x86D3C3, "D": 0x3E8C81, "K": 0x17292E, "C": 0xFFD76A, "A": 0xA65348, "R": 0xFF5A4A, "Y": 0xFFC94D, "O": 0xF4F1E4], accent: "D", leans: true,
         body: [
             ".........AA",
             ".........AA",
@@ -363,8 +436,9 @@ extension Design {
             "....MMOOMMMMDDMM",
             "...DDDDDDDDDDDDDD",
         ],
-        legs: [[".....DDD....DDD", ".....DDD....DDD", "....KKKK....KKKK"], [".....DDD....DDD", "....KKKK....DDD", "............KKKK"],
-               [".....DDD....DDD", ".....DDD....KKKK", "....KKKK"]])
+        legs: [[".....MMM....MMM", ".....MMM....MMM", "....DDDD....DDDD"],
+               [".....MMM....MMM", "....DDDD....MMM", "............DDDD"],
+               [".....MMM....MMM", ".....MMM....DDDD", "....DDDD"]])
 
     /// Each cell drawn two by two, then centred. `shut` turns an eye into a closed lid.
     private static func big(_ rows: [String], shut: Character? = nil) -> [String] {

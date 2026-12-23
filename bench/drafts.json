@@ -1,129 +1,1539 @@
-{"cat": [
- {"label": "B", "note": "Big-faced Siamese, sitting", "accent": "B",
-  "paints": {"C": "#EAD6B4", "S": "#CDAF86", "B": "#6E4C3B", "E": "#4FA6E8", "K": "#2A2230", "N": "#E58A8A"},
-  "body": [
-   "..BB..........BB....",
-   "..BBB........BBB....",
-   "..BNBBCCCCCCBBNB....",
-   "..BBCCCCCCCCCCBB....",
-   "..CCCCCCCCCCCCCC....",
-   "..CEKECCCCCCEKEC....",
-   "..CEKECBBBBCEKEC....",
-   "..CCCBBBNNBBBCCC..BB",
-   "...CCBBBBBBBBCC...BB",
-   "....CCCBBBBCCC....BB",
-   "....CCCCCCCCCC...BB.",
-   "....SCCCCCCCCS..BBB.",
-   "....SCCCCCCCCSBBBB.."],
-  "waiting": [
-   "..BB..........BB.BB.",
-   "..BBB........BBBBBBB",
-   "..BNBBCCCCCCBBNBBBBB",
-   "..BBCCCCCCCCCCBBBBBB",
-   "..CKKKCCCCCCKKKC.BBB",
-   "..CKEKCCCCCCKEKC.BBB",
-   "..CEEECBBBBCEEEC.BB.",
-   "..CCCBBBNNBBBCCC.BB.",
-   "...CCBBKKKKBBCC..BB.",
-   "....CCBBKKBBCC...BB.",
-   "....CCCCCCCCCC...BB.",
-   "....CCCCCCCCCC..BB..",
-   "....SCCCCCCCCS.BBB..",
-   "....SCCCCCCCCSBBB..."],
-  "asleep": [
-   "..BB..........BB....",
-   "..BBB........BBB....",
-   "..BNBBCCCCCCBBNBCC..",
-   "..BBCCCCCCCCCCBBCCC.",
-   "..CCCCCCCCCCCCCCCCCC",
-   "..CKKKCCCCCCKKKCCCCC",
-   "..CCCCCBBBBCCCCCSCCC",
-   "...CCBBBNNBBBCCSCCCB",
-   "..BBBBBBBBBBBBBBBBBB",
-   "...BBBBBBBBBBBBBBBB."],
-  "legs": [["....CCCCSSCCCC......", "....BBBB..BBBB......"], ["....CCCCSSCCCC......", "...BBBB....BBB......"], ["....CCCCSSCCCC......", "....BBB....BBBB....."]]},
- {"label": "C", "note": "Grey tabby, arches its back", "accent": "D",
-  "paints": {"G": "#939BAE", "D": "#5E667C", "L": "#E4E7EE", "E": "#A6DB5C", "K": "#20222C", "N": "#EA8F98"},
-  "body": [
-   "DD......DD..........",
-   "DGD....DGD.......DD.",
-   "DGGDGDGGGD.......GG.",
-   "GGGDGDGGGG.......DD.",
-   "GEKGGGEKGG.......GG.",
-   "GEKGGGEKGG......DD..",
-   "GGLNNLGGGG.....GGG..",
-   "GLLLLLLGGDGGDGGDG...",
-   ".LLLLLLGGDGGDGGDG...",
-   "..GLLGGGGDGGDGGDG...",
-   "...LLGGGGGGGGGGGG...",
-   "...LLGGGGGGGGGGGG..."],
-  "waiting": [
-   "DD......DD......DDD.",
-   "DGD....DGD.....DGGGD",
-   "DGGDGDGGGD.....GDDDG",
-   "GGGDGDGGGG.....GGGGG",
-   "KKKGGKKKGG.....GDDDG",
-   "KEKGGKEKGG.DGGDGGGGG",
-   "EEENNEEEGGGDGGDGDDDG",
-   "GLLKKLLGGDGDGGDGDGG.",
-   "GLLKKLLGGDGDGGDGDG..",
-   ".LLLLLGGGDGGDGGDG...",
-   "...LLGGGGDGGDGGDG...",
-   "...LLGGGGGGGGGGGG...",
-   "...LLGGGG....GGGG..."],
-  "asleep": [
-   "DD......DD..........",
-   "DGD....DGDGDGGDG....",
-   "DGGDGDGGGDGDGGDGGD..",
-   "GGGDGDGGGGGDGGDGGDG.",
-   "GKKGGGKKGGGDGGDGGDGG",
-   "GGLNNLGGGGGGGGGGGGGG",
-   "GLLLLLLGGGGGGGGGGGGG",
-   ".LLLLLDDGGDDGGDDGGDD"],
-  "legs": [["...GG.GG....GG.GG...", "...GG.GG....GG.GG...", "...LL.LL....LL.LL..."],
-           ["...GG.GG....GG.GG...", "..GG...GG..GG...GG..", "..LL...LL..LL...LL.."],
-           ["...GG.GG....GG.GG...", "....GGGG.....GGGG...", "....LLLL.....LLLL..."]]},
- {"label": "D", "note": "Black cat, all eyes", "accent": "O",
-  "paints": {"K": "#38334C", "O": "#857AB4", "Y": "#FFD34D", "P": "#17141F", "N": "#EE93A6"},
-  "body": [
-   "..OO..........OO....",
-   ".OKKO........OKKO...",
-   ".OKKKOOOOOOOOKKKO...",
-   ".OKKKKKKKKKKKKKKO...",
-   ".OKYYYKKKKKKYYYKO...",
-   ".OKYPYKKKKKKYPYKO...",
-   ".OKYPYKKNNKKYPYKO...",
-   ".OKKKKKKKKKKKKKKO...",
-   "..OKKKKKKKKKKKKO..OO",
-   "...OOKKKKKKKKOO..OKO",
-   "...OKKKKKKKKKKO..OKO",
-   "...OKKKKKKKKKKO.OKKO",
-   "...OKKKKKKKKKKOOKKO.",
-   "...OKKKKKKKKKKKKKO.."],
-  "waiting": [
-   "..OO..........OOOOO.",
-   ".OKKO........OKKOKKO",
-   ".OKKKOOOOOOOOKKKOKKO",
-   ".OKYYYKKKKKKYYYKOKKO",
-   ".OYYYYYKKKKYYYYYOKKO",
-   ".OYPPPYKKKKYPPPYOKKO",
-   ".OYPPPYKNNKYPPPYOKKO",
-   ".OKYYYKKKKKKYYYKOKKO",
-   "..OKKKKKPPKKKKKO.OKO",
-   "...OOKKKPPKKKOO..OKO",
-   "...OKKKKKKKKKKO..OKO",
-   "...OKKKKKKKKKKO.OKKO",
-   "...OKKKKKKKKKKOOKKO.",
-   "...OKKKKKKKKKKKKKO.."],
-  "asleep": [
-   "..OO..........OO....",
-   ".OKKO........OKKO...",
-   ".OKKKOOOOOOOOKKKOO..",
-   ".OKKKKKKKKKKKKKKKKO.",
-   ".OKKKKKKKKKKKKKKKKKO",
-   ".OKYYYKKNNKKYYYKKKKO",
-   ".OKKKKKKKKKKKKKKOKKO",
-   "OKKKKKKKKKKKKKKOKKKO",
-   "OOOOOOOOOOOOOOOOOOOO"],
-  "legs": [["...OKKKOOOOKKKO.....", "...OOOO....OOOO....."], ["...OKKKOOOOKKKO.....", "..OOOO.....OOOO....."], ["...OKKKOOOOKKKO.....", "...OOOO.....OOOO...."]]}
-]}
+{
+ "snail": [
+  {
+   "label": "B",
+   "note": "Same colours, big eyes",
+   "accent": "R",
+   "pace": 0.2,
+   "paints": {
+    "B": "#E3BE8C",
+    "D": "#B98B58",
+    "R": "#CF5D6E",
+    "Q": "#97384F",
+    "L": "#EE9A9F",
+    "W": "#FFFFFF",
+    "K": "#1C1A26"
+   },
+   "body": [
+    ".BBB.BBB............",
+    "BWWWBWWWB.QQQQQQ....",
+    "BKKWBKKWBQRRRRRRQQ..",
+    "BKKWBKKWBRLLRRRRRRQ.",
+    ".BBB.BBBRLRQQQQRRRQ.",
+    "..B...BRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "waiting": [
+    ".BBB.BBB............",
+    "BWWWBWWWB...........",
+    "BKKWBKKWB...........",
+    "BKKWBKKWB.QQQQQQ....",
+    ".BBB.BBBQQRRRRRRQQ..",
+    "..B...BQRRLLRRRRRRQ.",
+    "..B...BQRLRQQQQRRRQ.",
+    "..B..BQRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "asleep": [
+    "......QQQQQQ........",
+    "....QQRRRRRRQQ......",
+    "...QRRLLRRRRRRQ.....",
+    "...QRLRQQQQRRRQ.....",
+    "..QRRRQRRRRQRRRQ....",
+    "..QRRQRRQQRRQRRQ....",
+    "..QRRQRQRRQRQRRQ....",
+    "..QRRQRQRQRRQRRQ....",
+    "..QRRQRRQRRRQRRQ....",
+    "...QRRQQRRRQRRQ.....",
+    "...QQQRRQQQRRQQ.....",
+    "..DDDDQQQQQQDDDD...."
+   ],
+   "legs": [
+    [
+     "..DBBBBBBBBBBBBBBBBB",
+     "..DDDDDDDDDDDDDDDDDD"
+    ],
+    [
+     "..DBBBBBBBBBBBBBBBB.",
+     "..DDDDDDDDDDDDDDDDD."
+    ],
+    [
+     ".DBBBBBBBBBBBBBBBBBB",
+     ".DDDDDDDDDDDDDDDDDDD"
+    ]
+   ],
+   "replacesA": true
+  },
+  {
+   "label": "C",
+   "note": "Blue shell, sandy body",
+   "accent": "R",
+   "pace": 0.2,
+   "paints": {
+    "B": "#F2CF86",
+    "D": "#C4954A",
+    "R": "#4F93D6",
+    "Q": "#2E5F9C",
+    "L": "#A5CFF4",
+    "W": "#FFFFFF",
+    "K": "#1C1A26"
+   },
+   "body": [
+    ".BBB.BBB............",
+    "BWWWBWWWB.QQQQQQ....",
+    "BKKWBKKWBQRRRRRRQQ..",
+    "BKKWBKKWBRLLRRRRRRQ.",
+    ".BBB.BBBRLRQQQQRRRQ.",
+    "..B...BRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "waiting": [
+    ".BBB.BBB............",
+    "BWWWBWWWB...........",
+    "BKKWBKKWB...........",
+    "BKKWBKKWB.QQQQQQ....",
+    ".BBB.BBBQQRRRRRRQQ..",
+    "..B...BQRRLLRRRRRRQ.",
+    "..B...BQRLRQQQQRRRQ.",
+    "..B..BQRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "asleep": [
+    "......QQQQQQ........",
+    "....QQRRRRRRQQ......",
+    "...QRRLLRRRRRRQ.....",
+    "...QRLRQQQQRRRQ.....",
+    "..QRRRQRRRRQRRRQ....",
+    "..QRRQRRQQRRQRRQ....",
+    "..QRRQRQRRQRQRRQ....",
+    "..QRRQRQRQRRQRRQ....",
+    "..QRRQRRQRRRQRRQ....",
+    "...QRRQQRRRQRRQ.....",
+    "...QQQRRQQQRRQQ.....",
+    "..DDDDQQQQQQDDDD...."
+   ],
+   "legs": [
+    [
+     "..DBBBBBBBBBBBBBBBBB",
+     "..DDDDDDDDDDDDDDDDDD"
+    ],
+    [
+     "..DBBBBBBBBBBBBBBBB.",
+     "..DDDDDDDDDDDDDDDDD."
+    ],
+    [
+     ".DBBBBBBBBBBBBBBBBBB",
+     ".DDDDDDDDDDDDDDDDDDD"
+    ]
+   ],
+   "replacesA": true
+  },
+  {
+   "label": "F",
+   "note": "Pink shell, pale blue body",
+   "accent": "R",
+   "pace": 0.2,
+   "paints": {
+    "B": "#9FD8E6",
+    "D": "#5FA3B8",
+    "R": "#F28DB2",
+    "Q": "#C2527F",
+    "L": "#FBC6DA",
+    "W": "#FFFFFF",
+    "K": "#1C1A26"
+   },
+   "body": [
+    ".BBB.BBB............",
+    "BWWWBWWWB.QQQQQQ....",
+    "BKKWBKKWBQRRRRRRQQ..",
+    "BKKWBKKWBRLLRRRRRRQ.",
+    ".BBB.BBBRLRQQQQRRRQ.",
+    "..B...BRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "waiting": [
+    ".BBB.BBB............",
+    "BWWWBWWWB...........",
+    "BKKWBKKWB...........",
+    "BKKWBKKWB.QQQQQQ....",
+    ".BBB.BBBQQRRRRRRQQ..",
+    "..B...BQRRLLRRRRRRQ.",
+    "..B...BQRLRQQQQRRRQ.",
+    "..B..BQRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "asleep": [
+    "......QQQQQQ........",
+    "....QQRRRRRRQQ......",
+    "...QRRLLRRRRRRQ.....",
+    "...QRLRQQQQRRRQ.....",
+    "..QRRRQRRRRQRRRQ....",
+    "..QRRQRRQQRRQRRQ....",
+    "..QRRQRQRRQRQRRQ....",
+    "..QRRQRQRQRRQRRQ....",
+    "..QRRQRRQRRRQRRQ....",
+    "...QRRQQRRRQRRQ.....",
+    "...QQQRRQQQRRQQ.....",
+    "..DDDDQQQQQQDDDD...."
+   ],
+   "legs": [
+    [
+     "..DBBBBBBBBBBBBBBBBB",
+     "..DDDDDDDDDDDDDDDDDD"
+    ],
+    [
+     "..DBBBBBBBBBBBBBBBB.",
+     "..DDDDDDDDDDDDDDDDD."
+    ],
+    [
+     ".DBBBBBBBBBBBBBBBBBB",
+     ".DDDDDDDDDDDDDDDDDDD"
+    ]
+   ],
+   "replacesA": true
+  },
+  {
+   "label": "G",
+   "note": "Yellow shell, lavender body",
+   "accent": "R",
+   "pace": 0.2,
+   "paints": {
+    "B": "#C8B5EE",
+    "D": "#8F76C2",
+    "R": "#F2C24E",
+    "Q": "#B27F26",
+    "L": "#FFE8A3",
+    "W": "#FFFFFF",
+    "K": "#1C1A26"
+   },
+   "body": [
+    ".BBB.BBB............",
+    "BWWWBWWWB.QQQQQQ....",
+    "BKKWBKKWBQRRRRRRQQ..",
+    "BKKWBKKWBRLLRRRRRRQ.",
+    ".BBB.BBBRLRQQQQRRRQ.",
+    "..B...BRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "waiting": [
+    ".BBB.BBB............",
+    "BWWWBWWWB...........",
+    "BKKWBKKWB...........",
+    "BKKWBKKWB.QQQQQQ....",
+    ".BBB.BBBQQRRRRRRQQ..",
+    "..B...BQRRLLRRRRRRQ.",
+    "..B...BQRLRQQQQRRRQ.",
+    "..B..BQRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "asleep": [
+    "......QQQQQQ........",
+    "....QQRRRRRRQQ......",
+    "...QRRLLRRRRRRQ.....",
+    "...QRLRQQQQRRRQ.....",
+    "..QRRRQRRRRQRRRQ....",
+    "..QRRQRRQQRRQRRQ....",
+    "..QRRQRQRRQRQRRQ....",
+    "..QRRQRQRQRRQRRQ....",
+    "..QRRQRRQRRRQRRQ....",
+    "...QRRQQRRRQRRQ.....",
+    "...QQQRRQQQRRQQ.....",
+    "..DDDDQQQQQQDDDD...."
+   ],
+   "legs": [
+    [
+     "..DBBBBBBBBBBBBBBBBB",
+     "..DDDDDDDDDDDDDDDDDD"
+    ],
+    [
+     "..DBBBBBBBBBBBBBBBB.",
+     "..DDDDDDDDDDDDDDDDD."
+    ],
+    [
+     ".DBBBBBBBBBBBBBBBBBB",
+     ".DDDDDDDDDDDDDDDDDDD"
+    ]
+   ],
+   "replacesA": true
+  },
+  {
+   "label": "H",
+   "note": "Cocoa shell, soft green body",
+   "accent": "R",
+   "pace": 0.2,
+   "paints": {
+    "B": "#C3E3AE",
+    "D": "#7FAA6C",
+    "R": "#A27355",
+    "Q": "#65422F",
+    "L": "#D2A98B",
+    "W": "#FFFFFF",
+    "K": "#1C1A26"
+   },
+   "body": [
+    ".BBB.BBB............",
+    "BWWWBWWWB.QQQQQQ....",
+    "BKKWBKKWBQRRRRRRQQ..",
+    "BKKWBKKWBRLLRRRRRRQ.",
+    ".BBB.BBBRLRQQQQRRRQ.",
+    "..B...BRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "waiting": [
+    ".BBB.BBB............",
+    "BWWWBWWWB...........",
+    "BKKWBKKWB...........",
+    "BKKWBKKWB.QQQQQQ....",
+    ".BBB.BBBQQRRRRRRQQ..",
+    "..B...BQRRLLRRRRRRQ.",
+    "..B...BQRLRQQQQRRRQ.",
+    "..B..BQRRRQRRRRQRRRQ",
+    ".BB..BQRRQRRQQRRQRRQ",
+    ".BBBBBQRRQRQRRQRQRRQ",
+    ".BBBBBQRRQRQRQRRQRRQ",
+    "BBBBBBQRRQRRQRRRQRRQ",
+    "BDDBBBBQRRQQRRRQRRQ.",
+    ".BBBBBBBQQRRQQQRRQ..",
+    "..BBBBBBBBQQQQQQQBB."
+   ],
+   "asleep": [
+    "......QQQQQQ........",
+    "....QQRRRRRRQQ......",
+    "...QRRLLRRRRRRQ.....",
+    "...QRLRQQQQRRRQ.....",
+    "..QRRRQRRRRQRRRQ....",
+    "..QRRQRRQQRRQRRQ....",
+    "..QRRQRQRRQRQRRQ....",
+    "..QRRQRQRQRRQRRQ....",
+    "..QRRQRRQRRRQRRQ....",
+    "...QRRQQRRRQRRQ.....",
+    "...QQQRRQQQRRQQ.....",
+    "..DDDDQQQQQQDDDD...."
+   ],
+   "legs": [
+    [
+     "..DBBBBBBBBBBBBBBBBB",
+     "..DDDDDDDDDDDDDDDDDD"
+    ],
+    [
+     "..DBBBBBBBBBBBBBBBB.",
+     "..DDDDDDDDDDDDDDDDD."
+    ],
+    [
+     ".DBBBBBBBBBBBBBBBBBB",
+     ".DDDDDDDDDDDDDDDDDDD"
+    ]
+   ],
+   "replacesA": true
+  }
+ ],
+ "frog": [
+  {
+   "label": "B",
+   "note": "Tongue shoots out sideways",
+   "accent": "G",
+   "paints": {
+    "G": "#6DB24A",
+    "D": "#3F7D33",
+    "E": "#1D2A1C",
+    "W": "#F6F7E8",
+    "Y": "#DDE8A6",
+    "P": "#E98F86",
+    "T": "#F0637A",
+    "L": "#A9CFEA",
+    "F": "#7A6A94"
+   },
+   "body": [
+    ".....GGGG...GGGG....",
+    "....GWWWWG.GWWWWG...",
+    "....GEEWWGGGEEWWG...",
+    "....GEEWWGGGEEWWG...",
+    "...GGGGGGGGGGGGGGG..",
+    "...GPPGGGGGGGGGPPG..",
+    "...GGGDGGGGGGGDGGG..",
+    "....GGGDDDDDDDGGG...",
+    "....GGGYYYYYYYGGG...",
+    "...GGGYYYYYYYYYGGG..",
+    "...GDGYYYYYYYYYGDG..",
+    "...GDDGYYYYYYYGDDG.."
+   ],
+   "waiting": [
+    ".....GGGG...GGGG....",
+    ".LL.GWWWWG.GWWWWG...",
+    "..FFGEEWWGGGEEWWG...",
+    "....GEEWWGGGEEWWG...",
+    "...GGGGGGGGGGGGGGG..",
+    "...GPPGGGGGGGGGPPG..",
+    "...GGGDGGGGGGGDGGG..",
+    "....GGGDDDDDDDGGG...",
+    "....GGGYYYYYYYGGG...",
+    "...GGGYYYYYYYYYGGG..",
+    "...GDGYYYYYYYYYGDG..",
+    "...GDDGYYYYYYYGDDG.."
+   ],
+   "act": [
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGYYYYYYYYYGG...",
+      "...GGYYYYYYYYYYYGG..",
+      "...GYYYYYYYYYYYYYG..",
+      "...GDYYYYYYYYYYYDG.."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGYYYYYYYYYGG...",
+      "...GGYYYYYYYYYYYGG..",
+      "...GYYYYYYYYYYYYYG..",
+      "...GDYYYYYYYYYYYDG.."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GGGGGG.GGGGGG...",
+      "....GDDDDGGGDDDDG...",
+      "....GGGGGGGGGGGGG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      "LL...GGGG...GGGG....",
+      ".FF.GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      ".LL.GWWWWG.GWWWWG...",
+      "..FFGEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "LL..GEEWWGGGEEWWG...",
+      ".FFGGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      ".LL.GEEWWGGGEEWWG...",
+      "..FFGEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "LL.GGGGGGGGGGGGGGG..",
+      ".FFGPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "LL.GPPGGGGGGGGGPPG..",
+      ".FFGGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "LL.GPPGGGGGGGGGPPG..",
+      ".FFGTTTDTTTTTTTDGG..",
+      "....GGGDDDDDDDDDG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "LLTGPPGGGDDDDDGPPG..",
+      "FFTTTTTTTTTTTTTDGG..",
+      ".TT.GGGDDDDDDDDDG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.3
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...LLPGGGGGGGGGPPG..",
+      "...FFTTDTTTTTTTDGG..",
+      "....GGGDDDDDDDDDG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GGGGGG.GGGGGG...",
+      "....GDDDDGGGDDDDG...",
+      "....GGGGGGGGGGGGG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...PPPGGGGGGGGGPPP..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GGGGGG.GGGGGG...",
+      "....GDDDDGGGDDDDG...",
+      "....GGGGGGGGGGGGG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGGYYYYYYYGGG...",
+      "...GGGYYYYYYYYYGGG..",
+      "...GDGYYYYYYYYYGDG..",
+      "...GDDGYYYYYYYGDDG.."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".....GGGG...GGGG....",
+      "....GWWWWG.GWWWWG...",
+      "....GEEWWGGGEEWWG...",
+      "....GEEWWGGGEEWWG...",
+      "...GGGGGGGGGGGGGGG..",
+      "...GPPGGGGGGGGGPPG..",
+      "...GGGDGGGGGGGDGGG..",
+      "....GGGDDDDDDDGGG...",
+      "....GGYYYYYYYYYGG...",
+      "...GGYYYYYYYYYYYGG..",
+      "...GYYYYYYYYYYYYYG..",
+      "...GDYYYYYYYYYYYDG.."
+     ],
+     "hold": 0.4
+    }
+   ],
+   "asleep": [
+    "...GGGG...GGGG....",
+    "..GGGGGG.GGGGGG...",
+    "..GDDDDGGGDDDDG...",
+    ".GGGGGGGGGGGGGGG..",
+    ".GPPGGGGGGGGGPPG..",
+    ".GGGDDDDDDDDDGGG..",
+    ".GDGYYYYYYYYYGDG..",
+    "DDDDGYYYYYYYGDDDD."
+   ],
+   "legs": [
+    [
+     "....DDGG.....GGDD...",
+     "...DDDD.......DDDD.."
+    ],
+    [
+     "....DDGG.....GGDD...",
+     "..DDDD.......DDDD..."
+    ],
+    [
+     "....DDGG.....GGDD...",
+     "....DDDD.......DDDD."
+    ]
+   ]
+  },
+  {
+   "label": "C",
+   "note": "Tree frog from the side, red eyes",
+   "accent": "G",
+   "paints": {
+    "G": "#62BE4B",
+    "D": "#2F8640",
+    "Y": "#F1EDC0",
+    "U": "#4A8FE0",
+    "E": "#EE4B3E",
+    "K": "#1E1420",
+    "O": "#F2903C",
+    "T": "#F48CA0",
+    "L": "#A9CFEA",
+    "F": "#7A6A94"
+   },
+   "body": [
+    ".......GGGG.........",
+    "......GEEEEG........",
+    "......GEKKEG........",
+    "......GEKKEGG.......",
+    "......GEEEEGGGG.....",
+    ".....GGGGGGGGGGGG...",
+    ".....GGGGGGGGGGGGG..",
+    ".....DDDDDGGGGGGGGG.",
+    ".....YYYYYGGGGGGGGGG",
+    ".....YYYYYGGUUGGGGGG",
+    ".....YYYYYGGUUGGDDGG",
+    ".....YYYYGGUUGGDGGDG",
+    ".....GGYYGG.GGDGGGDG"
+   ],
+   "waiting": [
+    ".......GGGG.........",
+    "..LL..GEEEEG........",
+    "...FF.GEKKEG........",
+    "......GEKKEGG.......",
+    "......GEEEEGGGG.....",
+    ".....GGGGGGGGGGGG...",
+    ".....GGGGGGGGGGGGG..",
+    ".....DDDDDGGGGGGGGG.",
+    ".....YYYYYGGGGGGGGGG",
+    ".....YYYYYGGUUGGGGGG",
+    ".....YYYYYGGUUGGDDGG",
+    ".....YYYYGGUUGGDGGDG",
+    ".....GGYYGG.GGDGGGDG"
+   ],
+   "act": [
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      "....YYYYYYYGGGGGGGGG",
+      "...YYYYYYYYGUUGGGGGG",
+      "....YYYYYYYGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      "....YYYYYYYGGGGGGGGG",
+      "...YYYYYYYYGUUGGGGGG",
+      "....YYYYYYYGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GGGGGG........",
+      "......GGGGGG........",
+      "......GDDDDGG.......",
+      "......GGGGGGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".LL....GGGG.........",
+      "..FF..GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "..LL..GEEEEG........",
+      "...FF.GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "LL....GEKKEGG.......",
+      ".FF...GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      ".LL...GEKKEG........",
+      "..FF..GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      ".LL...GEEEEGGGG.....",
+      "..FF.GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      "LL...GGGGGGGGGGGG...",
+      ".FF..GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      "LL...GGGGGGGGGGGG...",
+      ".FF.TTTTTTGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      "LLT..GGGGGGGGGGGG...",
+      "FFTTTTTTTTGGGGGGGG..",
+      ".TT..DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.3
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      "..LL.GGGGGGGGGGGG...",
+      "..FFTTTTTTGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GGGGGG........",
+      "......GGGGGG........",
+      "......GDDDDGG.......",
+      "......GGGGGGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      "....YYYYYYGGGGGGGGGG",
+      "....YYYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GGGGGG........",
+      "......GGGGGG........",
+      "......GDDDDGG.......",
+      "......GGGGGGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      ".....YYYYYGGGGGGGGGG",
+      ".....YYYYYGGUUGGGGGG",
+      ".....YYYYYGGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".......GGGG.........",
+      "......GEEEEG........",
+      "......GEKKEG........",
+      "......GEKKEGG.......",
+      "......GEEEEGGGG.....",
+      ".....GGGGGGGGGGGG...",
+      ".....GGGGGGGGGGGGG..",
+      ".....DDDDDGGGGGGGGG.",
+      "....YYYYYYYGGGGGGGGG",
+      "...YYYYYYYYGUUGGGGGG",
+      "....YYYYYYYGUUGGDDGG",
+      ".....YYYYGGUUGGDGGDG",
+      ".....GGYYGG.GGDGGGDG"
+     ],
+     "hold": 0.4
+    }
+   ],
+   "asleep": [
+    ".......GGGG.........",
+    "......GGGGGG........",
+    "......GDDDDGGGG.....",
+    ".....GGGGGGGGGGGG...",
+    ".....GGGGGGGGGGGGG..",
+    ".....DDDDDGGGGGDDGG.",
+    ".....YYYYYGGGGDGGDGG",
+    "....OOOYYYGUUGDGGGDG",
+    "....OOOOOOOOOOOOOOO."
+   ],
+   "legs": [
+    [
+     ".....GG..GG.DGGGGDG.",
+     "....OOO.OOO.OOOOOOO."
+    ],
+    [
+     ".....GG..GG.DGGGGDG.",
+     "...OOO...OOOOOOOOO.."
+    ],
+    [
+     ".....GG..GG.DGGGGDG.",
+     ".....OOOOOO..OOOOOO."
+    ]
+   ]
+  },
+  {
+   "label": "D",
+   "note": "First frog, catches a fly overhead",
+   "accent": "G",
+   "paints": {
+    "G": "#6DB24A",
+    "D": "#3F7D33",
+    "E": "#1D2A1C",
+    "W": "#F6F7E8",
+    "Y": "#DDE8A6",
+    "P": "#E98F86",
+    "T": "#F0637A",
+    "L": "#A9CFEA",
+    "F": "#7A6A94"
+   },
+   "body": [
+    "...GGGG......GGGG...",
+    "..GWWWWG....GWWWWG..",
+    "..GEEWWGGGGGGEEWWG..",
+    "..GEEWWGGGGGGEEWWG..",
+    ".GGGGGGGGGGGGGGGGGG.",
+    ".GPPGGGGGGGGGGGGPPG.",
+    ".GGGDGGGGGGGGGGDGGG.",
+    "..GGGDDDDDDDDDDGGG..",
+    "..GGGYYYYYYYYYYGGG..",
+    ".GGGYYYYYYYYYYYYGGG.",
+    ".GDGYYYYYYYYYYYYGDG.",
+    ".GDDGYYYYYYYYYYGDDG."
+   ],
+   "waiting": [
+    "...LL.LL............",
+    "....FFF.............",
+    "....................",
+    "...GGGG......GGGG...",
+    "..GWWWWG....GWWWWG..",
+    "..GEEWWGGGGGGEEWWG..",
+    "..GEEWWGGGGGGEEWWG..",
+    ".GGGGGGGGGGGGGGGGGG.",
+    ".GPPGGGGGGGGGGGGPPG.",
+    ".GGGDGGGGGGGGGGDGGG.",
+    "..GGGDDDDDDDDDDGGG..",
+    "..GGGYYYYYYYYYYGGG..",
+    ".GGGYYYYYYYYYYYYGGG.",
+    ".GDGYYYYYYYYYYYYGDG.",
+    ".GDDGYYYYYYYYYYGDDG."
+   ],
+   "act": [
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..YYYYYYYYYYYYYYYY..",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..YYYYYYYYYYYYYYYY..",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.4
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GGGGGG....GGGGGG..",
+      "..GDDDDGGGGGGDDDDG..",
+      "..GGGGGGGGGGGGGGGG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      "LL.LL...............",
+      ".FFF................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      "...LL.LL............",
+      "....FFF.............",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      "......LL.LL.........",
+      ".......FFF..........",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      "..........LL.LL.....",
+      "...........FFF......",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      "........LL.LL.......",
+      ".........FFF........",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......LL.LL........",
+      "........FFF.........",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      ".......LL.LL........",
+      "........FFF.........",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGTTGGEEWWG..",
+      ".GGGGGGGGTTGGGGGGGG.",
+      ".GPPGGGGGTTGGGGGPPG.",
+      ".GGGDGDDDTTDDDGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      ".......LL.LL........",
+      "........FFF.........",
+      ".........TT.........",
+      "...GGGG..TT..GGGG...",
+      "..GWWWWG.TT.GWWWWG..",
+      "..GEEWWGGTTGGEEWWG..",
+      "..GEEWWGGTTGGEEWWG..",
+      ".GGGGGGGGTTGGGGGGGG.",
+      ".GPPGGGGGTTGGGGGPPG.",
+      ".GGGDGDDDTTDDDGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.3
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWLLGLLGEEWWG..",
+      "..GEEWWGFFFGGEEWWG..",
+      ".GGGGGGGGTTGGGGGGGG.",
+      ".GPPGGGGGTTGGGGGPPG.",
+      ".GGGDGDDDTTDDDGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GGGGGG....GGGGGG..",
+      "..GDDDDGGGGGGDDDDG..",
+      "..GGGGGGGGGGGGGGGG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPPGGGGGGGGGGPPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.6
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GGGGGG....GGGGGG..",
+      "..GDDDDGGGGGGDDDDG..",
+      "..GGGGGGGGGGGGGGGG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..GGGYYYYYYYYYYGGG..",
+      ".GGGYYYYYYYYYYYYGGG.",
+      ".GDGYYYYYYYYYYYYGDG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.1
+    },
+    {
+     "rows": [
+      "....................",
+      "....................",
+      "....................",
+      "...GGGG......GGGG...",
+      "..GWWWWG....GWWWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      "..GEEWWGGGGGGEEWWG..",
+      ".GGGGGGGGGGGGGGGGGG.",
+      ".GPPGGGGGGGGGGGGPPG.",
+      ".GGGDGGGGGGGGGGDGGG.",
+      "..GGGDDDDDDDDDDGGG..",
+      "..YYYYYYYYYYYYYYYY..",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GYYYYYYYYYYYYYYYYG.",
+      ".GDDGYYYYYYYYYYGDDG."
+     ],
+     "hold": 0.4
+    }
+   ],
+   "asleep": [
+    "...GGGG......GGGG",
+    "..GGGGGG....GGGGGG",
+    "..GDDDDGGGGGGDDDDG",
+    ".GGGGGGGGGGGGGGGGGG",
+    ".GPPGGGGGGGGGGGGPPG",
+    ".GGGDDDDDDDDDDDDGGG",
+    ".GGGYYYYYYYYYYYYGGG",
+    ".GDGYYYYYYYYYYYYGDG",
+    "DDDDGYYYYYYYYYYGDDDD"
+   ],
+   "legs": [
+    [
+     "..DDGG........GGDD",
+     ".DDDD..........DDDD"
+    ],
+    [
+     "..DDGG........GGDD",
+     "DDDD..........DDDD"
+    ],
+    [
+     "..DDGG........GGDD",
+     "..DDDD..........DDDD"
+    ]
+   ]
+  }
+ ]
+}

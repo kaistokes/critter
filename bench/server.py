@@ -48,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/data":
             with lock:
                 drafts = json.loads(DRAFTS.read_text()) if DRAFTS.exists() else {}
-                return self.answer(200, {"designs": designs(), "drafts": drafts, **state()})
+                return self.answer(200, {"designs": designs(), "drafts": drafts, "page": (HERE / "index.html").stat().st_mtime, **state()})
         self.answer(404, {})
 
     def do_POST(self):

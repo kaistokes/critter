@@ -2,7 +2,10 @@ import SwiftUI
 
 /// Whoever you picked, in one pose.
 struct CritterView: View {
-    enum Pose: Equatable { case standing, waiting, stepping(Int), asleep }
+    enum Pose: Equatable { case standing, waiting, stepping(Int), asleep
+        /// This long into its act.
+        case acting(TimeInterval)
+    }
 
     static let cell: CGFloat = 2
     static let size = CGSize(width: CGFloat(Design.width) * cell, height: CGFloat(Design.height) * cell)
@@ -32,9 +35,20 @@ extension Design {
         switch pose {
         case .standing: body + legs[0]
         case .waiting: waiting + legs[0]
+        case .acting(let time): beat(at: time) + legs[0]
         case .stepping(let half): body + legs[1 + half % 2]
         case .asleep: asleep
         }
+    }
+
+    private func beat(at time: TimeInterval) -> [String] {
+        guard !act.isEmpty else { return waiting }
+        var left = time.truncatingRemainder(dividingBy: act.reduce(0) { $0 + $1.hold })
+        for beat in act {
+            if left < beat.hold { return beat.body }
+            left -= beat.hold
+        }
+        return waiting
     }
 }
 

@@ -9,7 +9,10 @@ import Testing
         #expect(design.id == id)
         #expect(design.paints[design.accent] != nil)
         #expect(design.legs.count == 3)
-        for pose in Self.poses {
+        let starts = design.act.indices.map { design.act[..<$0].reduce(0) { $0 + $1.hold } }
+        #expect(design.act.allSatisfy { $0.hold > 0 })
+        #expect(design.pace > 0)
+        for pose in Self.poses + starts.map({ .acting($0 + 0.01) }) {
             let rows = design.rows(pose)
             #expect(rows.count <= Design.height, "\(pose)")
             #expect(rows.allSatisfy { $0.count <= Design.width }, "\(pose)")

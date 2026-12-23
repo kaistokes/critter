@@ -13,8 +13,8 @@ struct LookoutView: View {
     static let mostRecent = 4
     /// How much of the hidden critter shows, about as far as one eye.
     static let peek: CGFloat = 18
-    /// How long the critter takes to step out or hide.
-    static let walk: TimeInterval = 0.6
+    /// The longest a critter takes to step out or hide, at the usual pace.
+    static let walk: TimeInterval = 0.8
     /// Room around everything for the shadows.
     static let border: CGFloat = 14
 
@@ -65,7 +65,7 @@ struct LookoutView: View {
     }
 
     private var perch: some View {
-        Caller(design: store.critter, count: count, colour: caller.map { Palette.color($0.state) } ?? .clear, spot: spot, side: side, isDozing: isOpen && isIdle)
+        Caller(design: store.critter, pace: store.pace, count: count, colour: caller.map { Palette.color($0.state) } ?? .clear, spot: spot, side: side, isDozing: isOpen && isIdle)
             .contentShape(Rectangle())
             .onTapGesture(perform: open)
             .gesture(DragGesture(minimumDistance: 4, coordinateSpace: .global)
@@ -93,14 +93,13 @@ private struct Caller: View {
     private static let step: TimeInterval = 0.1
     /// Moves the critter out past the edge, except for the part that peeks.
     private static let hidden = LookoutView.border + (LookoutView.perch.width + CritterView.size.width) / 2 - LookoutView.peek
-    /// Leaning, only the corner of its head shows. This is how far that is from its middle.
-    private static let lean = (tilt: Angle.degrees(40), reach: CGFloat(20), lift: CGFloat(-6))
-    private static let leaning = LookoutView.border + LookoutView.perch.width / 2 + lean.reach - LookoutView.peek
+    private static let lean = (tilt: Angle.degrees(40), lift: CGFloat(-6))
     /// Every design stands on the bottom row, so it turns about a point below its middle.
     private static let middle = UnitPoint(x: 0.5, y: 0.59)
     private static let badge: CGFloat = 16
 
     let design: Design
+    let pace: Double
     let count: Int
     let colour: Color
     let spot: LookoutView.Spot
@@ -109,25 +108,29 @@ private struct Caller: View {
     @State private var idleSince = Date.distantFuture
     /// Always starts out of sight, so it crawls in.
     @State private var here = LookoutView.Spot.away
+    /// Its count goes straight there, however the critter gets about.
+    @State private var badge = LookoutView.Spot.away
     @State private var isWalking = false
+    @State private var isTipped = false
+    @State private var actingSince = Date.distantFuture
     @Environment(\.accessibilityReduceMotion) private var still
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: Self.step, paused: !isWalking && (!isDozing || still))) { tick in
+        TimelineView(.animation(minimumInterval: Self.step, paused: !isWalking && !isActing && (!isDozing || still))) { tick in
             if isDozing, !isWalking {
                 // Without motion, a still picture of it asleep.
                 DozingCritter(design: design, age: still ? 2.4 : tick.date.timeIntervalSince(idleSince), isMirrored: side == .left)
             } else {
-                CritterView(design: design, pose: isWalking ? .stepping(Int(tick.date.timeIntervalSinceReferenceDate / Self.step) % 2) : count > 0 ? .waiting : .standing)
+                CritterView(design: design, pose: pose(at: tick.date))
             }
         }
         // It always looks away from the edge it hides behind.
-        .rotationEffect(isLeaning ? -Self.lean.tilt : .zero, anchor: Self.middle)
+        .rotationEffect(isTipped ? -Self.lean.tilt : .zero, anchor: Self.middle)
         .scaleEffect(x: side == .right ? 1 : -1)
         // Tilted, its feet would hang below the strip that stays on screen.
-        .offset(y: isLeaning ? Self.lean.lift : 0)
+        .offset(y: isTipped ? Self.lean.lift : 0)
         .frame(width: LookoutView.perch.width, height: LookoutView.perch.height, alignment: .bottom)
-        .offset(x: shift(peeking: hidden, away: hidden + LookoutView.peek + 2))
+        .offset(x: shift(here, peeking: Self.hidden, away: Self.hidden + LookoutView.peek + 2))
         // Stays in view while the critter hides, to tell a peek that needs you from one that doesn't.
         .overlay(alignment: side == .right ? .topTrailing : .topLeading) {
             if count > 0 {
@@ -138,28 +141,60 @@ private struct Caller: View {
                     .padding(.horizontal, 4)
                     .frame(minWidth: Self.badge, minHeight: Self.badge)
                     .background(Capsule().fill(colour))
-                    .offset(x: shift(peeking: LookoutView.border - 1, away: LookoutView.border + 2 * Self.badge))
+                    .offset(x: shift(badge, peeking: LookoutView.border - 1, away: LookoutView.border + 2 * Self.badge))
             }
         }
-        .onAppear(perform: walk)
-        .onChange(of: spot, walk)
+        .task(id: spot) { try? await travel() }
+        .onChange(of: isActing, initial: true) { _, acting in actingSince = acting ? .now : .distantFuture }
         .onChange(of: isDozing && !isWalking, initial: true) { _, idle in idleSince = idle ? .now : .distantFuture }
     }
 
-    private var isLeaning: Bool { design.leans && here != .out }
-    private var hidden: CGFloat { design.leans ? Self.leaning : Self.hidden }
+    private var isActing: Bool { count > 0 && !design.act.isEmpty && spot == .out && here == .out && !isWalking && !still }
 
-    private func walk() {
-        guard here != spot else { return }
-        guard !still else { return here = spot }
-        isWalking = true
-        let motion: Animation = spot == .out ? .spring(duration: LookoutView.walk, bounce: 0.2) : .easeInOut(duration: LookoutView.walk)
-        withAnimation(motion) { here = spot } completion: { isWalking = false }
+    private func pose(at time: Date) -> CritterView.Pose {
+        if isWalking { return .stepping(Int(time.timeIntervalSinceReferenceDate * pace / Self.step) % 2) }
+        if isActing { return .acting(max(0, time.timeIntervalSince(actingSince))) }
+        return count > 0 ? .waiting : .standing
+    }
+
+    /// Always slides in a straight line. One that leans only tips over or straightens up out of sight.
+    private func travel() async throws {
+        guard !still else {
+            (here, badge, isTipped) = (spot, spot, design.leans && spot != .out)
+            return
+        }
+        isWalking = false
+        withAnimation(.easeInOut(duration: 0.4)) { badge = spot }
+        switch spot {
+        case .out:
+            if isTipped { try await slide(to: .away, in: 0.12) { .easeIn(duration: $0) } }
+            isTipped = false
+            isWalking = true
+            try await slide(to: .out, in: 0.6) { .spring(duration: $0, bounce: 0.2) }
+        case .peeking where design.leans:
+            if !isTipped, here != .away {
+                isWalking = true
+                try await slide(to: .away, in: 0.35) { .easeIn(duration: $0) }
+            }
+            isWalking = false
+            isTipped = true
+            try await slide(to: .peeking, in: 0.2) { .easeOut(duration: $0) }
+        case .peeking, .away:
+            isWalking = !isTipped
+            try await slide(to: spot, in: 0.5) { .easeInOut(duration: $0) }
+        }
+        isWalking = false
+    }
+
+    private func slide(to place: LookoutView.Spot, in time: TimeInterval, _ motion: (TimeInterval) -> Animation) async throws {
+        guard here != place else { return }
+        withAnimation(motion(time / pace)) { here = place }
+        try await Task.sleep(for: .seconds(time / pace))
     }
 
     /// Towards the edge.
-    private func shift(peeking: CGFloat, away: CGFloat) -> CGFloat {
-        let distance = switch here {
+    private func shift(_ place: LookoutView.Spot, peeking: CGFloat, away: CGFloat) -> CGFloat {
+        let distance = switch place {
         case .out: CGFloat(0)
         case .peeking: peeking
         case .away: away

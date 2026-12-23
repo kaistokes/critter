@@ -3,6 +3,7 @@ import CritterCore
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private static let critterKey = "critter"
+    private static let dawdleKey = "crawlsSlowly"
 
     private let isDemo: Bool
     private let defaults: UserDefaults?
@@ -28,10 +29,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                         onReport: { [weak self] in self?.show($0) },
                         onNews: { [weak self] in self?.publish($0) })
         store.critter = Design.named(defaults?.string(forKey: Self.critterKey))
+        store.letsThemDawdle = defaults?.object(forKey: Self.dawdleKey) as? Bool ?? true
         lookout = Lookout(store: store, defaults: defaults)
         shortcut = Shortcut(defaults: defaults) { [weak self] in self?.openNext() }
         menuBar = MenuBarItem(store: store, shortcut: shortcut, next: { [lookout] in lookout?.next },
-                              openNext: { [weak self] in self?.openNext() }, choose: { [weak self] in self?.choose($0) })
+                              openNext: { [weak self] in self?.openNext() }, choose: { [weak self] in self?.choose($0) },
+                              dawdle: { [weak self] in self?.dawdle($0) })
         store.open = { [weak self] in self?.open($0) }
         store.dismiss = { [poller] in poller?.dismiss($0.threadID) }
         store.markRead = { [lookout] in lookout?.markRead($0) }
@@ -66,6 +69,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         store.critter = design
         defaults?.set(design.id, forKey: Self.critterKey)
         menuBar.show(waiting: lookout.waiting)
+        lookout.sayHello()
+    }
+
+    /// Steps out at the new speed.
+    private func dawdle(_ slow: Bool) {
+        store.letsThemDawdle = slow
+        defaults?.set(slow, forKey: Self.dawdleKey)
         lookout.sayHello()
     }
 

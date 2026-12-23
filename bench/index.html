@@ -165,9 +165,9 @@ const $ = id => document.getElementById(id)
 const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e }
 
 /* Sizes and timings from LookoutView.swift and CritterView.swift, in points. */
-const BORDER = 14, PERCH = { w: 48, h: 50 }, SIZE = { w: 40, h: 34 }, ROWS = 17, CELL = 2, PEEK = 18, WALK = 0.6
+const BORDER = 14, PERCH = { w: 48, h: 50 }, SIZE = { w: 40, h: 34 }, ROWS = 17, CELL = 2, PEEK = 18
 const HIDDEN = BORDER + (PERCH.w + SIZE.w) / 2 - PEEK
-const LEAN = { tilt: -40, reach: 20, lift: -6 }, LEANING = BORDER + PERCH.w / 2 + LEAN.reach - PEEK
+const LEAN = { tilt: -40, reach: 20, lift: -6 }
 const DOZE = 0.6, BREATH = 2.4, Z = ['XXXX', '..X.', '.X..', 'XXXX']
 const STAY = 6, GRACE = 0.25, USUAL_DROP = 60, MARGIN = 8
 const COLOURS = { needsYou: '#C23B21', failed: '#406182', finished: '#4A6E2B', working: '#6B6B75', resting: '#8a8a8a' }
@@ -175,8 +175,13 @@ const HEADINGS = { needsYou: 'Needs you', failed: 'Stopped', finished: 'Finished
 
 /* ---------- Drawing ---------- */
 
+/* What it does over and over while it is out with a chat waiting. Hiding, it holds the waiting pose. */
+function actAt(d) {
+  let time = clock % d.act.reduce((sum, step) => sum + step.hold, 0)
+  return d.act.find(step => (time -= step.hold) < 0).rows
+}
 const rowsFor = (d, pose, half) => pose === 'asleep' ? d.asleep
-  : (pose === 'waiting' ? d.waiting : d.body).concat(d.legs[pose === 'stepping' ? 1 + half : 0])
+  : (pose === 'acting' ? actAt(d) : pose === 'waiting' ? d.waiting : d.body).concat(d.legs[pose === 'stepping' ? 1 + half : 0])
 
 function paint(c, d, pose, half, sink = 0) {
   const rows = rowsFor(d, pose, half), top = ROWS - rows.length + sink
@@ -237,7 +242,10 @@ let data = null, current = localStorage.critter || '', picked = JSON.parse(local
 const ORDER = ['claude', 'cat', 'robot', 'pigeon', 'snail', 'frog', 'ghost']
 const critters = () => [...data.designs].sort((a, b) => (ORDER.indexOf(a.id) + 99) % 99 - (ORDER.indexOf(b.id) + 99) % 99)
 const base = id => data.designs.find(d => d.id === id)
-const versions = id => [{ ...base(id), label: 'A', note: 'In the app now' }, ...(data.drafts[id] || []).map(v => ({ ...base(id), ...v }))]
+const versions = id => {
+  const drafts = (data.drafts[id] || []).map(v => ({ ...base(id), ...v }))
+  return drafts.some(v => v.replacesA) ? drafts : [{ ...base(id), label: 'A', note: 'In the app now' }, ...drafts]
+}
 const shown = () => { const all = versions(current); return all.find(v => v.label === picked[current]) || all.find(v => v.label === data.done[current]) || all[0] }
 const isBaseline = () => current === 'claude'
 
@@ -245,6 +253,8 @@ async function load() {
   let fresh
   try { fresh = await (await fetch('/data')).json() } catch { return $('hint').textContent = 'The page lost its server. Ask Claude to start it again.' }
   if (JSON.stringify(fresh) === JSON.stringify(data)) return
+  /* A newer page replaces itself, once you're not in the middle of typing. */
+  if (data && fresh.page !== data.page) { if (!$('text').value && !press) location.reload(); return }
   data = fresh
   if (!base(current)) current = critters().find(d => d.id !== 'claude' && !data.done[d.id])?.id || 'claude'
   show()
@@ -254,7 +264,9 @@ const post = async (path, body) => { await fetch(path, { method: 'POST', headers
 const POSES = ['Standing', 'Waiting', 'Walking', 'Asleep', 'Peeking', 'Menu bar']
 let stills = []
 
+let onStage = ''
 function show() {
+  if (onStage !== current + shown().label) { onStage = current + shown().label; vanish() }
   localStorage.critter = current
   const judged = critters().filter(d => d.id !== 'claude'), done = judged.filter(d => data.done[d.id]).length
   $('progress').textContent = `Critters · ${done} of ${judged.length} done`
@@ -341,7 +353,7 @@ function happen(state) {
     $('hint').textContent = `${HEADINGS[state]}: it steps out for ${STAY} seconds, then goes back to peeking with the number still up.`
     newcomer = chat
     cancel(newsEnds)
-    newsEnds = after(STAY, () => { newcomer = null; render() })
+    newsEnds = after(STAY + 0.6 / pace(shown()) - 0.6, () => { newcomer = null; render() })
   }
   render()
 }
@@ -358,27 +370,51 @@ function visit(chat) {
 let side = 'right', drop = USUAL_DROP, inFront = true, hovered = false, newcomer = null, stance = 'tucked', drag = null, caller = null
 let newsEnds, hoverEnds, tuckEnds, listed = '', count = 0, colour = '', dozing = false, idleSince = 0
 const justRead = new Set()
-/* 0 is right out, 1 peeking, 2 past the edge. */
-const walk = { from: 2, to: 2, at: -9 }
-const PLACE = { out: 0, leaving: 1, tucked: 1, gone: 2 }
+/* A slow critter takes longer over everything it does on foot. */
+const pace = d => d.pace || 1, halfStep = d => Math.floor(clock * 10 * pace(d)) % 2
+/* Points past the edge. Tipped or upright, a critter hides equally far out. */
+const PLACE = { out: 0, leaving: HIDDEN, tucked: HIDDEN, gone: HIDDEN + PEEK + 2 }, GONE = PLACE.gone
+const smooth = t => t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2, away = t => t * t, arrive = t => 1 - (1 - t) ** 2
+/* A spring with a bounce of 0.2, settled by the end. */
+const spring = t => { const damp = 0.8 * 2.5 * Math.PI, ring = damp * 0.75; return t >= 1 ? 1 : 1 - Math.exp(-damp * t) * (Math.cos(ring * t) + damp / ring * Math.sin(ring * t)) }
+/* Each step slides in a straight line. It only tips over or straightens up between steps, out of sight. */
+let trip = { steps: [{ from: GONE, to: GONE, tipped: false, time: 0, ease: smooth }], at: 0, to: GONE }
+const badge = { from: 2, to: 2, at: -9 }
 
-function goTo(place) {
-  if (walk.to === place) return
-  Object.assign(walk, { from: where(), to: place, at: clock })
+function whereabouts() {
+  let time = (clock - trip.at) * pace(shown())
+  for (const step of trip.steps) {
+    if (time < step.time) return { x: step.from + (step.to - step.from) * step.ease(time / step.time), tipped: step.tipped, walking: !step.tipped }
+    time -= step.time
+  }
+  const last = trip.steps.at(-1)
+  return { x: last.to, tipped: last.tipped, walking: false }
 }
-function where() {
-  const t = (clock - walk.at) / WALK
-  if (t >= 1.25 || t >= 1 && walk.to) return walk.to
-  /* A spring with a bounce of 0.2 on the way out, ease in and out on the way back. */
-  const w = 2 * Math.PI, damp = 0.8 * w, ring = w * 0.6
-  const eased = walk.to ? (t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2) : 1 - Math.exp(-damp * t) * (Math.cos(ring * t) + damp / ring * Math.sin(ring * t))
-  return walk.from + (walk.to - walk.from) * eased
+const tripTime = () => trip.steps.reduce((sum, step) => sum + step.time, 0) / pace(shown())
+
+/* Starts again from out of sight, such as at the other edge. */
+function vanish() { trip = { steps: [{ from: GONE, to: GONE, tipped: false, time: 0, ease: smooth }], at: clock, to: GONE }; Object.assign(badge, { from: 2, to: 2 }) }
+
+function goTo(to) {
+  if (trip.to === to) return
+  const now = whereabouts(), leans = shown().leans, steps = []
+  const go = (from, to, tipped, time, ease) => { if (from !== to) steps.push({ from, to, tipped, time, ease }) }
+  if (to === 0) {
+    if (now.tipped) go(now.x, GONE, true, 0.12, away)
+    go(now.tipped ? GONE : now.x, 0, false, 0.6, spring)
+  } else if (!leans || to === GONE) go(now.x, to, now.tipped, 0.5, smooth)
+  else {
+    if (!now.tipped) go(now.x, GONE, false, 0.35, away)
+    go(now.tipped ? now.x : GONE, to, true, 0.2, arrive)
+  }
+  Object.assign(badge, { from: badgeAt(), to: to === 0 ? 0 : to === GONE ? 2 : 1, at: clock })
+  trip = { steps, at: clock, to }
 }
-const isWalking = () => clock - walk.at < WALK * (walk.to ? 1 : 1.25)
+const badgeAt = () => badge.from + (badge.to - badge.from) * smooth(Math.min((clock - badge.at) / 0.4, 1))
 
 function settle(out) {
   if (out) { cancel(tuckEnds); stance = 'out' }
-  else if (stance === 'out' || stance === 'gone') { cancel(tuckEnds); stance = 'leaving'; tuckEnds = after(WALK, () => { stance = 'tucked'; render() }) }
+  else if (stance === 'out' || stance === 'gone') { cancel(tuckEnds); stance = 'leaving'; goTo(PLACE.leaving); tuckEnds = after(tripTime(), () => { stance = 'tucked'; render() }) }
 }
 
 function render() {
@@ -493,17 +529,16 @@ addEventListener('pointerup', () => {
 /* ---------- Every frame ---------- */
 
 function drawPerch() {
-  const d = shown(), c = begin($('perch'), PERCH.w + 2 * BORDER, PERCH.h + 2 * BORDER, 1, side === 'left'), p = where(), half = Math.floor(clock * 10) % 2
-  /* Both kinds of peek sit as far past the edge as each other or not, so mix from out to peeking to away. */
-  const mix = (peeking, away) => p <= 1 ? p * peeking : peeking + (p - 1) * (away - peeking)
-  const hidden = d.leans ? LEANING : HIDDEN, walking = isWalking()
-  if (dozing && !walking && idleSince === null) idleSince = clock
+  const d = shown(), c = begin($('perch'), PERCH.w + 2 * BORDER, PERCH.h + 2 * BORDER, 1, side === 'left'), { x, tipped, walking } = whereabouts()
+  const asleep = dozing && !walking && !tipped
+  if (asleep && idleSince === null) idleSince = clock
   draw(c, d, {
-    pose: walking ? 'stepping' : count ? 'waiting' : 'standing', half, x: BORDER + (PERCH.w - SIZE.w) / 2 + mix(hidden, hidden + PEEK + 2), y: BORDER + PERCH.h - SIZE.h,
-    lean: d.leans ? Math.min(Math.max(p, 0), 1) : 0, age: dozing && !walking ? clock - idleSince : undefined, mirrored: side === 'left',
+    pose: walking ? 'stepping' : count ? (d.act?.length && stance === 'out' ? 'acting' : 'waiting') : 'standing', half: halfStep(d),
+    x: BORDER + (PERCH.w - SIZE.w) / 2 + Math.round(x * 2) / 2, y: BORDER + PERCH.h - SIZE.h,
+    lean: tipped ? 1 : 0, age: asleep ? clock - idleSince : undefined, mirrored: side === 'left',
   })
   if (count) {
-    const x = BORDER + PERCH.w - 8 + mix(BORDER - 1, BORDER + 32), y = BORDER + 8
+    const x = BORDER + PERCH.w - 8 + (badgeAt() <= 1 ? badgeAt() * (BORDER - 1) : BORDER - 1 + (badgeAt() - 1) * 33), y = BORDER + 8
     c.fillStyle = colour; c.beginPath(); c.arc(x, y, 8, 0, 7); c.fill()
     c.save(); c.translate(x, y); if (side === 'left') c.scale(-1, 1)
     c.fillStyle = '#fff'; c.font = 'bold 10px -apple-system, system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(count, 0, 0.5); c.restore()
@@ -511,13 +546,12 @@ function drawPerch() {
 }
 
 function drawStills() {
-  const half = Math.floor(clock * 10) % 2
   for (const { canvas, d, pose } of stills) {
     const mirrored = side === 'left' && pose !== 'Menu bar'
     const c = begin(canvas, 60, 54, pose === 'Menu bar' ? 1 : 1.5, mirrored)
     if (pose === 'Menu bar') { canvas.style.margin = '0 auto'; c.save(); c.translate(20, 18); c.scale(0.5, 0.5); draw(c, d, { pose: count ? 'waiting' : 'standing', x: 0, y: 0 }); c.restore(); continue }
     draw(c, d, {
-      pose: { Standing: 'standing', Waiting: 'waiting', Walking: 'stepping', Peeking: 'standing' }[pose], half, mirrored,
+      pose: { Standing: 'standing', Waiting: d.act?.length ? 'acting' : 'waiting', Walking: 'stepping', Peeking: count ? 'waiting' : 'standing' }[pose], half: halfStep(d), mirrored,
       x: pose === 'Peeking' ? 60 - PEEK : pose === 'Asleep' ? 17 : 10, y: 18, lean: pose === 'Peeking' && d.leans ? 1 : 0, age: pose === 'Asleep' ? DOZE + 2.4 + clock % 240 : undefined,
     })
   }
@@ -544,10 +578,10 @@ for (const b of document.querySelectorAll('[data-event]')) b.onclick = () => hap
 $('clear').onclick = () => { chats.forEach(c => Object.assign(c, { state: null, read: false, left: null })); newcomer = null; $('hint').textContent = 'Nothing is going on. Point at the critter and it falls asleep.'; render() }
 toggle('dark', on => { document.documentElement.dataset.theme = on ? 'dark' : 'light'; localStorage.dark = on }, localStorage.dark ? localStorage.dark === 'true' : matchMedia('(prefers-color-scheme: dark)').matches)
 toggle('slow', on => speed = on ? 0.2 : 1)
-toggle('flip', on => { side = on ? 'left' : 'right'; listed = '-'; Object.assign(walk, { from: 2, to: PLACE[stance], at: clock }); render() })
+toggle('flip', on => { side = on ? 'left' : 'right'; listed = '-'; vanish(); render() })
 toggle('other', on => {
   inFront = !on; $('window').classList.toggle('away', on); hovered = false; justRead.clear(); stance = 'tucked'
-  Object.assign(walk, { from: 2, to: 2, at: clock - 9 }); render()
+  vanish(); render()
 })
 const tell = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 tell(); setInterval(tell, 5000)
