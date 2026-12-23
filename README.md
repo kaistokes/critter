@@ -1,10 +1,10 @@
-<p align="center"><img src="docs/icon.png" width="128" alt="Critter's icon, a frog peeping over an edge"></p>
+<p align="center"><img src="docs/icon.png" width="128" alt="Critter's icon, a cactus in a sombrero shaking two maracas"></p>
 
 <h1 align="center">Critter</h1>
 
 <p align="center">A little critter for your Mac that tells you which Claude chat needs you, and takes you to it.</p>
 
-<p align="center"><img src="docs/showcase.gif" width="760" alt="A small orange critter steps out from the edge of a chat window with a 1 beside it. Pointing at it shows a question from another chat, and clicking the question opens that chat. Then a frog, a dragon and a cactus take turns, and all fourteen critters line up."></p>
+<p align="center"><img src="docs/showcase.gif" width="760" alt="Someone is typing in one Claude chat when another needs an answer. A small orange critter steps out from the edge of the window with a 1 beside it. Pointing at it shows the question, and one click opens that chat. The same happens when a chat finishes and when one gets stuck, while the critter turns into a frog, a cat, a dragon and others. At the end, all fourteen critters line up."></p>
 
 When you have several Claude Code chats going, one of them is usually stuck on a question you haven't seen. Critter lives at the edge of Claude's window, watches the rest, and steps out when one of them wants you.
 
