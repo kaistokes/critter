@@ -184,8 +184,8 @@ function actAt(d) {
 const rowsFor = (d, pose, half) => pose === 'asleep' ? d.asleep
   : (pose === 'acting' ? actAt(d) : pose === 'waiting' ? d.waiting : d.body).concat(d.legs[pose === 'stepping' ? 1 + half : 0])
 
-function paint(c, d, pose, half, sink = 0) {
-  const rows = rowsFor(d, pose, half), top = ROWS - rows.length + sink
+function paint(c, d, pose, half, sink = 0, rows = rowsFor(d, pose, half)) {
+  const top = ROWS - rows.length + sink
   rows.forEach((row, y) => [...row].forEach((mark, x) => {
     if (d.paints[mark]) { c.fillStyle = d.paints[mark]; c.fillRect(x * CELL, (y + top) * CELL, CELL, CELL) }
   }))
@@ -194,13 +194,24 @@ function paint(c, d, pose, half, sink = 0) {
 /* One critter with its top left corner at x, y. `age` is how long it has had nothing to do. */
 function draw(c, d, { pose, x, y, half = 0, lean = 0, age, mirrored = false }) {
   c.save()
+  if (lean && d.peek) {
+    c.translate(x, y)
+    paint(c, d, pose, 0, 0, d.peek[pose === 'standing' ? 'standing' : 'waiting'])
+    return c.restore()
+  }
   c.translate(x, y + lean * LEAN.lift)
   if (lean) {
     c.translate(SIZE.w / 2, SIZE.h * 0.59)
     c.rotate(lean * LEAN.tilt * Math.PI / 180)
     c.translate(-SIZE.w / 2, -SIZE.h * 0.59)
   }
-  if (age === undefined) paint(c, d, pose, half)
+  if (lean) {
+    /* Drawn upright first and turned as one picture, so no gaps open between the cells. */
+    const sharp = 8, flat = new OffscreenCanvas(SIZE.w * sharp, SIZE.h * sharp), f = flat.getContext('2d')
+    f.scale(sharp, sharp)
+    paint(f, d, pose, half)
+    c.drawImage(flat, 0, 0, SIZE.w, SIZE.h)
+  } else if (age === undefined) paint(c, d, pose, half)
   else {
     const asleep = age - DOZE
     paint(c, d, asleep < 0 ? 'standing' : 'asleep', 0, asleep >= 0 && asleep % BREATH < BREATH / 2 ? 1 : 0)

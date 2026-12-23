@@ -6,6 +6,8 @@ for critter, drafts in json.loads((Path(__file__).resolve().parent / "drafts.jso
     for d in drafts:
         poses = {"body": d["body"], "waiting": d["waiting"], "asleep": d["asleep"]}
         poses |= {f"act {i}": step["rows"] for i, step in enumerate(d.get("act", []))}
+        for pose, rows in d.get("peek", {}).items():
+            assert len(rows) == 17 and all(len(r) <= 20 and set(r) - {"."} <= set(d["paints"]) for r in rows), (critter, d["label"], "peek", pose)
         for pose, body in poses.items():
             for legs in [[]] if pose == "asleep" else d["legs"]:
                 rows = body + legs
