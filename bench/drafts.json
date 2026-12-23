@@ -1358,7 +1358,7 @@
   {
    "name": "Hedgehog",
    "label": "C",
-   "note": "Mustard hat, leaves land on its spines",
+   "note": "Leaves land on it, then it shakes them off",
    "accent": "S",
    "leans": false,
    "paints": {
@@ -1453,14 +1453,14 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.5
+     "hold": 0.4
     },
     {
      "rows": [
-      "............ooo.....",
-      ".....mm....ovoo.....",
-      ".....mm....voo......",
-      "....rrhrS.vS..S.....",
+      ".................v..",
+      ".....mm.............",
+      ".....mm.............",
+      "....rrhrS..S..S.....",
       "...rrhrrhSSSSSSS.S..",
       "..rrhrrhrSTSSTSSS...",
       "..mmmmmmmSSSSSSSSSS.",
@@ -1473,7 +1473,67 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.25
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      ".............oov....",
+      ".....mm.........v...",
+      ".....mm.............",
+      "....rrhrS..S..S.....",
+      "...rrhrrhSSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "..........ovoo......",
+      ".....mm...voo.......",
+      ".....mm..v..........",
+      "....rrhrS..S..S.....",
+      "...rrhrrhSSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "..........ooo.......",
+      ".....mm..ovoo.......",
+      ".....mm..voo........",
+      "....rrhrv..S..S.....",
+      "...rrhrrhSSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
     },
     {
      "rows": [
@@ -1493,14 +1553,14 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.4
+     "hold": 0.35
     },
     {
      "rows": [
-      "................eee.",
-      ".....mm....ooo.evee.",
-      ".....mm...ovoo.vee..",
-      "....rrhrS.voo.v.....",
+      "...............v....",
+      ".....mm....ooo......",
+      ".....mm...ovoo......",
+      "....rrhrS.voo.S.....",
       "...rrhrrhvSSSSSS.S..",
       "..rrhrrhrSTSSTSSS...",
       "..mmmmmmmSSSSSSSSSS.",
@@ -1513,7 +1573,67 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.25
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "...............vee..",
+      ".....mm....ooov.....",
+      ".....mm...ovoo......",
+      "....rrhrS.voo.S.....",
+      "...rrhrrhvSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "...............eeve.",
+      ".....mm....ooo..eev.",
+      ".....mm...ovoo.....v",
+      "....rrhrS.voo.S.....",
+      "...rrhrrhvSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "..............eee...",
+      ".....mm....oooeeve..",
+      ".....mm...ovoo.eev..",
+      "....rrhrS.voo.S...v.",
+      "...rrhrrhvSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
     },
     {
      "rows": [
@@ -1533,7 +1653,47 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.4
+     "hold": 0.35
+    },
+    {
+     "rows": [
+      "..................v.",
+      ".....mm....ooo.eee..",
+      ".....mm...ovooevee..",
+      "....rrhrS.voo.vee...",
+      "...rrhrrhvSSSvSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
+    },
+    {
+     "rows": [
+      "...............ggvg.",
+      ".....mm....ooo.eggv.",
+      ".....mm...ovooevee.v",
+      "....rrhrS.voo.vee...",
+      "...rrhrrhvSSSvSS.S..",
+      "..rrhrrhrSTSSTSSS...",
+      "..mmmmmmmSSSSSSSSSS.",
+      ".mmmmmmmmSSTSSTSSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CWKCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.14
     },
     {
      "rows": [
@@ -1553,17 +1713,17 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.25
+     "hold": 0.14
     },
     {
      "rows": [
       "....................",
       ".....mm....ooo.eee..",
       ".....mm...ovooevee..",
-      "....rrhrS.voo.veggg.",
-      "...rrhrrhvSSSvSgvgg.",
-      "..rrhrrhrSTSSTSvgg..",
-      "..mmmmmmmSSSSSvSSSS.",
+      "....rrhrS.voo.veeggg",
+      "...rrhrrhvSSSvSSgvgg",
+      "..rrhrrhrSTSSTSSvgg.",
+      "..mmmmmmmSSSSSSvSSS.",
       ".mmmmmmmmSSTSSTSSS..",
       ".CCCCCSSSSSSSSSSSSSS",
       ".CWKCCCSSTSSTSSTSSS.",
@@ -1573,7 +1733,7 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.25
+     "hold": 0.14
     },
     {
      "rows": [
@@ -1593,20 +1753,200 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.9
+     "hold": 0.8
     },
     {
      "rows": [
-      "...........ooo.eee..",
+      "....................",
+      ".....mm....ooo.eee..",
       ".....mm...ovooevee..",
-      ".....mm...voo.veeggg",
-      "....rrhrSv.SSvSSgvgg",
-      "...rrhrrhSSSSSSSvgg.",
-      "..rrhrrhrSTSSTSvS.S.",
+      "....rrhrS.voo.vee...",
+      "...rrhrrhvSSSvSS.ggg",
+      "..rrhrrhrSTSSTSSgvgg",
+      "..mmmmmmmSSSSSSSvgg.",
+      ".mmmmmmmmSSTSSTvSS..",
+      ".CCCCCSSSSSSSSSSSSSS",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.2
+    },
+    {
+     "rows": [
+      "....................",
+      "......mm....ooo.eee.",
+      "......mm...ovooevee.",
+      ".....rrhrS.voo.vee..",
+      "....rrhrrhvSSSvSS.gg",
+      "...rrhrrhrSTSSTSSgvg",
+      "...mmmmmmmSSSSSSSvgg",
+      "..mmmmmmmmSSTSSTvSS.",
+      "..CCCCCSSSSSSSSSSSSS",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....................",
+      "....mm....ooo.eee...",
+      "....mm...ovooevee...",
+      "...rrhrS.voo.vee....",
+      "..rrhrrhvSSSvSS.ggg.",
+      ".rrhrrhrSTSSTSSgvgg.",
+      ".mmmmmmmSSSSSSSvgg..",
+      "mmmmmmmmSSTSSTvSS...",
+      "CCCCCSSSSSSSSSSSSSS.",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      ".........ovoo..eeve.",
+      "......mm.voo....eev.",
+      "......mmv..........v",
+      ".....rrhrS..S..S..gg",
+      "....rrhrrhSSSSSSS.gg",
+      "...rrhrrhrSTSSTSSS.g",
+      "...mmmmmmmSSSSSSSSSS",
+      "..mmmmmmmmSSTSSTSSS.",
+      "..CCCCCSSSSSSSSSSSSS",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "......oov.....vee...",
+      "....mm...v...v......",
+      "....mm..............",
+      "...rrhrS..S..S......",
+      "..rrhrrhSSSSSSS.S...",
+      ".rrhrrhrSTSSTSSS....",
+      ".mmmmmmmSSSSSSSSSgg.",
+      "mmmmmmmmSSTSSTSSgvg.",
+      "CCCCCSSSSSSSSSSSvgg.",
+      ".CCCCCCSSTSSTSSTvSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....v.............ee",
+      "......mm...........e",
+      "......mm............",
+      ".....rrhrS..S..S....",
+      "....rrhrrhSSSSSSS.S.",
+      "...rrhrrhrSTSSTSSS..",
+      "...mmmmmmmSSSSSSSSSS",
+      "..mmmmmmmmSSTSSTSSS.",
+      "..CCCCCSSSSSSSSSSSSS",
+      ".CCCCCCSSTSSTSSTSggg",
+      ".CKKCCCSSSSSSSSSSggv",
+      "NNCCCCCCSSTSSTSSTSgg",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....................",
+      "....mm..............",
+      "....mm..............",
+      "...rrhrS..S..S...ee.",
+      "..rrhrrhSSSSSSS.eve.",
+      ".rrhrrhrSTSSTSSSvee.",
+      ".mmmmmmmSSSSSSSvSS..",
+      "mmmmmmmmSSTSSTSSS...",
+      "CCCCCSSSSSSSSSSSSSS.",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSgg",
+      ".CCCCCCCCCSSSSSSSgvg",
+      "..CCCCCCCCCCCCCCCvgg"
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....................",
+      "......mm............",
+      "......mm............",
+      ".....rrhrS..S..S....",
+      "....rrhrrhSSSSSSS.S.",
+      "...rrhrrhrSTSSTSSS..",
+      "...mmmmmmmSSSSSSSSSS",
+      "..mmmmmmmmSSTSSTSSee",
+      "..CCCCCSSSSSSSSSSSee",
+      ".CCCCCCSSTSSTSSTSSee",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSS.",
+      "NNCPPCCCCSSSSSSSSSS.",
+      ".CCCCCCCCCSSSSSSSS..",
+      "..CCCCCCCCCCCCCCC..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....................",
+      "....mm..............",
+      "....mm..............",
+      "...rrhrS..S..S......",
+      "..rrhrrhSSSSSSS.S...",
+      ".rrhrrhrSTSSTSSS....",
+      ".mmmmmmmSSSSSSSSSS..",
+      "mmmmmmmmSSTSSTSSS...",
+      "CCCCCSSSSSSSSSSSSSS.",
+      ".CCCCCCSSTSSTSSTSSS.",
+      ".CKKCCCSSSSSSSSSSSSS",
+      "NNCCCCCCSSTSSTSSTSee",
+      "NNCPPCCCCSSSSSSSSeve",
+      ".CCCCCCCCCSSSSSSSvee",
+      "..CCCCCCCCCCCCCCv..."
+     ],
+     "hold": 0.09
+    },
+    {
+     "rows": [
+      "....................",
+      ".....mm.............",
+      ".....mm.............",
+      "....rrhrS..S..S.....",
+      "...rrhrrhSSSSSSS.S..",
+      "..rrhrrhrSTSSTSSS...",
       "..mmmmmmmSSSSSSSSSS.",
       ".mmmmmmmmSSTSSTSSS..",
       ".CCCCCSSSSSSSSSSSSSS",
-      ".CWKCCCSSTSSTSSTSSS.",
+      ".CCCCCCSSTSSTSSTSSS.",
       ".CKKCCCSSSSSSSSSSSSS",
       "NNCCCCCCSSTSSTSSTSS.",
       "NNCPPCCCCSSSSSSSSSS.",
@@ -1619,10 +1959,10 @@
      "rows": [
       "....................",
       ".....mm.............",
-      ".....mm....S..S..S..",
-      "....rrhrS..SS.SS.S..",
+      ".....mm.............",
+      "....rrhrS..S..S.....",
       "...rrhrrhSSSSSSS.S..",
-      "..rrhrrhrSTSSTSSS.S.",
+      "..rrhrrhrSTSSTSSS...",
       "..mmmmmmmSSSSSSSSSS.",
       ".mmmmmmmmSSTSSTSSS..",
       ".CCCCCSSSSSSSSSSSSSS",
@@ -1633,7 +1973,7 @@
       ".CCCCCCCCCSSSSSSSS..",
       "..CCCCCCCCCCCCCCC..."
      ],
-     "hold": 0.2
+     "hold": 0.5
     }
    ]
   }
