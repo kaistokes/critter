@@ -17,10 +17,15 @@ import SwiftUI
         }
     }
 
-    /// Everyone in a row, for the README.
+    /// Everyone, seven to a row, for the README.
     static func writeLineup(to file: URL) throws {
-        let row = HStack(spacing: 14) { ForEach(Design.all) { CritterView(design: $0, pose: .waiting) } }
-        let renderer = ImageRenderer(content: row)
+        let rows = stride(from: 0, to: Design.all.count, by: 7).map { Array(Design.all[$0..<min($0 + 7, Design.all.count)]) }
+        let everyone = VStack(spacing: 14) {
+            ForEach(rows, id: \.first?.id) { row in
+                HStack(spacing: 14) { ForEach(row) { CritterView(design: $0, pose: .waiting) } }
+            }
+        }
+        let renderer = ImageRenderer(content: everyone)
         renderer.scale = 4
         guard let image = renderer.cgImage,
               let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])

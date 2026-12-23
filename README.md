@@ -44,7 +44,7 @@ You can also download `Critter.zip` from [Releases](https://github.com/kaistokes
 
 ## Pick your critter
 
-<p align="center"><img src="docs/critters.png" width="620" alt="The seven critters, each reacting to a waiting chat"></p>
+<p align="center"><img src="docs/critters.png" width="620" alt="All the critters, each reacting to a waiting chat"></p>
 
 Choose one from **Critter** in the menu bar. Each has its own way of telling you a chat is waiting:
 
@@ -57,6 +57,12 @@ Choose one from **Critter** in the menu bar. Each has its own way of telling you
 | Ghost | lifts a lantern |
 | Snail | stretches its eyes up and looks around |
 | Robot | flashes its lamp |
+| Penguin | flaps its flippers |
+| Axolotl | ripples its gills and blows a bubble |
+| Dragon | puffs smoke and breathes a little fire |
+| Bee | drifts up and down like a cloud |
+| Duck | quacks and flaps |
+| Cactus | bursts into flower and shakes its maracas |
 
 The number beside it is how many chats are waiting. Red means a question, blue means a chat stopped with an error, and green means one finished. When nothing is waiting, working or recent, it falls asleep if you point at it.
 
