@@ -3746,7 +3746,7 @@
   {
    "name": "Bee",
    "label": "A",
-   "note": "Hovers, then does a waggle dance",
+   "note": "Floats up and down like a cloud",
    "accent": "Y",
    "leans": false,
    "paints": {
@@ -3780,13 +3780,14 @@
     "..K..K..BLLLLBLLLLB.",
     "...YYYYYYBLLLBLLLB..",
     "..YYYYYYYYKKYYKKYY..",
-    ".YYEWYYYYKKKYYKKKYY.",
+    ".YYWEYYYYKKKYYKKKYY.",
     ".YYEEYYYYKKKYYKKKYYK",
     ".YYEEYYYYKKKYYKKKYYK",
     ".YPPYYYYYKKKYYKKKYY.",
     "..YYYYYYYYKKYYKKYY..",
     "...YYYYYYYKKYYKKY...",
     ".....K..K...K..K....",
+    "....................",
     "...................."
    ],
    "asleep": [
@@ -3803,14 +3804,12 @@
    ],
    "legs": [
     [
-     "....................",
      "...................."
     ],
     [
      "...................."
     ],
     [
-     "....................",
      "....................",
      "...................."
     ]
@@ -3832,7 +3831,7 @@
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -3850,115 +3849,7 @@
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -3977,11 +3868,10 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -3994,9 +3884,11 @@
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
@@ -4013,13 +3905,14 @@
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -4032,9 +3925,12 @@
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4051,13 +3947,13 @@
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -4066,24 +3962,6 @@
       "..YYYYYYYBLLLBBLLLB.",
       ".YYWEYYYYKBLLLBBLLLB",
       ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
       ".YYEEYYYYKKKYYKKKYYK",
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
@@ -4091,26 +3969,7 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.3
     }
    ]
   },
@@ -4152,13 +4011,14 @@
     "..K..K..BLLLLBLLLLB.",
     "...YYYYffBLLLBLLLB..",
     "..YYYYYfffKKYYKKYY..",
-    ".YYEWYYYfKKKYYKKKYY.",
+    ".YYWEYYYfKKKYYKKKYY.",
     ".YYEEYYffKKKYYKKKYYK",
     ".YYEEYYYfKKKYYKKKYYK",
     ".YPPYYYffKKKYYKKKYY.",
     "..YYYYYfffKKYYKKYY..",
     "...YYYYffYKKYYKKY...",
     ".....K..K...K..K....",
+    "....................",
     "...................."
    ],
    "asleep": [
@@ -4175,14 +4035,12 @@
    ],
    "legs": [
     [
-     "....................",
      "...................."
     ],
     [
      "...................."
     ],
     [
-     "....................",
      "....................",
      "...................."
     ]
@@ -4204,7 +4062,7 @@
       "...YYYYffYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4222,115 +4080,7 @@
       "...YYYYffYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYffBLLLBLLLB..",
-      "..YYYYYfffKKYYKKYY..",
-      ".YYWEYYYfKKKYYKKKYY.",
-      ".YYEEYYffKKKYYKKKYYK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYffLLBB.BLLBB.",
-      "..YYYYYfffLLLBBLLLB.",
-      ".YYWEYYYfKBLLLBBLLLB",
-      ".YYEEYYffKKBBBKKBBBK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYffBLLLBLLLB..",
-      "..YYYYYfffKKYYKKYY..",
-      ".YYWEYYYfKKKYYKKKYY.",
-      ".YYEEYYffKKKYYKKKYYK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYffLLBB.BLLBB.",
-      "..YYYYYfffLLLBBLLLB.",
-      ".YYWEYYYfKBLLLBBLLLB",
-      ".YYEEYYffKKBBBKKBBBK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYffBLLLBLLLB..",
-      "..YYYYYfffKKYYKKYY..",
-      ".YYWEYYYfKKKYYKKKYY.",
-      ".YYEEYYffKKKYYKKKYYK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYffLLBB.BLLBB.",
-      "..YYYYYfffLLLBBLLLB.",
-      ".YYWEYYYfKBLLLBBLLLB",
-      ".YYEEYYffKKBBBKKBBBK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4349,11 +4099,10 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -4366,9 +4115,11 @@
       ".YPPYYYffKKKYYKKKYY.",
       "..YYYYYfffKKYYKKYY..",
       "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
@@ -4385,13 +4136,14 @@
       "..YYYYYfffKKYYKKYY..",
       "...YYYYffYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -4404,9 +4156,12 @@
       ".YPPYYYffKKKYYKKKYY.",
       "..YYYYYfffKKYYKKYY..",
       "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4423,13 +4178,13 @@
       "..YYYYYfffKKYYKKYY..",
       "...YYYYffYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "....................",
       ".K..K...............",
@@ -4438,24 +4193,6 @@
       "..YYYYYfffLLLBBLLLB.",
       ".YYWEYYYfKBLLLBBLLLB",
       ".YYEEYYffKKBBBKKBBBK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "........BLLLBBLLLB..",
-      ".K..K...BLLLLBLLLLB.",
-      "..K..K..BLLLLBLLLLB.",
-      "...YYYYffBLLLBLLLB..",
-      "..YYYYYfffKKYYKKYY..",
-      ".YYWEYYYfKKKYYKKKYY.",
-      ".YYEEYYffKKKYYKKKYYK",
       ".YYEEYYYfKKKYYKKKYYK",
       ".YPPYYYffKKKYYKKKYY.",
       "..YYYYYfffKKYYKKYY..",
@@ -4463,26 +4200,7 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      "....................",
-      ".K..K...............",
-      "..K..K..BBB...BBB...",
-      "...YYYYffLLBB.BLLBB.",
-      "..YYYYYfffLLLBBLLLB.",
-      ".YYWEYYYfKBLLLBBLLLB",
-      ".YYEEYYffKKBBBKKBBBK",
-      ".YYEEYYYfKKKYYKKKYYK",
-      ".YPPYYYffKKKYYKKKYY.",
-      "..YYYYYfffKKYYKKYY..",
-      "...YYYYffYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.3
     }
    ]
   },
@@ -4525,13 +4243,14 @@
     "...cccccBLLLLBLLLLB.",
     "...YYYYYYBLLLBLLLB..",
     "..YYYYYYYYKKYYKKYY..",
-    ".YYEWYYYYKKKYYKKKYY.",
+    ".YYWEYYYYKKKYYKKKYY.",
     ".YYEEYYYYKKKYYKKKYYK",
     ".YYEEYYYYKKKYYKKKYYK",
     ".YPPYYYYYKKKYYKKKYY.",
     "..YYYYYYYYKKYYKKYY..",
     "...YYYYYYYKKYYKKY...",
     ".....K..K...K..K....",
+    "....................",
     "...................."
    ],
    "asleep": [
@@ -4549,14 +4268,12 @@
    ],
    "legs": [
     [
-     "....................",
      "...................."
     ],
     [
      "...................."
     ],
     [
-     "....................",
      "....................",
      "...................."
     ]
@@ -4578,7 +4295,7 @@
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4596,115 +4313,7 @@
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K...."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "...c.c.cBLLLBBLLLB..",
-      ".K.ccrccBLLLLBLLLLB.",
-      "...cccccBLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "...c.c.c............",
-      ".K.ccrcc............",
-      "...cccccBBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "...c.c.cBLLLBBLLLB..",
-      ".K.ccrccBLLLLBLLLLB.",
-      "...cccccBLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "...c.c.c............",
-      ".K.ccrcc............",
-      "...cccccBBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "...c.c.cBLLLBBLLLB..",
-      ".K.ccrccBLLLLBLLLLB.",
-      "...cccccBLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "...c.c.c............",
-      ".K.ccrcc............",
-      "...cccccBBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4723,11 +4332,10 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "...c.c.c............",
       ".K.ccrcc............",
@@ -4740,9 +4348,11 @@
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
@@ -4759,13 +4369,14 @@
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
-      "....................",
       "....................",
       "...c.c.c............",
       ".K.ccrcc............",
@@ -4778,9 +4389,12 @@
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
+      ".....K..K...K..K....",
+      "....................",
+      "....................",
+      "...................."
      ],
-     "hold": 0.1
+     "hold": 0.4
     },
     {
      "rows": [
@@ -4797,13 +4411,13 @@
       "..YYYYYYYYKKYYKKYY..",
       "...YYYYYYYKKYYKKY...",
       ".....K..K...K..K....",
+      "....................",
       "...................."
      ],
-     "hold": 0.1
+     "hold": 0.3
     },
     {
      "rows": [
-      "....................",
       "....................",
       "...c.c.c............",
       ".K.ccrcc............",
@@ -4812,24 +4426,6 @@
       "..YYYYYYYBLLLBBLLLB.",
       ".YYWEYYYYKBLLLBBLLLB",
       ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      ".........BBB..BBB...",
-      "...c.c.cBLLLBBLLLB..",
-      ".K.ccrccBLLLLBLLLLB.",
-      "...cccccBLLLLBLLLLB.",
-      "...YYYYYYBLLLBLLLB..",
-      "..YYYYYYYYKKYYKKYY..",
-      ".YYWEYYYYKKKYYKKKYY.",
-      ".YYEEYYYYKKKYYKKKYYK",
       ".YYEEYYYYKKKYYKKKYYK",
       ".YPPYYYYYKKKYYKKKYY.",
       "..YYYYYYYYKKYYKKYY..",
@@ -4837,26 +4433,7 @@
       ".....K..K...K..K....",
       "...................."
      ],
-     "hold": 0.1
-    },
-    {
-     "rows": [
-      "....................",
-      "....................",
-      "...c.c.c............",
-      ".K.ccrcc............",
-      "...cccccBBB...BBB...",
-      "...YYYYYBLLBB.BLLBB.",
-      "..YYYYYYYBLLLBBLLLB.",
-      ".YYWEYYYYKBLLLBBLLLB",
-      ".YYEEYYYYKKBBBKKBBBK",
-      ".YYEEYYYYKKKYYKKKYYK",
-      ".YPPYYYYYKKKYYKKKYY.",
-      "..YYYYYYYYKKYYKKYY..",
-      "...YYYYYYYKKYYKKY...",
-      ".....K..K...K..K...."
-     ],
-     "hold": 0.1
+     "hold": 0.3
     }
    ]
   }
