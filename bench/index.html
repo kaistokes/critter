@@ -155,6 +155,7 @@ header h1 { flex: 1; margin: 0; font-size: 15px; font-weight: 600; }
   <span class="gap"></span>
   <button id="other" aria-pressed="false">In another app</button>
   <button id="flip" aria-pressed="false">Left edge</button>
+  <button id="act" aria-pressed="true">Waiting animation</button>
   <button id="slow" aria-pressed="false">Slow motion</button>
   <button id="dark" aria-pressed="false">Dark</button>
   <div id="hint">Press a button to set the critter off, then point at it, click it or drag it.</div>
@@ -371,6 +372,7 @@ let side = 'right', drop = USUAL_DROP, inFront = true, hovered = false, newcomer
 let newsEnds, hoverEnds, tuckEnds, listed = '', count = 0, colour = '', dozing = false, idleSince = 0
 const justRead = new Set()
 /* A slow critter takes longer over everything it does on foot. */
+let acts = true
 const pace = d => d.pace || 1, halfStep = d => Math.floor(clock * 10 * pace(d)) % 2
 /* Points past the edge. Tipped or upright, a critter hides equally far out. */
 const PLACE = { out: 0, leaving: HIDDEN, tucked: HIDDEN, gone: HIDDEN + PEEK + 2 }, GONE = PLACE.gone
@@ -533,7 +535,7 @@ function drawPerch() {
   const asleep = dozing && !walking && !tipped
   if (asleep && idleSince === null) idleSince = clock
   draw(c, d, {
-    pose: walking ? 'stepping' : count ? (d.act?.length && stance === 'out' ? 'acting' : 'waiting') : 'standing', half: halfStep(d),
+    pose: walking ? 'stepping' : count ? (acts && d.act?.length && stance === 'out' ? 'acting' : 'waiting') : 'standing', half: halfStep(d),
     x: BORDER + (PERCH.w - SIZE.w) / 2 + Math.round(x * 2) / 2, y: BORDER + PERCH.h - SIZE.h,
     lean: tipped ? 1 : 0, age: asleep ? clock - idleSince : undefined, mirrored: side === 'left',
   })
@@ -551,7 +553,7 @@ function drawStills() {
     const c = begin(canvas, 60, 54, pose === 'Menu bar' ? 1 : 1.5, mirrored)
     if (pose === 'Menu bar') { canvas.style.margin = '0 auto'; c.save(); c.translate(20, 18); c.scale(0.5, 0.5); draw(c, d, { pose: count ? 'waiting' : 'standing', x: 0, y: 0 }); c.restore(); continue }
     draw(c, d, {
-      pose: { Standing: 'standing', Waiting: d.act?.length ? 'acting' : 'waiting', Walking: 'stepping', Peeking: count ? 'waiting' : 'standing' }[pose], half: halfStep(d), mirrored,
+      pose: { Standing: 'standing', Waiting: acts && d.act?.length ? 'acting' : 'waiting', Walking: 'stepping', Peeking: count ? 'waiting' : 'standing' }[pose], half: halfStep(d), mirrored,
       x: pose === 'Peeking' ? 60 - PEEK : pose === 'Asleep' ? 17 : 10, y: 18, lean: pose === 'Peeking' && d.leans ? 1 : 0, age: pose === 'Asleep' ? DOZE + 2.4 + clock % 240 : undefined,
     })
   }
@@ -577,6 +579,7 @@ const toggle = (id, act, start = false) => {
 for (const b of document.querySelectorAll('[data-event]')) b.onclick = () => happen(b.dataset.event)
 $('clear').onclick = () => { chats.forEach(c => Object.assign(c, { state: null, read: false, left: null })); newcomer = null; $('hint').textContent = 'Nothing is going on. Point at the critter and it falls asleep.'; render() }
 toggle('dark', on => { document.documentElement.dataset.theme = on ? 'dark' : 'light'; localStorage.dark = on }, localStorage.dark ? localStorage.dark === 'true' : matchMedia('(prefers-color-scheme: dark)').matches)
+toggle('act', on => acts = on, true)
 toggle('slow', on => speed = on ? 0.2 : 1)
 toggle('flip', on => { side = on ? 'left' : 'right'; listed = '-'; vanish(); render() })
 toggle('other', on => {

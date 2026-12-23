@@ -31,7 +31,7 @@ body: [
     "..GEEWWGGGGGGEEWWG",
 ```
 
-`paints` gives each letter a colour, and a dot is empty. A design needs a body, a body for when a chat is waiting, a sleeping pose and three sets of legs. Face it left, or straight ahead. Add it to `Design.all`, and the menu and tests pick it up. `swift run Critter --lineup docs/critters.png` redraws the picture in the README.
+`paints` gives each letter a colour, and a dot is empty. A design needs a body, a body for when a chat is waiting, a sleeping pose and three sets of legs. Face it left, or straight ahead. It can also have an `act`, a list of `Beat`s that loops while it's out and a chat is waiting, a `pace` below 1 to walk slower, and `leans` to peek sideways. Add it to `Design.all`, and the menu and tests pick it up. `swift run Critter --lineup docs/critters.png` redraws the picture in the README.
 
 ## Releasing
 

@@ -4,6 +4,8 @@ import CritterCore
 /// What the notes show and do. Main thread only.
 final class ChatStore: ObservableObject {
     var critter = Design.standard
+    /// Off, it holds still while a chat waits.
+    var actsWhileWaiting = true
     /// Off, everyone walks at the same speed.
     var letsThemDawdle = true
     var pace: Double { letsThemDawdle ? critter.pace : 1 }

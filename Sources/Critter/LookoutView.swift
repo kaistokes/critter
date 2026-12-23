@@ -65,7 +65,7 @@ struct LookoutView: View {
     }
 
     private var perch: some View {
-        Caller(design: store.critter, pace: store.pace, count: count, colour: caller.map { Palette.color($0.state) } ?? .clear, spot: spot, side: side, isDozing: isOpen && isIdle)
+        Caller(design: store.critter, pace: store.pace, acts: store.actsWhileWaiting, count: count, colour: caller.map { Palette.color($0.state) } ?? .clear, spot: spot, side: side, isDozing: isOpen && isIdle)
             .contentShape(Rectangle())
             .onTapGesture(perform: open)
             .gesture(DragGesture(minimumDistance: 4, coordinateSpace: .global)
@@ -100,6 +100,7 @@ private struct Caller: View {
 
     let design: Design
     let pace: Double
+    let acts: Bool
     let count: Int
     let colour: Color
     let spot: LookoutView.Spot
@@ -149,7 +150,7 @@ private struct Caller: View {
         .onChange(of: isDozing && !isWalking, initial: true) { _, idle in idleSince = idle ? .now : .distantFuture }
     }
 
-    private var isActing: Bool { count > 0 && !design.act.isEmpty && spot == .out && here == .out && !isWalking && !still }
+    private var isActing: Bool { acts && count > 0 && !design.act.isEmpty && spot == .out && here == .out && !isWalking && !still }
 
     private func pose(at time: Date) -> CritterView.Pose {
         if isWalking { return .stepping(Int(time.timeIntervalSinceReferenceDate * pace / Self.step) % 2) }

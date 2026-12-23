@@ -13,17 +13,20 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     private let next: () -> Chat?
     private let choose: (Design) -> Void
     private let openNext: () -> Void
+    private let animate: (Bool) -> Void
     private let dawdle: (Bool) -> Void
     /// Which picture is up, so it's only drawn again when it changes.
     private var shown = ""
 
     init(store: ChatStore, shortcut: Shortcut, next: @escaping () -> Chat?, openNext: @escaping () -> Void,
-         choose: @escaping (Design) -> Void, dawdle: @escaping (Bool) -> Void = { _ in }) {
+         choose: @escaping (Design) -> Void,
+         animate: @escaping (Bool) -> Void = { _ in }, dawdle: @escaping (Bool) -> Void = { _ in }) {
         self.store = store
         self.choose = choose
         self.shortcut = shortcut
         self.next = next
         self.openNext = openNext
+        self.animate = animate
         self.dawdle = dawdle
         super.init()
         item.autosaveName = "critter"
@@ -63,6 +66,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
             entry.image = MainActor.assumeIsolated { Self.picture(design, .standing) }
             entry.state = design.id == store.critter.id ? .on : .off
         }
+        add("Animate While Waiting", #selector(toggleActing), to: menu).state = store.actsWhileWaiting ? .on : .off
         if store.critter.pace < 1 { add("Crawl Slowly", #selector(toggleDawdling), to: menu).state = store.letsThemDawdle ? .on : .off }
         let keys = menu.addItem(withTitle: "Shortcut", action: nil, keyEquivalent: "")
         keys.submenu = NSMenu()
@@ -80,6 +84,7 @@ final class MenuBarItem: NSObject, NSMenuDelegate {
     }
 
     @objc private func open() { openNext() }
+    @objc private func toggleActing() { animate(!store.actsWhileWaiting) }
     @objc private func toggleDawdling() { dawdle(!store.letsThemDawdle) }
     @objc private func toggleLogin() { LoginItem.toggle() }
 

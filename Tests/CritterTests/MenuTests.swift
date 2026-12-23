@@ -20,4 +20,25 @@ import Testing
         try critters().performActionForItem(at: Design.all.firstIndex { $0.id == "frog" }!)
         #expect(try critters().items.filter { $0.state == .on }.map(\.title) == ["Frog"])
     }
+
+    @Test func onlyASlowCritterOffersToHurry() {
+        _ = NSApplication.shared
+        let store = ChatStore()
+        let item = MenuBarItem(store: store, shortcut: Shortcut(defaults: nil) {}, next: { nil }, openNext: {}, choose: { _ in },
+                               animate: { store.actsWhileWaiting = $0 }, dawdle: { store.letsThemDawdle = $0 })
+        let menu = NSMenu()
+        item.menuNeedsUpdate(menu)
+        #expect(menu.item(withTitle: "Crawl Slowly") == nil)
+        #expect(store.pace == 1)
+        menu.performActionForItem(at: menu.indexOfItem(withTitle: "Animate While Waiting"))
+        #expect(!store.actsWhileWaiting)
+
+        store.critter = .named("snail")
+        item.menuNeedsUpdate(menu)
+        #expect(menu.item(withTitle: "Animate While Waiting")?.state == .off)
+        #expect(menu.item(withTitle: "Crawl Slowly")?.state == .on)
+        #expect(store.pace < 1)
+        menu.performActionForItem(at: menu.indexOfItem(withTitle: "Crawl Slowly"))
+        #expect(store.pace == 1)
+    }
 }

@@ -50,15 +50,17 @@ Choose one from **Critter** in the menu bar. Each has its own way of telling you
 
 | Critter | When a chat is waiting |
 |---|---|
-| Claude Critter | throws its arms up |
-| Pigeon | puffs out its chest |
-| Frog | blows out its throat |
-| Cat | shoots its tail up |
-| Ghost | shouts boo |
-| Snail | stretches out its eyes |
-| Robot | lights its lamp |
+| Claude Critter | waves its arms |
+| Pigeon | holds up a letter |
+| Frog | catches a fly |
+| Cat | arches its back and swishes its tail |
+| Ghost | lifts a lantern |
+| Snail | stretches its eyes up and looks around |
+| Robot | flashes its lamp |
 
 The number beside it is how many chats are waiting. Red means a question, blue means a chat stopped with an error, and green means one finished. When nothing is waiting, working or recent, it falls asleep if you point at it.
+
+The snail takes its time. If that's too slow, turn off **Crawl Slowly** in the menu, which appears when you pick the snail. **Animate While Waiting** turns off everyone's movements while a chat waits.
 
 You can [draw your own](CONTRIBUTING.md#draw-a-critter). A critter is a few rows of letters.
 
