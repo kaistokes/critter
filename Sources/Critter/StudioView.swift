@@ -161,10 +161,8 @@ private struct Bench: View {
 
     /// The corner of a chat window, with the critter at its real size.
     private func window(_ design: Design) -> some View {
-        VStack(alignment: .leading, spacing: 9) {
-            ForEach([190, 230, 150], id: \.self) { RoundedRectangle(cornerRadius: 4).fill(.primary.opacity(0.1)).frame(width: $0, height: 8) }
-        }
-        .padding(20)
+        SampleChatView(lines: [.you("Where should we eat on Saturday?"), .claude("Three places near the station have a table for four at seven. The noodle bar is closest.")], size: 11)
+        .padding(.leading, 16).padding(.trailing, 84).padding(.vertical, 14)
         .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
         .overlay(alignment: .trailing) {
             Caller(design: design, pace: design.pace, acts: true, count: scene.state == nil ? 0 : 1, colour: scene.state.map(Palette.color) ?? .clear,
@@ -205,17 +203,9 @@ private struct Conversation: View {
                     }
                     .padding(9)
                     .background(RoundedRectangle(cornerRadius: 9).strokeBorder(.primary.opacity(0.18)))
-                HStack {
-                    Menu("More") {
-                        Button("Open a New Claude Chat") { studio.openClaude() }
-                        Button("Copy Prompt") { studio.copyPrompt() }
-                        Button("Show Files in Finder") { NSWorkspace.shared.activateFileViewerSelecting([studio.folder.root.appendingPathComponent("GUIDE.md")]) }
-                    }
-                    .fixedSize()
-                    Spacer()
-                    Button("Send") { studio.send() }
-                        .disabled(studio.words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
+                Button("Send") { studio.send() }
+                    .disabled(studio.words.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(12)
         }
@@ -238,9 +228,20 @@ private struct Conversation: View {
         }
         return HStack(spacing: 6) {
             Circle().fill(colour).frame(width: 7, height: 7)
-            Text(text).font(.caption).foregroundStyle(.secondary)
+            Text(text).foregroundStyle(.secondary)
+            Spacer()
+            wayOut
         }
-        .accessibilityElement(children: .combine)
+        .font(.caption)
+    }
+
+    /// Only there when Claude may not be: it didn't open, or its chat was closed before it answered.
+    @ViewBuilder private var wayOut: some View {
+        if studio.openedClaude != nil {
+            Button("Copy Prompt") { studio.copyPrompt() }.buttonStyle(.link).help("Paste it into Claude Code if Claude didn't open")
+        } else if studio.claude == .working {
+            Button("New Chat") { studio.openClaude() }.buttonStyle(.link).help("Carry on in a new chat if you closed the last one")
+        }
     }
 
     @ViewBuilder private func bubble(_ message: StudioFolder.Message) -> some View {

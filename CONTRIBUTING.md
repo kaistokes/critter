@@ -41,6 +41,6 @@ body: [
 
 1. Change `VERSION`.
 2. Run `scripts/package.sh`. It builds for Apple silicon and Intel, then writes `dist/` and `Formula/critter.rb`.
-3. Record the scene again if the scene changed: `swift scripts/record-showcase.swift build/Critter.app/Contents/MacOS/Critter docs/showcase.gif`
+3. Draw the README's GIF again if a critter or a note changed: `swift run Critter --film docs/showcase.gif`
 4. Commit, then publish the files: `gh release create "v$(cat VERSION)" dist/Critter.zip dist/Critter.zip.sha256`
 5. Copy `Formula/critter.rb` to `Formula/` in `kaistokes/homebrew-tap`.

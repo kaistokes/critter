@@ -5,8 +5,6 @@ enum Mode: Equatable {
     case live
     /// Invented chats, no notifications, and only the studio saves anything or opens Claude.
     case demo
-    /// The scripted scene in the README.
-    case showcase
     /// Prints every critter's artwork as JSON, for the test page in `bench`.
     case designs
     /// Prints your chats and their states.
@@ -15,6 +13,8 @@ enum Mode: Equatable {
     case studio([String])
     /// Writes the app icon's iconset to a folder.
     case icon(URL)
+    /// Draws the README's GIF.
+    case film(URL)
     /// Writes a picture of every critter for the README.
     case lineup(URL)
 
@@ -25,12 +25,12 @@ enum Mode: Equatable {
             self = .icon(URL(fileURLWithPath: arguments[flag + 1]))
         } else if let flag = arguments.firstIndex(of: "--lineup"), arguments.indices.contains(flag + 1) {
             self = .lineup(URL(fileURLWithPath: arguments[flag + 1]))
+        } else if let flag = arguments.firstIndex(of: "--film"), arguments.indices.contains(flag + 1) {
+            self = .film(URL(fileURLWithPath: arguments[flag + 1]))
         } else if arguments.contains("--designs") {
             self = .designs
         } else if arguments.contains("--dump") {
             self = .dump
-        } else if arguments.contains("--showcase") {
-            self = .showcase
         } else {
             self = arguments.contains("--demo") ? .demo : .live
         }

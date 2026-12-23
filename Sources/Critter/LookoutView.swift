@@ -96,7 +96,6 @@ struct Caller: View {
     static let lean = (tilt: Angle.degrees(40), lift: CGFloat(-6))
     /// Every design stands on the bottom row, so it turns about a point below its middle.
     static let middle = UnitPoint(x: 0.5, y: 0.59)
-    private static let badge: CGFloat = 16
 
     let design: Design
     let pace: Double
@@ -135,14 +134,8 @@ struct Caller: View {
         // Stays in view while the critter hides, to tell a peek that needs you from one that doesn't.
         .overlay(alignment: side == .right ? .topTrailing : .topLeading) {
             if count > 0 {
-                Text("\(count)")
-                    .font(.system(size: 10, weight: .bold))
-                    .monospacedDigit()
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 4)
-                    .frame(minWidth: Self.badge, minHeight: Self.badge)
-                    .background(Capsule().fill(colour))
-                    .offset(x: shift(badge, peeking: LookoutView.border - 1, away: LookoutView.border + 2 * Self.badge))
+                CountBadge(count: count, colour: colour)
+                    .offset(x: shift(badge, peeking: LookoutView.border - 1, away: LookoutView.border + 2 * CountBadge.size))
             }
         }
         .task(id: spot) { try? await travel() }
@@ -204,6 +197,22 @@ struct Caller: View {
     }
 }
 
+struct CountBadge: View {
+    static let size: CGFloat = 16
+    let count: Int
+    let colour: Color
+
+    var body: some View {
+        Text("\(count)")
+            .font(.system(size: 10, weight: .bold))
+            .monospacedDigit()
+            .foregroundStyle(.white)
+            .padding(.horizontal, 4)
+            .frame(minWidth: Self.size, minHeight: Self.size)
+            .background(Capsule().fill(colour))
+    }
+}
+
 /// Notes slide out from the critter's side as they appear.
 private struct FadeIn: ViewModifier {
     let from: Lookout.Side
@@ -245,7 +254,7 @@ private struct Tab: View {
     }
 }
 
-private struct Note: View {
+struct Note: View {
     @ObservedObject var store: ChatStore
     let chat: Chat
     /// Shorter, since you were only just there.

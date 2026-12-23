@@ -10,7 +10,7 @@ final class ChatStore: ObservableObject {
     var letsThemDawdle = true
     var pace: Double { letsThemDawdle ? critter.pace : 1 }
     @Published var activities: [String: Activity] = [:]
-    /// The note a `Stage` script is pointing at, since its pointer isn't the real one.
+    /// The note `Film` is pointing at, since its pointer isn't the real one.
     @Published var pointedAt: String?
 
     var open: (Chat) -> Void = { _ in }

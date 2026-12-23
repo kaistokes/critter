@@ -24,7 +24,9 @@ case .designs:
     print(String(decoding: try Design.exportAll(), as: UTF8.self))
     exit(0)
 case .studio(let arguments): exit(StudioTool.run(arguments))
-case .showcase: delegate = Showcase()
+case .film(let file):
+    try MainActor.assumeIsolated { try Film.write(to: file) }
+    exit(0)
 case .live, .demo: delegate = AppDelegate(isDemo: mode == .demo)
 }
 

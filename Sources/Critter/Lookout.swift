@@ -5,8 +5,6 @@ import SwiftUI
 /// Always peeks round the edge of Claude's window, and steps out for a moment when another chat wants you.
 /// Point at it for the list of chats waiting, working or on screen lately.
 ///
-/// With a `Stage`, that window stands in for Claude's and its script moves the pointer.
-///
 /// In other apps it peeks round the edge of the screen while there are messages you haven't seen, then crawls off.
 final class Lookout {
     enum Side: String { case left, right }
@@ -24,7 +22,6 @@ final class Lookout {
 
     private let store: ChatStore
     private let defaults: UserDefaults?
-    private let stage: Stage?
     private let panel = LookoutPanel()
     /// Made afresh each time the lookout appears, so the critter always starts out hidden.
     private var hosting: LookoutHost?
@@ -59,10 +56,8 @@ final class Lookout {
         }
     }
 
-    init(store: ChatStore, defaults: UserDefaults?, stage: Stage? = nil) {
+    init(store: ChatStore, defaults: UserDefaults?) {
         self.store = store
-        self.stage = stage
-        if let stage { (panel.level, panel.appearance) = (NSWindow.Level(stage.level.rawValue + 1), stage.appearance) }
         self.defaults = defaults
         side = defaults?.string(forKey: "lookoutSide").flatMap(Side.init) ?? .right
         drop = defaults?.object(forKey: "lookoutDrop") as? CGFloat ?? Self.usualDrop
@@ -145,7 +140,7 @@ final class Lookout {
             store: store, caller: caller, count: count, chats: chats, recent: recent, isOpen: isNeeded && isHovered && drag == nil,
             spot: stance == .out ? .out : stance == .gone ? .away : .peeking, side: side,
             opensUp: place(in: ground).y > ground.height / 2,
-            onHover: { [weak self] inside in if self?.stage == nil { self?.hover(inside) } },
+            onHover: { [weak self] inside in self?.hover(inside) },
             onDrag: { [weak self] in self?.dragged() },
             onDrop: { [weak self] in self?.dropped() })
         if let hosting {
@@ -180,8 +175,7 @@ final class Lookout {
     }
 
     private func findGround() -> NSRect? {
-        if let stage { return stage.frame }
-        return claudeInFront ? ClaudeWindow.frame() : NSScreen.main?.visibleFrame
+        claudeInFront ? ClaudeWindow.frame() : NSScreen.main?.visibleFrame
     }
 
     private func position() {
@@ -245,10 +239,10 @@ final class Lookout {
     /// Catches what `onHover` misses: macOS can fail to say the pointer came or went while the panel changes size under it.
     private func checkPointer() {
         guard panel.isVisible else { return }
-        let inside = panel.frame.contains(stage?.pointer ?? NSEvent.mouseLocation)
+        let inside = panel.frame.contains(NSEvent.mouseLocation)
         if inside, !isHovered || hoverEnds != nil {
             // Not while you drag something across it, such as a text selection.
-            if stage != nil || NSEvent.pressedMouseButtons == 0 { hover(true) }
+            if NSEvent.pressedMouseButtons == 0 { hover(true) }
         } else if !inside, isHovered, hoverEnds == nil {
             hover(false)
         }
