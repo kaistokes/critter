@@ -1,9 +1,9 @@
 class Critter < Formula
   desc "Critter that shows which Claude chats need you"
   homepage "https://github.com/kaistokes/critter"
-  url "https://github.com/kaistokes/critter/releases/download/v1.0.0/Critter.zip"
-  version "1.0.0"
-  sha256 "02a217fb2db643a4c2f44f2d2da23b1bd7a95be09d7fb47464fd3467609b238a"
+  url "https://github.com/kaistokes/critter/releases/download/v1.0.1/Critter.zip"
+  version "1.0.1"
+  sha256 "36590ed11fed313124fc07cbb6f8d63424bc2834aa27381dec7b593bb316c2f6"
   license "MIT"
 
   depends_on macos: :sequoia
