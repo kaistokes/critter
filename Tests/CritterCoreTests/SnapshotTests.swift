@@ -106,6 +106,65 @@ final class SnapshotTests: XCTestCase {
         XCTAssertEqual(v.attention.map(\.id), ["ask1", "ask2", "done"])
     }
 
+    /// `top` was woken an hour ago by `nested`, which had just finished a turn, and hasn't been opened since.
+    private func family(top: [String: Any] = [:], nested: [String: Any] = [:]) -> [AppRecord] {
+        let note: [String: Any] = ["sessionId": "nested", "at": ms(1.1), "batch": ms(1.1)]
+        let t: [String: Any] = ["lastFocusedAt": ms(3), "sideSessionWakesSinceUserMessage": 1, "sideSessionNotes": [note]]
+        let n: [String: Any] = ["lastFocusedAt": ms(3), "lastTurnEdgeAt": ms(1.1), "lastActivityAt": ms(1.1)]
+        return [app("top", t.merging(top) { $1 }), app("nested", n.merging(nested) { $1 })]
+    }
+    private let ask: [String: Any] = ["standingAsk": ["at": ms(1)]]
+
+    func testNestedNewsShowsOnce() {
+        XCTAssertEqual(snapshot(family()).attention.map(\.id), ["nested"])
+        XCTAssertEqual(snapshot(family(top: ask, nested: ["standingAsk": ["at": ms(1.1)]])).attention.map(\.id), ["nested"])
+        XCTAssertTrue(snapshot(family(nested: ["lastFocusedAt": ms(0.5)])).attention.isEmpty)
+        XCTAssertTrue(snapshot(family(), dismissed: ["nested": now]).attention.isEmpty)
+    }
+
+    func testAnsweringInTheNestedChatClearsTheOneAbove() {
+        XCTAssertTrue(snapshot(family(top: ask), [live("nested", "busy")]).attention.isEmpty)
+        let later: [String: Any] = ["lastFocusedAt": ms(0.5), "lastTurnEdgeAt": ms(0.7), "lastActivityAt": ms(0.7)]
+        XCTAssertTrue(snapshot(family(top: ask, nested: later)).attention.isEmpty)
+    }
+
+    func testAChatAboveStillSpeaksForItself() {
+        let read: [String: Any] = ["lastFocusedAt": ms(0.5)]
+        XCTAssertEqual(snapshot(family(top: ask, nested: read)).attention.map(\.id), ["top"])
+        XCTAssertEqual(snapshot(family(top: ["error": "boom"], nested: read)).attention.map(\.id), ["top"])
+        XCTAssertEqual(snapshot(family(nested: read), [live("top", "waiting")]).attention.map(\.id), ["top"])
+        XCTAssertEqual(snapshot(family(top: ["sideSessionWakesSinceUserMessage": 0], nested: read)).attention.map(\.id), ["top"])
+        XCTAssertEqual(snapshot([family()[0]]).attention.map(\.id), ["top"])
+    }
+
+    func testReplyingAboveClearsTheNestedChat() {
+        // You opened `top` after the report came, and wrote there.
+        let replied: [String: Any] = ["sideSessionWakesSinceUserMessage": NSNull(), "lastFocusedAt": ms(0.9),
+                                      "latestUserFrameAt": ms(0.8), "lastTurnEdgeAt": ms(0.95)]
+        let nestedAsk: [String: Any] = ["standingAsk": ["at": ms(1.1)]]
+        XCTAssertTrue(snapshot(family(top: replied)).attention.isEmpty)
+        XCTAssertTrue(snapshot(family(top: replied, nested: nestedAsk)).attention.isEmpty)
+
+        func stillWaits(_ top: [String: Any], _ nested: [String: Any] = nestedAsk, _ lives: [LiveRecord] = [],
+                        line: UInt = #line) {
+            let all = snapshot(family(top: replied.merging(top) { $1 }, nested: nested), lives).attention.map(\.id)
+            XCTAssertTrue(all.contains("nested"), line: line)
+        }
+        stillWaits(["latestUserFrameAt": ms(2)])
+        stillWaits(["lastFocusedAt": ms(3)])
+        stillWaits(["sideSessionWakesSinceUserMessage": 1])
+        stillWaits([:], ["standingAsk": ["at": ms(0.5)], "lastTurnEdgeAt": ms(0.5), "lastActivityAt": ms(0.5)])
+        stillWaits([:], [:], [live("nested", "waiting")])
+        stillWaits([:], ["error": "boom"])
+    }
+
+    func testAChatAboveWaitsForEveryNestedChatInTheReport() {
+        let notes = ["nested", "other"].map { ["sessionId": $0, "at": ms(1.1), "batch": ms(1.1)] as [String: Any] }
+        let both = family(top: ["sideSessionNotes": notes], nested: ["lastFocusedAt": ms(0.5)])
+        XCTAssertEqual(snapshot(both).attention.map(\.id), ["top"])
+        XCTAssertTrue(snapshot(both + [app("other")]).attention.isEmpty)
+    }
+
     func testActivityUsesTheLastTool() {
         let t = """
         {"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read"}]}}

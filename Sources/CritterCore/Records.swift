@@ -69,7 +69,10 @@ public struct AppRecord: Equatable, Sendable {
     public var error: String?
     public var wasCutShort: Bool
     public var scheduledTaskID: String?
-    public var startedBy: String?
+    /// The nested chats whose reports set off the last turn. Nil when you or something else did.
+    public var relay: Relay?
+    /// Nested chats whose reports were in when you last wrote here, and when each one came.
+    public var answered: [String: Date]
     public var summary: String?
     public var needsAction: String?
     /// The last turn ended needing something from you, whether or not a `standingAsk` was saved.
@@ -90,10 +93,40 @@ public struct AppRecord: Equatable, Sendable {
         error = f.string("error")
         wasCutShort = f.bool("lastTurnCutShort")
         scheduledTaskID = f.string("scheduledTaskId")
-        startedBy = f.object("spawnedFrom")?.string("sessionId")
+        relay = Relay(f)
+        answered = relay == nil ? Relay.answered(f) : [:]
         let post = f.object("postTurnSummary")
         summary = post?.string("status_detail") ?? f.object("turnWrapUp")?.string("description")
         needsAction = post?.string("needs_action")
         isBlocked = post?.string("status_category") == "blocked" && needsAction != nil
+    }
+}
+
+/// When a nested chat ends a turn, Claude wakes the chat that started it to pass the news on.
+public struct Relay: Equatable, Sendable {
+    public var from: Set<String>
+    public var at: Date
+
+    init?(_ record: Fields) {
+        // Claude sets this back to nothing when you write in the chat yourself.
+        guard let wakes = record.raw["sideSessionWakesSinceUserMessage"] as? NSNumber, wakes.intValue > 0,
+              let notes = (record.raw["sideSessionNotes"] as? [[String: Any]])?.map({ Fields($0) }),
+              let last = notes.last, let at = last.date("at") else { return nil }
+        // Reports that arrive together share a batch.
+        let batch = last.date("batch")
+        from = Set(notes.filter { $0.date("at") == at || batch != nil && $0.date("batch") == batch }
+            .compactMap { $0.string("sessionId") })
+        self.at = at
+        if from.isEmpty { return nil }
+    }
+
+    /// Only means something when no report has set off a turn since you wrote, because those count as messages too.
+    static func answered(_ record: Fields) -> [String: Date] {
+        guard let wrote = record.date("latestUserFrameAt"),
+              let notes = (record.raw["sideSessionNotes"] as? [[String: Any]])?.map({ Fields($0) }) else { return [:] }
+        return notes.reduce(into: [:]) { found, note in
+            guard let id = note.string("sessionId"), let at = note.date("at"), at < wrote else { return }
+            found[id] = max(found[id] ?? at, at)
+        }
     }
 }

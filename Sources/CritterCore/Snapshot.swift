@@ -35,6 +35,7 @@ public struct Snapshot: Equatable, Sendable {
         }
         let known = Set(apps.map(\.id))
         var all = apps.filter { !$0.isArchived }.compactMap { Chat(app: $0, live: liveByHost[$0.id], seen: seen[$0.id]) }
+        Self.quietRepeats(&all, apps: apps, lives: liveByHost, dismissed: dismissed)
         all += liveByHost.values.filter { !known.contains($0.hostSessionID!) }.compactMap { Chat(app: nil, live: $0) }
         all += terminal.compactMap { Chat(app: nil, live: $0) }
 
@@ -54,6 +55,43 @@ public struct Snapshot: Equatable, Sendable {
             onScreenID = focus.id
         } else {
             onScreenID = recorded?.id
+        }
+    }
+
+    /// The same news can wait in a nested chat and in the one that started it. A chat that only passes on what its nested
+    /// chats said rests while they speak for themselves, and once you've dealt with them there. A nested chat rests once
+    /// you've replied in the chat that passed its news on.
+    private static func quietRepeats(_ chats: inout [Chat], apps: [AppRecord], lives: [String: LiveRecord],
+                                     dismissed: [String: Date]) {
+        let records = Dictionary(apps.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        var answered: [String: Date] = [:]
+        let before = Dictionary(chats.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        for app in apps {
+            // Messages Claude sends itself count as yours, but you can't have replied to news without going there.
+            let visited = before[app.id]?.lastFocused ?? app.lastFocused ?? .distantPast
+            for (id, at) in app.answered where visited >= at { answered[id] = max(answered[id] ?? at, at) }
+        }
+        for i in chats.indices where chats[i].state == .needsYou || chats[i].state == .finished {
+            let id = chats[i].id
+            // A question open right now is the chat's own, and it's stuck until you answer.
+            guard let app = records[id], lives[id]?.status != .waiting else { continue }
+            // The report is written just after the turn it's about.
+            if let at = answered[id], let end = app.lastTurnEnd, end <= at.addingTimeInterval(1) {
+                (chats[i].state, chats[i].detail) = (.resting, app.summary)
+                continue
+            }
+            guard let relay = app.relay else { continue }
+            let isRepeat = relay.from.allSatisfy { source in
+                guard let nested = records[source] else { return false }
+                if lives[source]?.status == .busy { return true }
+                if let end = nested.lastTurnEnd, let told = app.lastTurnEnd, end > told { return true }
+                let dismissal = dismissed[source] ?? .distantPast
+                if let chat = before[source], chat.state.wantsAttention, chat.lastActivity > dismissal { return true }
+                // Having read the nested chat doesn't answer a question this one asked for itself.
+                let visited = max(before[source]?.lastFocused ?? nested.lastFocused ?? .distantPast, dismissal)
+                return !app.isAsking && visited >= relay.at
+            }
+            if isRepeat { (chats[i].state, chats[i].detail) = (.resting, app.summary) }
         }
     }
 

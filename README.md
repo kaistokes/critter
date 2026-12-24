@@ -46,7 +46,7 @@ The first time it opens, macOS asks whether Critter can send notifications. It o
 
 ## Use it
 
-The number beside your critter is how many chats are waiting. Red means a question, blue means a chat stopped with an error, and green means one finished.
+The number beside your critter is how many chats are waiting. Red means a question, blue means a chat stopped with an error, and green means one finished. When one chat starts another, the same news counts once, and dealing with it in either chat clears it from both.
 
 - **Open the next chat** by clicking the critter or pressing <kbd>⌥</kbd> <kbd>Tab</kbd> in any app. Questions come first, then errors, then finished chats.
 - **See the whole list** by pointing at it. Click a note to open that chat, or × to hide it until something new happens.
