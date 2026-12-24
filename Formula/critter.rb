@@ -3,7 +3,7 @@ class Critter < Formula
   homepage "https://github.com/kaistokes/critter"
   url "https://github.com/kaistokes/critter/releases/download/v1.0.0/Critter.zip"
   version "1.0.0"
-  sha256 "2ce129d1171f36a26bf5bded2ffe2897cb97fde45329ff7d6d1aa9375ba5ede0"
+  sha256 "02a217fb2db643a4c2f44f2d2da23b1bd7a95be09d7fb47464fd3467609b238a"
   license "MIT"
 
   depends_on macos: :sequoia
