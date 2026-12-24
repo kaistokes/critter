@@ -78,7 +78,7 @@ Click the critter in the menu bar and choose one under **Critter**. Each has its
 | Cactus | bursts into flower and shakes its maracas |
 | Hedgehog | shakes the autumn leaves off its spines |
 
-When nothing is waiting, working or recent, it falls asleep if you point at it.
+When nothing is waiting, working or recent, your critter falls asleep if you point at it.
 
 The snail takes its time. If that's too slow, turn off **Crawl Slowly** in the menu, which appears when you pick the snail. **Animate While Waiting** turns off everyone's movements while a chat waits.
 
