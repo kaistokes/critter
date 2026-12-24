@@ -4,7 +4,7 @@
 
 <p align="center">A little critter for your Mac that tells you which Claude chat needs you, and takes you to it.</p>
 
-<p align="center"><img src="docs/showcase.gif" width="760" alt="Someone is typing in one Claude chat, beside a long list of others, when one that's out of sight needs an answer. A small orange critter steps out from the edge of the window with a 1 beside it. Pointing at it shows the question, and one click opens that chat. The same happens when a chat finishes and when one gets stuck. Next, someone types descriptions such as a frog that catches flies, and each critter appears. At the end, all fourteen line up."></p>
+<p align="center"><img src="docs/showcase.gif" width="760" alt="Someone is typing in one Claude chat, beside a long list of others, when one that's out of sight needs an answer. A small orange critter steps out from the edge of the window with a 1 beside it. Pointing at it shows the question, and one click opens that chat. The critter turns into a pigeon, then a cactus, as the same happens when a chat finishes and when one gets stuck. Next, someone types descriptions such as a frog that catches flies, and each critter appears. At the end, all fourteen line up."></p>
 
 When you have several Claude Code chats going, it's easy to miss the one waiting for your answer. Critter lives at the edge of Claude's window and watches the rest. It steps out when one has a question, stops with an error or finishes, and one click takes you there. It's free and open source.
 
