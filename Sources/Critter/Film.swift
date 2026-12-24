@@ -5,11 +5,11 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The GIF in the README. One shot: you work in a chat while three others need you in turn, then you make your own critter.
-/// The critter changes its look in front of you as each chat opens, so nobody takes a look to mean a kind of message.
+/// The critter changes its look in front of you as it steps out, so nobody takes a look to mean a kind of message.
 /// Each frame is drawn from the time alone, with the app's own views and invented chats.
 @MainActor enum Film {
     static let size = CGSize(width: 760, height: 440)
-    static let length = 36.4
+    static let length = 36.8
     private static let rate = 20.0
     private static let scale: CGFloat = 1.5
 
@@ -65,24 +65,24 @@ private struct FilmFrame: View {
 
     private static let wide = shot(380, 220, 1), close = shot(515, 163, 1.55), list = shot(285, 260, 1.55)
     private static let camera = Track(start: wide, moves: [
-        (2.5, 3.3, list), (5, 5.9, close), (10.5, 11.5, wide),
-        (15.5, 16.3, close), (19.4, 20.4, wide),
-        (23.1, 23.9, close), (25, 26.6, shot(380, 680, 1)),
-        (32, 33.4, shot(380, floor - 90, 1)),
+        (2.5, 3.3, list), (5, 5.9, close), (8.7, 9.7, wide),
+        (13.9, 14.7, close), (18.1, 19.1, wide),
+        (22.2, 23, close), (25.4, 27, shot(380, 680, 1)),
+        (32.4, 33.8, shot(380, floor - 90, 1)),
     ])
     private static let pointer = Track(start: Place(430, 290), moves: [
-        (5.7, 6.4, Place(664, 124)), (7.4, 8, Place(530, 128)), (10.6, 11.3, Place(420, 334)),
-        (15.9, 16.5, Place(664, 124)), (17.2, 17.8, Place(530, 128)), (19.5, 20.3, Place(215, 300)),
+        (5.7, 6.4, Place(664, 124)), (7.4, 8, Place(530, 128)), (8.9, 9.6, Place(420, 334)),
+        (15.5, 16.1, Place(664, 124)), (16.9, 17.5, Place(530, 128)), (18.2, 19, Place(215, 300)),
     ])
 
-    private typealias Call = (chat: FilmChats.Name, from: Double, out: Double, noteAt: Double, opened: Double, turns: Double, leaves: Double)
+    private typealias Call = (chat: FilmChats.Name, from: Double, out: Double, noteAt: Double, opened: Double, leaves: Double)
     /// Each time another chat wants you. The critter waits until you've had time to see that it's out of sight.
     private static let calls: [Call] = [
-        (.timer, 2.4, 5, 6.5, 8.3, 9.2, 12), (.photos, 13, 14.4, 16.5, 18, 18.4, 20.4), (.backup, 20.9, 21.9, 23.8, 99, 99, 99),
+        (.timer, 2.4, 5, 6.5, 8.3, 9.9), (.photos, 11.6, 14, 16.1, 17.7, 19.2), (.backup, 20.5, 22.3, 24, 99, 99),
     ]
     /// Who you'd have to ask for to get each critter, and for how long it stays.
     private static let wishes: [(design: Design, words: String, from: Double)] = {
-        var start = 26.5
+        var start = 26.9
         return [(Design.frog, "a frog that catches flies"), (.robot, "a robot with a flashing lamp"), (.dragon, "a tiny dragon that breathes fire"),
                 (.ghost, "a ghost with a lantern"), (.hedgehog, "a hedgehog in autumn")].map { wish in
             defer { start += 1.1 }
@@ -93,10 +93,10 @@ private struct FilmFrame: View {
         ("You've got a lot of Claude chats going.", 0, 2.3),
         ("One needs you, but it's out of sight.", 2.6, 5),
         ("Critter steps out to tell you.", 5.2, 8.3),
-        ("One click takes you straight there.", 8.5, 9.9),
-        ("Same critter, any look you like.", 10, 12.7),
-        ("It tells you when a chat finishes…", 13.1, 19.4),
-        ("…or when one gets stuck.", 21, 25.1),
+        ("One click takes you straight there.", 8.5, 11.3),
+        ("It tells you when a chat finishes.", 11.8, 14.2),
+        ("Same critter, any look you like.", 14.5, 17.6),
+        ("It tells you when one gets stuck too.", 20.7, 25.5),
     ]
 
     var body: some View {
@@ -106,16 +106,16 @@ private struct FilmFrame: View {
             Rectangle().fill(Color(hex: 0xC3B6DB)).frame(width: 3000, height: 1000).offset(x: -1000, y: Self.floor - 6)
             parade
             title
-            if time > 25 { workshop }
+            if time > 25.4 { workshop }
             chatWindow.offset(x: Self.window.minX, y: Self.window.minY)
-            if time < 26 { cursor }
+            if time < 26.4 { cursor }
         }
         .frame(width: Film.size.width, height: Film.size.height, alignment: .topLeading)
         .scaleEffect(zoom, anchor: .topLeading)
         .offset(x: Film.size.width / 2 - shot.first.first * zoom, y: Film.size.height / 2 - shot.first.second * zoom)
         .frame(width: Film.size.width, height: Film.size.height, alignment: .topLeading)
         .overlay(alignment: .bottom) { caption }
-        .opacity(Track(start: 1.0, moves: [(36, 36.4, 0)]).at(time))
+        .opacity(Track(start: 1.0, moves: [(36.4, 36.8, 0)]).at(time))
         .background(Color(hex: 0xDAD0EA))
         .clipped()
         .environment(\.colorScheme, .light)
@@ -239,11 +239,11 @@ private struct FilmFrame: View {
         return Circle().fill(wants ? Palette.color(name!.state) : .gray.opacity(name == .photos || name == nil ? 0.3 : breath)).frame(width: 8, height: 8)
     }
 
-    private static let answer = (text: "Yes please, that's safer", from: 11.1, sent: 12.3)
+    private static let answer = (text: "Yes please, that's safer", from: 9.6, sent: 10.8)
 
     private var lines: [SampleChatView.Line] {
         guard opened == .timer, time >= Self.answer.sent else { return opened.lines }
-        return opened.lines + [.you(Self.answer.text)] + (time > 12.7 ? [.claude("On it.")] : [])
+        return opened.lines + [.you(Self.answer.text)] + (time > 11.2 ? [.claude("On it.")] : [])
     }
 
     private var reply: some View {
@@ -270,21 +270,24 @@ private struct FilmFrame: View {
     /// Out to meet you, off again once you've opened the chat, and then it peeks in.
     private static let steps: [(from: Double, to: Double, value: CGFloat)] = calls.flatMap { call -> [(from: Double, to: Double, value: CGFloat)] in
         // One that leans straightens up out of sight before it steps out.
-        let hidden: CGFloat = call.chat == .timer ? 60 : 40
+        let hidden: CGFloat = call.chat == .backup ? 40 : 60
         return [(call.out + 0.2, call.out + 0.35, hidden), (call.out + 0.35, call.out + 0.95, 0), (call.leaves, call.leaves + 0.5, 60), (call.leaves + 0.7, call.leaves + 1.1, 40)]
     }
 
     private var critter: some View {
-        let looks = [Design.claude, .pigeon, .cactus], turned = Self.calls.filter { time >= $0.turns }.count
-        let design = looks[turned], part = turned > 0 ? (time - Self.calls[turned - 1].turns) / 1.1 : 1
+        let offset = Track(start: CGFloat(40), moves: Self.steps).at(time)
+        let looks = [Design.claude, .pigeon, .cactus], turns = Self.calls.dropFirst().map { $0.out + 0.5 }
+        let turned = turns.filter { time >= $0 }.count, design = looks[turned]
+        let part = turned > 0 ? time - turns[turned - 1] : 1
         let isWalking = Self.steps.contains { $0.to - $0.from > 0.45 && time >= $0.from && time <= $0.to }
         let out = call.map { time - $0.out - 0.95 } ?? -1
-        let isTipped = design.leans && time < Self.calls[0].out + 0.35
+        let isTipped = design.leans && offset >= 40 && !Self.calls.contains { (time >= $0.out + 0.35 && time < $0.leaves + 0.7) }
+        let pose = isWalking ? CritterView.Pose.stepping(Int(time / 0.1)) : out > 0 ? .acting(out) : .standing
         return Group {
             if part < 1 {
-                CellsView(cells: Self.dissolve(looks[turned - 1].cells(.standing), into: design.cells(.standing), part), cell: CritterView.cell)
+                CellsView(cells: Self.dissolve(looks[turned - 1].cells(pose), into: design.cells(pose), part), cell: CritterView.cell)
             } else {
-                CritterView(design: design, pose: isWalking ? .stepping(Int(time / 0.1)) : out > 0 ? .acting(out) : .standing)
+                CritterView(design: design, pose: pose)
             }
         }
             .rotationEffect(isTipped ? -Caller.lean.tilt : .zero, anchor: Caller.middle)
@@ -294,7 +297,7 @@ private struct FilmFrame: View {
                 if let call, time > call.out + 0.35 { CountBadge(count: 1, colour: Palette.color(call.chat.state)) }
             }
             .padding(.trailing, LookoutView.border)
-            .offset(x: Track(start: CGFloat(40), moves: Self.steps).at(time))
+            .offset(x: offset)
     }
 
     // MARK: Make your own
@@ -367,7 +370,7 @@ private struct FilmFrame: View {
     private var parade: some View {
         ForEach(Array(Design.all.enumerated()), id: \.element.id) { index, design in
             VStack(spacing: 5) {
-                CritterView(design: design, pose: .acting(max(0, time - 31.5) + Double(index) * 0.7))
+                CritterView(design: design, pose: .acting(max(0, time - 31.9) + Double(index) * 0.7))
                 Text(design.name == "Claude Critter" ? "Claude" : design.name).font(.system(size: 9, weight: .medium)).foregroundStyle(Color(hex: 0x4B3F66)).fixedSize()
             }
             .frame(width: Self.spacing)
@@ -376,7 +379,7 @@ private struct FilmFrame: View {
     }
 
     private var title: some View {
-        let shown = Track(start: CGFloat(0), moves: [(32.9, 33.7, 1)]).at(time)
+        let shown = Track(start: CGFloat(0), moves: [(33.3, 34.1, 1)]).at(time)
         return VStack(spacing: 8) {
             Text("Critter").font(.system(size: 46, weight: .bold, design: .rounded))
             Text("Know which Claude chat needs you.").font(.system(size: 21, weight: .semibold, design: .rounded))
